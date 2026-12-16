@@ -17,6 +17,7 @@ Một PDF tương ứng một ngày. Bài tiếng Việt được soạn sẵn v
 | Bấm **A−** hoặc **A+** | Đổi cỡ chữ lời giảng, nhớ theo trình duyệt. |
 | Rê chuột hoặc đưa tiêu điểm bàn phím vào thuật ngữ | Giải thích nhanh. Thiết bị cảm ứng truy cập qua thao tác nhấn. |
 | Lướt bài khi khung hoặc cửa sổ slide đang mở | Slide tự chuyển theo đoạn đang đọc. Đoạn ghi “trang N” dùng đúng trang đó, đoạn không ghi dùng slide trong mục có chữ khớp nhất. Trang người học tự lật được giữ cho đến khi lướt sang đoạn khác. Bỏ chọn **Theo bài đọc** để slide đứng yên. |
+| Bấm Thủy, Hỏa hoặc Mộc | Đổi màu toàn trang, logo và cảnh đầu trang (biển, lửa trận, rừng). Nhớ trên trình duyệt, các thẻ đang mở đổi theo. Màu mức đọc trên lịch không đổi. Máy bật giảm chuyển động thì cảnh đứng yên. |
 | Mở trang chủ, hoặc xem lịch nhỏ cạnh bài | Lịch 4 tuần × 7 ngày, tựa bài nằm dưới ô ngày, trong ô có tối đa 3 thuật ngữ chính (Claude chọn trong content/key-terms.json). Ô tô màu từ lạnh sang nóng theo thời gian dừng đọc, không hiện số. Dấu ✓ là đã làm và chấm hết câu luyện tập. |
 | Dừng đọc ở một khối | Sau 4 giây đứng yên trong tầm mắt, khối bắt đầu tích thời gian. Lướt qua thì không tính. Các khối cùng trên màn hình chia nhau thời gian theo lượng chữ. Khối nóng hẳn khi dừng lâu gấp 2,5 lần mức đọc thường. Rời thẻ, hoặc 90 giây không thao tác và không nghe đọc, thì ngừng tính. Đây là dấu hiệu gián tiếp, điểm luyện tập mới cho biết hiểu đúng hay chưa. |
 | Bôi đen một đoạn rồi bấm **Nghe** | Giọng tiếng Việt chạy trên máy đọc đoạn đó. Thanh nhỏ ở góc dưới báo đang đọc câu mấy. **Esc** hoặc **Dừng** để thôi nghe, đọc xong thanh tự tắt. Chưa cài giọng thì báo cách cài. |
@@ -47,6 +48,7 @@ Tái sử dụng cấu trúc repo. Nếu repo trống, dùng HTML/CSS/JavaScript
 | T08 | So sánh bản PDF và dữ liệu bài, kiểm phản hồi tải đề | Trang nằm trong phạm vi PDF, ID duy nhất, thuật ngữ tham chiếu hợp lệ, ví dụ tính đúng và phản hồi tải đề chưa chứa đáp án |
 | T11 | Mở slide ở từng mục, lật trang, toàn màn hình, tách cửa sổ riêng rồi bấm slide của mục khác, lướt bài khi bật và tắt **Theo bài đọc** | Đúng trang nguồn của mục, chỗ đang đọc không nhảy, cửa sổ riêng chuyển theo |
 | T12 | Bôi đen vài câu, bấm Nghe, nhấn Esc giữa chừng, rồi nghe đến hết | Nghe được tiếng Việt, Esc dừng ngay và không đóng khung khác, đọc xong thanh tự tắt |
+| T14 | Đổi Thủy, Hỏa, Mộc ở trang chủ rồi mở một bài và tải lại | Màu, logo, cảnh đầu trang đổi theo và được nhớ; nền luôn sáng kể cả khi máy ở chế độ tối; chữ đạt tương phản 4,5:1 |
 | T13 | Lướt nhanh hết bài, rồi dừng lâu ở một mục và về lịch | Lướt nhanh không đổi màu, dừng lâu làm mục và ngày ấm lên, tải lại vẫn còn |
 | T09 | Thêm một bài mới theo mẫu | Mở được qua danh mục, bài và ghi chú cũ vẫn đọc được |
 

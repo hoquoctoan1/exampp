@@ -1,0 +1,136 @@
+/* Ba giao diện Thủy, Hỏa, Mộc: bảng màu, ô chuyển và chuyển động của cảnh đầu trang. */
+[data-theme="hoa"] {
+  --page: #fffbf3; --soft: #fff0d6; --text: #3a1610; --quiet: #7d5140; --line: #f6dcb8;
+  --board: #a61b1b; --stage: #ffe3b3; --title: #5a102a; --tagline: #8f1f12;
+  --sky: linear-gradient(#ffdc73, #ffc24b 60%, #ffb347);
+}
+[data-theme="thuy"] {
+  --page: #f8fdff; --soft: #e1f6fc; --text: #0b3147; --quiet: #40697d; --line: #c3e6f0;
+  --board: #00658f; --stage: #cdeff9; --title: #053e5c; --tagline: #00557a;
+  --sky: linear-gradient(#d4f6ff, #a0e6f6 55%, #74d5ec);
+}
+[data-theme="moc"] {
+  --page: #fcfff7; --soft: #ecf8dd; --text: #1c3521; --quiet: #4d6b4e; --line: #d4e9c1;
+  --board: #23702c; --stage: #d9f0c4; --title: #17512a; --tagline: #23702c;
+  --sky: linear-gradient(#cdefff, #e6f8ee 60%, #f3fbd2);
+}
+
+/* ---------- Ô chuyển ---------- */
+#theme { display: flex; gap: 2px; padding: 3px; background: rgb(255 255 255 / .85); border: 1px solid var(--line); border-radius: 22px; }
+#theme label {
+  position: relative; display: flex; align-items: center; gap: 6px; min-height: 36px; margin: 0; padding: 4px 13px 4px 10px;
+  border-radius: 18px; color: var(--text); font-size: .92rem; cursor: pointer;
+}
+#theme label:hover { background: var(--soft); }
+#theme label:has(:checked) { background: var(--board); color: #fff; }
+#theme label:has(:focus-visible) { outline: 3px solid var(--board); outline-offset: 2px; }
+#theme input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+#theme svg { width: 18px; height: 18px; fill: currentColor; }
+.top #theme { margin-left: auto; }
+::view-transition-old(root) { animation: none; }
+::view-transition-new(root) { animation: spread .7s ease-out; }
+@keyframes spread { from { clip-path: circle(0 at var(--from)); } to { clip-path: circle(150vmax at var(--from)); } }
+
+/* ---------- Khung cảnh ---------- */
+.scene { --rise: -300px; position: relative; height: 150px; overflow: hidden; background: var(--sky); pointer-events: none; }
+.hero .scene { position: absolute; inset: 0; height: auto; background: none; }
+.scene > *, .ambient > * { position: absolute; }
+.scene svg { display: block; width: 100%; }
+.scene .ground { inset: auto 0 0; height: 130px; overflow: visible; }
+.ambient { --rise: -105vh; position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; opacity: .5; }
+.ground g { transform-origin: 0 0; }
+.sway { animation: sway 5s ease-in-out infinite alternate; }
+@keyframes sway { from { transform: rotate(-4deg); } to { transform: rotate(5deg); } }
+@keyframes rise {
+  from { transform: none; opacity: 0; }
+  12%, 70% { opacity: 1; }
+  50% { transform: translate(14px, calc(var(--rise) / 2)); }
+  to { transform: translate(-8px, var(--rise)); opacity: 0; }
+}
+
+/* ---------- Thủy ---------- */
+.water {
+  inset: 0 0 auto; height: 16px; opacity: .75; animation: drift 7s linear infinite;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 16'%3E%3Cpath fill='white' d='M0 0h120v6q-15 12-30 4t-30 0-30 0T0 6z'/%3E%3C/svg%3E") 0 0 / 120px 16px;
+}
+@keyframes drift { to { background-position-x: 120px; } }
+.bubble {
+  top: 100%; width: var(--size); height: var(--size); border: 1.5px solid #4db9d8; border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, #fff 0 14%, transparent 34%), rgb(255 255 255 / .35); animation: rise var(--time) linear var(--delay) infinite;
+}
+.swim { animation: swim var(--time) linear var(--delay) infinite; }
+.swim.back { scale: -1 1; animation-direction: reverse; }
+@keyframes swim {
+  from { left: -90px; translate: 0 0; }
+  25% { translate: 0 -8px; }
+  50% { translate: 0 4px; }
+  75% { translate: 0 -6px; }
+  to { left: 100%; translate: 0 0; }
+}
+.jelly { left: 61%; bottom: 52px; width: 38px; }
+.jelly, .bob { animation: bob 4.5s ease-in-out infinite alternate; }
+@keyframes bob { from { transform: translateY(3px); } to { transform: translateY(-7px); } }
+.scuttle { animation: scuttle 9s ease-in-out infinite alternate; }
+@keyframes scuttle {
+  0%, 12% { transform: translateX(-70px); }
+  45%, 58% { transform: translateX(10px); }
+  90%, 100% { transform: translateX(44px); }
+}
+
+/* ---------- Hỏa: ba lớp lửa cùng một hình, lệch cỡ, màu và nhịp ---------- */
+.flames { inset: auto -60px 0; transform-origin: 50% 100%; animation: flicker 2.6s ease-in-out infinite alternate; }
+.flames::before {
+  content: ""; position: absolute; inset: 0; background: var(--flame);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100V62q14-8 16-34 18 18 20 38 14-16 12-46 28 22 30 50 14-8 14-30 18 14 20 34 16-18 14-58 30 26 34 62 12-10 12-30 18 12 22 30 10-10 10-28 22 14 36 12V100z'/%3E%3C/svg%3E") var(--shift, 0) 100% / var(--wide) 100%;
+}
+.flames.far { --flame: #ffe98f; --wide: 260px; height: 112px; }
+.flames.mid { --flame: #ff9a2e; --wide: 200px; --shift: 90px; height: 70px; animation-duration: 1.9s; animation-delay: -1s; }
+.flames.near { --flame: #f2541b; --wide: 150px; --shift: 40px; height: 34px; animation-duration: 1.5s; animation-delay: -.6s; }
+@keyframes flicker { from { transform: scaleY(.86) skewX(-3deg); } to { transform: scaleY(1.08) skewX(4deg); } }
+.ember {
+  top: 100%; width: calc(var(--size) / 2.4); height: calc(var(--size) / 2.4); border-radius: 50% 50% 50% 0; background: #f2541b;
+  animation: rise var(--time) ease-in var(--delay) infinite;
+}
+.ember:nth-child(even) { background: #ff8a1f; }
+.flutter { animation: flutter 1.4s ease-in-out infinite alternate; }
+@keyframes flutter { from { transform: skewY(-3deg); } to { transform: skewY(4deg) scaleX(.93); } }
+.ground .beat { transform-origin: 34px -98px; animation: beat .9s ease-in infinite alternate; }
+@keyframes beat { from { transform: rotate(-18deg); } to { transform: none; } }
+
+/* ---------- Mộc ---------- */
+.sun { top: -34px; left: 50%; width: 110px; height: 110px; border-radius: 50%; background: #ffe066; box-shadow: 0 0 0 16px rgb(255 224 102 / .35), 0 0 0 36px rgb(255 224 102 / .2); }
+.cloud { animation: cloud var(--time) linear var(--delay) infinite; }
+@keyframes cloud { from { left: -130px; } to { left: 100%; } }
+.sprout { animation: sprout 1.2s cubic-bezier(.3, 1.5, .5, 1) .2s backwards; }
+@keyframes sprout { from { transform: scale(0); } }
+.leaf {
+  top: -24px; width: var(--size); height: calc(var(--size) * .6); border-radius: 0 100% 0 100%; background: #7ccb3f;
+  animation: fall var(--time) linear var(--delay) infinite;
+}
+.leaf:nth-child(3n) { background: #b7dd4b; }
+.leaf:nth-child(4n) { background: #4fae3a; }
+@keyframes fall {
+  25% { transform: translate(26px, calc(var(--rise) * -.25)) rotate(80deg); }
+  50% { transform: translate(-6px, calc(var(--rise) * -.5)) rotate(170deg); }
+  75% { transform: translate(24px, calc(var(--rise) * -.75)) rotate(250deg); }
+  to { transform: translateY(calc(var(--rise) * -1)) rotate(360deg); }
+}
+.flit { animation: flit 11s ease-in-out var(--delay, 0s) infinite alternate; }
+@keyframes flit { 25% { translate: 60px -22px; } 50% { translate: 130px 8px; } 75% { translate: 190px -16px; } to { translate: 260px 4px; } }
+.flap { transform-origin: 20px 16px; animation: flap .35s ease-in-out infinite alternate; }
+@keyframes flap { to { transform: scaleX(.35); } }
+
+.ambient > * { animation-duration: calc(var(--time) * 2.5); }
+
+@media (max-width: 760px) {
+  .top { gap: 8px; padding-inline: 14px; }
+  .top .brand span, .top .theme-name { display: none; }
+  .top #theme label { padding: 4px 8px; }
+  #tools { gap: 4px; }
+  #tools > button { padding-inline: 10px; }
+  .scene { height: 120px; }
+  .sun { left: auto; right: -36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene *, .scene *::before, .ambient * { animation-play-state: paused !important; }
+}

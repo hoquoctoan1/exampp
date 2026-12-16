@@ -20,8 +20,12 @@ const ASSETS = {
   '/reading.js': 'text/javascript; charset=utf-8',
   '/slides.js': 'text/javascript; charset=utf-8',
   '/logo.svg': 'image/svg+xml',
+  '/logo-moc.svg': 'image/svg+xml',
+  '/logo-thuy.svg': 'image/svg+xml',
   '/speech.js': 'text/javascript; charset=utf-8',
   '/style.css': 'text/css; charset=utf-8',
+  '/theme.css': 'text/css; charset=utf-8',
+  '/theme.js': 'text/javascript; charset=utf-8',
 };
 
 // PDF.js vẽ slide gốc ngay trong trang học.

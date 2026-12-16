@@ -3,6 +3,7 @@ import { mountPractice } from './practice.js';
 import { heatStyle, heatWord, LEGEND, trackReading } from './reading.js';
 import { speak } from './speech.js';
 import { bestSlide, createViewer, followsReading, lazySlide, matchPages, pageRanges } from './slides.js';
+import { logo, scene } from './theme.js';
 
 const main = document.querySelector('#main');
 const tip = document.querySelector('#tip');
@@ -766,7 +767,7 @@ async function showDay(number, slidesOnly) {
     el('section', { class: 'lesson-section', id: 'ghi-chu' },
       el('h2', {}, 'Ghi chú của tôi'),
       el('ul', { class: 'saved-notes', id: 'saved-notes' })));
-  main.replaceChildren(el('div', { class: 'wrap lesson' }, rail, body));
+  main.replaceChildren(scene(), el('div', { class: 'wrap lesson' }, rail, body));
   tools.replaceChildren(sizeControl(), ...(hasPdf ? [topSlideButton()] : []));
   followReading(rail, body);
   if (hasPdf) collectStops();
@@ -823,16 +824,19 @@ async function showHome() {
   const open = days.filter((d) => d.title);
   const next = open.find((d) => !isDone(d)) ?? open.at(-1);
   const intro = [
-    el('div', { class: 'brand' }, el('img', { src: '/logo.svg', alt: '' }),
+    el('div', { class: 'brand' }, logo(),
       el('div', {}, el('h1', {}, 'Deleanr'), el('p', {}, 'Cháy hết mình đi'))),
-    next
-      ? el('div', { class: 'next' },
+    el('div', { class: 'next' },
+      document.querySelector('#theme'),
+      next ? [
           el('p', {}, `${isDone(next) ? 'Xem lại' : 'Học tiếp'}: ${next.title}`),
-          el('a', { class: 'button primary', href: href(next) }, `Mở Ngày ${next.day}`))
-      : el('p', {}, 'Chưa có ngày nào mở được. Bài sẽ hiện ở đây khi thư mục content/ có dữ liệu.'),
+          el('a', { class: 'button primary', href: href(next) }, `Mở Ngày ${next.day}`),
+        ]
+        : el('p', {}, 'Chưa có ngày nào mở được. Bài sẽ hiện ở đây khi thư mục content/ có dữ liệu.')),
   ];
   main.replaceChildren(
-    el('header', { class: 'hero' }, el('div', { class: 'wrap' }, intro)),
+    scene('ambient'),
+    el('header', { class: 'hero' }, scene(), el('div', { class: 'wrap' }, intro)),
     el('div', { class: 'wrap calendar' },
       el('p', { class: 'legend' }, 'Mới lướt qua', el('span', { class: 'ramp', 'aria-hidden': 'true' },
         LEGEND.map((h) => el('i', { style: heatStyle(h) }))), 'Đọc lâu, đọc kỹ'),

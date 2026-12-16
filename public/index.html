@@ -5,10 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deleanr – Cháy hết mình đi</title>
 <link rel="icon" type="image/svg+xml" href="/logo.svg">
+<script>document.documentElement.dataset.theme = localStorage.getItem('theme') ?? 'hoa';</script>
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/theme.css">
 </head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/logo.svg" alt=""><span>Deleanr<small>Cháy hết mình đi</small></span></a><div id="tools"></div></header>
+<header class="top"><a class="brand" href="/"><img src="/logo.svg" alt="" data-logo><span>Deleanr<small>Cháy hết mình đi</small></span></a><div id="theme" role="radiogroup" aria-label="Giao diện"></div><div id="tools"></div></header>
 <main id="main"><p class="wrap intro-plain muted">Đang tải…</p></main>
 <div id="tip" role="tooltip" hidden></div>
 <div id="select-tools" role="toolbar" aria-label="Đoạn đang chọn" hidden>
