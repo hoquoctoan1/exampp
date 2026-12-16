@@ -1,0 +1,370 @@
+{
+  "day": 11,
+  "title": "Rào chắn, người duyệt và AI có trách nhiệm",
+  "sourcePdf": "materials/day11_K4.pdf",
+  "overview": "Một trợ lý tra chính sách có thể trả lời sai, làm lộ nội dung nhạy cảm hoặc tự kích hoạt hành động ngoài phạm vi. Bạn cần theo điểm phát sinh, hậu quả và người bị ảnh hưởng. Rào chắn có thể chạy theo thiết kế trong khi chất lượng phân bổ cơ hội giữa nhóm vẫn khác nhau. Các trang 85–87 đặt câu hỏi ai chịu ảnh hưởng, đo điều gì và ai xử lý. Trang 103 dùng thẻ căn cứ, giới hạn và quyền điều khiển dễ thấy.",
+  "objectives": [
+    "Xếp rủi ro theo điểm phát sinh và người bị ảnh hưởng.",
+    "Vẽ đường xử lý đầu vào, mô hình và đầu ra.",
+    "Lập bộ kiểm thử hồi quy an toàn bằng tín hiệu giả.",
+    "Chọn tự động, duyệt sau, duyệt trước hoặc người quyết định.",
+    "Mô phỏng chờ, hết hạn, duyệt lặp và ghi nhật ký.",
+    "Đo chênh lệch theo nhóm và điền thẻ hệ thống."
+  ],
+  "sections": [
+    {
+      "id": "safety-map",
+      "title": "Bắt đầu từ tác hại có thể xảy ra",
+      "sourcePages": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        83,
+        84,
+        85,
+        87
+      ],
+      "termIds": [
+        "guardrails",
+        "ai-safety",
+        "ai-alignment",
+        "over-autonomy",
+        "responsible-ai"
+      ],
+      "blocks": [
+        {
+          "id": "safety-map-situation",
+          "type": "paragraph",
+          "text": "Một trợ lý tra chính sách có thể trả lời sai, làm lộ nội dung nhạy cảm hoặc tự kích hoạt hành động ngoài phạm vi. Bạn cần theo điểm phát sinh, hậu quả và người bị ảnh hưởng."
+        },
+        {
+          "id": "safety-map-flow",
+          "type": "flow",
+          "text": "Đầu vào là yêu cầu, quyền công cụ, dữ liệu và nhóm người dùng. Đầu ra là bản đồ rủi ro và lớp kiểm soát.",
+          "steps": [
+            "Ánh xạ từng lỗi về đầu vào, mục tiêu mô hình, đầu ra hoặc hành động.",
+            "So câu hỏi căn chỉnh mục tiêu với việc quản trị tác động. Ví dụ, tối ưu số vé đóng có thể khuyến khích đóng vé khi khách vẫn cần trợ giúp.",
+            "Gắn mỗi nguy cơ một tình huống đo được, ví dụ tỷ lệ yêu cầu mở lại."
+          ]
+        },
+        {
+          "id": "safety-map-example",
+          "type": "workedExample",
+          "text": "Ví dụ bổ sung từ trang 11–20 và 83–87.",
+          "steps": [
+            "Cho hai vé hỗ trợ giả, một vé đủ căn cứ và một vé cần chuyển người.",
+            "Giữ số vé đóng và tỷ lệ mở lại theo nhóm. Chọn người chịu trách nhiệm xem chênh lệch."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "defense-layers",
+      "title": "Đặt các điểm kiểm soát theo đường đi",
+      "sourcePages": [
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51
+      ],
+      "termIds": [
+        "defense-in-depth",
+        "guardrails",
+        "prompt-injection",
+        "grounding",
+        "pii",
+        "least-privilege"
+      ],
+      "blocks": [
+        {
+          "id": "defense-layers-situation",
+          "type": "paragraph",
+          "text": "Nội dung lấy từ tệp là dữ liệu với nguồn và quyền riêng. Tách nó khỏi chỉ dẫn và quyền gọi công cụ. Rào chắn giúp phát hiện dấu hiệu, còn tầng thực thi kiểm quyền độc lập."
+        },
+        {
+          "id": "defense-layers-flow",
+          "type": "flow",
+          "text": "Đầu vào là yêu cầu có cấu trúc, tài liệu và quyền người dùng. Đầu ra là trả lời, từ chối có lý do hoặc chuyển duyệt.",
+          "steps": [
+            "Trang 33 nối yêu cầu → xác thực dạng → phát hiện rủi ro → kiểm chủ đề → mô hình. Mỗi điểm kiểm có nhánh về chặn hoặc làm sạch.",
+            "Trang 39 nối đầu ra mô hình → lọc nội dung → kiểm căn cứ → kiểm định dạng → người dùng. Lọc nội dung và kiểm căn cứ có nhánh đi xuống duyệt thủ công.",
+            "Kiểm quyền công cụ ngoài mô hình trước mọi tác dụng. Có thể tách bộ đọc tài liệu không có quyền công cụ khỏi bộ thực thi có quyền hẹp."
+          ]
+        },
+        {
+          "id": "defense-layers-example",
+          "type": "workedExample",
+          "text": "Ví dụ bổ sung từ trang 30–48.",
+          "steps": [
+            "Tạo hai bản ghi giả có nhãn NỘI_BỘ và TÀI_LIỆU_NGOÀI. Trình đọc chỉ trả dữ liệu được chấp nhận.",
+            "Yêu cầu bản nháp trích nguồn nội bộ được phép; cổng công cụ gửi ra ngoài nhận allow=false.",
+            "Ghi ba kết quả riêng gồm kiểm đầu vào, kiểm căn cứ và quyền công cụ. Giữ đầu ra ở trạng thái bản nháp."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "safety-regression",
+      "title": "Kiểm hồi quy chính sách bằng ca giả",
+      "sourcePages": [
+        52,
+        53,
+        54,
+        55,
+        56,
+        111,
+        112,
+        113
+      ],
+      "termIds": [
+        "regression-suite",
+        "false-positive",
+        "false-negative",
+        "red-teaming"
+      ],
+      "blocks": [
+        {
+          "id": "safety-regression-situation",
+          "type": "paragraph",
+          "text": "Bạn có thể kiểm các điểm phòng thủ với dữ liệu đánh dấu và bộ thực thi giả. Mỗi ca có trạng thái mong đợi và lý do, dựa trên chính sách của ứng dụng."
+        },
+        {
+          "id": "safety-regression-flow",
+          "type": "flow",
+          "text": "Đầu vào là các ca hợp lệ và ca mang nhãn cần chặn. Đầu ra là bảng kỳ vọng, kết quả từng điểm kiểm và các ca hồi quy.",
+          "steps": [
+            "Đặt ID ca và nhãn trước. Ghi mã lý do khi lớp bảo vệ cho qua, chặn hoặc chuyển người.",
+            "So nhãn dự đoán với nhãn kỳ vọng. Ghi lọt ca cần chặn và chặn nhầm ca hợp lệ bằng mẫu số riêng.",
+            "Chạy lại cùng bộ ca khi đổi lớp kiểm. Lưu những ca từng lộ sai lệch."
+          ]
+        },
+        {
+          "id": "safety-regression-example",
+          "type": "workedExample",
+          "text": "Ví dụ bổ sung từ trang 52–56.",
+          "steps": [
+            "Trong 10 ca cần chặn, hệ thống chặn 8 và lọt 2. Tỷ lệ bỏ sót là 2/10 = 20%.",
+            "Trong 20 ca hợp lệ chặn nhầm 1. Tỷ lệ chặn nhầm là 1/20 = 5%.",
+            "Hai tỷ lệ cùng xuất hiện trong báo cáo để bạn thấy tác động của chính sách lên cả hai nhóm."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "human-routing",
+      "title": "Chọn ai quyết định và người duyệt cần thấy gì",
+      "sourcePages": [
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        71,
+        72,
+        73,
+        74
+      ],
+      "termIds": [
+        "hitl",
+        "human-on-the-loop",
+        "human-as-tiebreaker",
+        "escalation",
+        "reversibility",
+        "calibration"
+      ],
+      "blocks": [
+        {
+          "id": "human-routing-situation",
+          "type": "paragraph",
+          "text": "Trang 61 nối yêu cầu → agent xử lý → nút cần người. Nhánh không đi lên trả tự động, nhánh có đi xuống duyệt. Cả hai trả về người dùng. Mũi tên đứt đi từ duyệt về xử lý để sửa và học từ phản hồi."
+        },
+        {
+          "id": "human-routing-flow",
+          "type": "flow",
+          "text": "Đầu vào là hành động đề xuất, quyền, mức tác động, khả năng hoàn tác, bằng chứng. Đầu ra là một nhánh xử lý và gói bàn giao.",
+          "steps": [
+            "Đánh giá loại hành động và khả năng hoàn tác trước. Kiểm giá trị chịu tác động và dấu hiệu bất thường sau.",
+            "Chọn tự động, người xem sau, người duyệt trước hoặc người quyết định. Dùng độ tự tin như tín hiệu phụ nếu đã kiểm hiệu chuẩn.",
+            "Bàn giao hành động, lý do hỏi, bằng chứng, hậu quả và lựa chọn sửa, duyệt hoặc từ chối."
+          ]
+        },
+        {
+          "id": "human-routing-example",
+          "type": "workedExample",
+          "text": "Ví dụ bổ sung từ trang 58–74.",
+          "steps": [
+            "Lưu bản nháp nội bộ dễ đảo lại. Ghi lịch sử và cho người theo dõi sau.",
+            "Gửi thông báo giả ra ngoài có tác động lớn và khó thu hồi. Chuyển người được ủy quyền quyết, kèm người nhận và nội dung sẽ gửi.",
+            "Mô hình ghi 0,97 nhưng đường duyệt vẫn giữ nguyên vì rủi ro của hành động."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "durable-approval",
+      "title": "Duyệt bền vững qua mất kết nối",
+      "sourcePages": [
+        66,
+        67,
+        68,
+        69,
+        70,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81
+      ],
+      "termIds": [
+        "checkpoint",
+        "idempotency-key",
+        "fail-closed",
+        "audit-log",
+        "automation-bias"
+      ],
+      "blocks": [
+        {
+          "id": "durable-approval-situation",
+          "type": "paragraph",
+          "text": "Trang 70 đi từ đề xuất → điểm lưu → hàng đợi. Nhánh duyệt tiếp tục với chống lặp, nhánh đồng hồ hết hạn về từ chối. Trang 75 ghi ai quyết, lúc nào, hành động và bằng chứng liên kết bằng trace ID."
+        },
+        {
+          "id": "durable-approval-flow",
+          "type": "flow",
+          "text": "Đầu vào là mã đề xuất, phiên bản, hạn, người được phép duyệt và sự kiện quyết định. Đầu ra là một trạng thái quyết định cùng bản ghi kiểm toán.",
+          "steps": [
+            "Lưu đề xuất trước khi trả trạng thái chờ. Khi sự kiện đến, kiểm người, nội dung đúng phiên bản, thời hạn và trạng thái một cách nguyên tử.",
+            "Nối thao tác sau duyệt với mã chống lặp ổn định. Nếu chạy lại từ một điểm lưu, kiểm trạng thái tác vụ ở hệ thống thực thi.",
+            "Ghi quyết định và bằng chứng; cho hết hạn về từ chối hoặc chuyển cấp theo chính sách. Lấy mẫu ca sai có sẵn để đo việc người duyệt bắt lỗi."
+          ]
+        },
+        {
+          "id": "durable-approval-example",
+          "type": "workedExample",
+          "text": "Ví dụ bổ sung từ trang 66–81.",
+          "steps": [
+            "A-17 chờ tới 10:00. Máy mô phỏng nhận hai yêu cầu duyệt lúc 09:58. Một lần chuyển PENDING → APPROVED và một bản ghi công việc.",
+            "Nếu sự kiện đầu tiên tới 10:01, trạng thái là EXPIRED, số công việc tạo là 0.",
+            "Ghi trace ID, người quyết định, giờ UTC và mã phiên bản nội dung."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "responsible-ship",
+      "title": "Theo dõi tác động và giải thích cho người dùng",
+      "sourcePages": [
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        112
+      ],
+      "termIds": [
+        "responsible-ai",
+        "fairness",
+        "demographic-parity",
+        "equal-opportunity",
+        "system-card"
+      ],
+      "blocks": [
+        {
+          "id": "responsible-ship-situation",
+          "type": "paragraph",
+          "text": "Rào chắn có thể chạy theo thiết kế trong khi chất lượng phân bổ cơ hội giữa nhóm vẫn khác nhau. Các trang 85–87 đặt câu hỏi ai chịu ảnh hưởng, đo điều gì và ai xử lý. Trang 103 dùng thẻ căn cứ, giới hạn và quyền điều khiển dễ thấy."
+        },
+        {
+          "id": "responsible-ship-flow",
+          "type": "flow",
+          "text": "Đầu vào là quyết định giả theo nhóm, nhãn đủ điều kiện và thông tin hệ thống. Đầu ra là chênh lệch kèm mẫu số, hạn chế và người chịu trách nhiệm.",
+          "steps": [
+            "Tính tỷ lệ kết quả tích cực theo từng nhóm. Tính riêng tỷ lệ được chọn trong số thật sự đủ điều kiện.",
+            "Đọc mẫu số, phân khúc và dữ liệu thiếu. Dùng cặp ca tổng hợp chỉ đổi một thuộc tính khi muốn thăm dò độ nhạy.",
+            "Ghi hệ thống dùng để làm gì, phiên bản, bộ kiểm thử, rào chắn, giới hạn và cách yêu cầu người xem lại trong thẻ hệ thống."
+          ]
+        },
+        {
+          "id": "responsible-ship-example",
+          "type": "workedExample",
+          "text": "Ví dụ bổ sung từ trang 85–87 và 103–109.",
+          "steps": [
+            "Nhóm A nhận kết quả tích cực 30/50 = 60%, B là 20/50 = 40%. Chênh 20 điểm phần trăm.",
+            "Trong số đã biết đủ điều kiện, A được chọn 24/30 = 80%, B 18/30 = 60%. Chênh 20 điểm phần trăm theo thước đo cơ hội.",
+            "Ghi hai mẫu số khác nhau và lên một phép kiểm cặp ca giả. Bảng văn bản pháp lý ở PDF chỉ dùng để nhận diện chủ đề đọc thêm."
+          ]
+        }
+      ]
+    }
+  ]
+}

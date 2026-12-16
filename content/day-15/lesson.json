@@ -1,0 +1,196 @@
+{
+  "day": 15,
+  "title": "Nhìn lại giai đoạn 1 và chọn hướng đào sâu",
+  "sourcePdf": "materials/day15-slide.pdf",
+  "overview": "Dùng sản phẩm và bằng chứng của 14 ngày đầu để rút bài học có thể áp dụng lại. Chuyển một khoảng trống kỹ năng thành phép thử nhỏ cho giai đoạn 2.",
+  "objectives": [
+    "Mở lại bằng chứng đã làm và viết bài học có thể dùng tiếp.",
+    "Tổng hợp ghi chú thành việc nên giữ, mẫu cần tránh và câu hỏi.",
+    "Đọc hai trục kịch bản và rút năng lực từ mô tả công việc.",
+    "Viết bản ghi chọn hướng và phép thử xác nhận."
+  ],
+  "sections": [
+    {
+      "id": "reconstruct-learning",
+      "title": "Tìm một bài học có thể dùng lại",
+      "sourcePages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "termIds": [
+        "retrospective",
+        "artifact",
+        "evidence",
+        "stuck-point"
+      ],
+      "blocks": [
+        {
+          "id": "reconstruct-learning-situation",
+          "type": "paragraph",
+          "text": "Mở một dấu vết đã có, ví dụ nhật ký gọi công cụ hoặc kết quả đánh giá. Nhìn lại có cấu trúc biến dấu vết đó thành một thay đổi bạn có thể áp dụng cho dự án sau."
+        },
+        {
+          "id": "reconstruct-learning-flow",
+          "type": "flow",
+          "text": "Đầu vào là sản phẩm đã làm, quan sát và mục tiêu ban đầu. Đầu ra là ghi chú có bằng chứng và hành động.",
+          "steps": [
+            "Đọc sơ đồ trang 4 từ trái sang phải, từ gọi được LLM tới đo được bằng số. Dùng bốn cột mốc như nhóm năng lực.",
+            "Khi mở repo, lấy Ngày 6 cho kỹ thuật dữ liệu, Ngày 7 cho truy xuất, Ngày 8 cho điều phối, Ngày 10 cho Gate 1, Ngày 13 cho kinh tế triển khai. Những ngày này được bố trí khác trên sơ đồ tài liệu.",
+            "Viết vào bốn ô trang 3: điều chạy tốt, bài học, lần sau làm khác và điều còn vướng. Với mỗi ô, đưa một quan sát cụ thể hoặc câu hỏi kiểm thử được."
+          ]
+        },
+        {
+          "id": "reconstruct-learning-example",
+          "type": "workedExample",
+          "text": "Ví dụ bổ sung từ trang 3–5.",
+          "steps": [
+            "Chọn trace mô phỏng Ngày 9. Thấy worker công cụ lỗi nhưng dữ liệu từ worker truy xuất vẫn còn.",
+            "Ghi bài học: quy ước đầu ra có trạng thái tách theo vai giúp xử lý lỗi một phần. Lần sau thêm một ca timeout và kiểm kết quả nguồn còn giữ được.",
+            "Viết câu hỏi mở: khi nào nên hỏi người dùng thêm mã vé thay vì hiển thị kết quả một phần?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "team-retrospective",
+      "title": "Từ nhiều ghi chú đến một thay đổi nhóm",
+      "sourcePages": [
+        3,
+        5,
+        6,
+        7
+      ],
+      "termIds": [
+        "facilitator",
+        "timebox",
+        "anti-pattern",
+        "action-item"
+      ],
+      "blocks": [
+        {
+          "id": "team-retrospective-situation",
+          "type": "paragraph",
+          "text": "Một nhóm có thể nhớ cùng một vấn đề bằng nhiều lời kể. Hoạt động trang 7 gộp ghi chú và dẫn tới bài học có thể thử lại, bằng một bảng cục bộ hoặc giấy."
+        },
+        {
+          "id": "team-retrospective-flow",
+          "type": "flow",
+          "text": "Đầu vào là các ghi chú cá nhân và sản phẩm chứng minh được. Đầu ra là tổng kết kèm giả thuyết, phương án và người chịu trách nhiệm.",
+          "steps": [
+            "Chọn điều phối viên, thư ký và người giữ giờ. Đưa ghi chú lên bảng, cho mỗi người lần lượt giải thích ngắn.",
+            "Gom dấu hiệu giống nhau. Phân biệt điều đã xảy ra với giả thuyết nguyên nhân. Hỏi ai đã sửa được và cách kiểm lại.",
+            "Chốt 3 bài học, 2 điểm vướng kèm giải pháp, 2 cách giữ, 2 mẫu tránh, 1 sản phẩm mạnh và 1 câu hỏi mở. Gắn chủ sở hữu, mốc và cách kiểm cho việc cần làm."
+          ]
+        },
+        {
+          "id": "team-retrospective-example",
+          "type": "workedExample",
+          "text": "Ví dụ bổ sung từ trang 5–7.",
+          "steps": [
+            "Hai ghi chú cùng nói về 'tool bị gọi lại'. Một trace cho thấy thiếu cờ hoàn tất, trace còn lại cho thấy tác vụ hết thời hạn.",
+            "Gom chủ đề lỗi lặp. Ghi hai nguyên nhân riêng và hai bài thử, rồi chọn người kiểm mỗi giả thuyết.",
+            "Bạn có thể làm một mình bằng ba lượt: viết, nhóm, chốt. Giữ link artifact hoặc đường dẫn cục bộ trong bảng."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "read-job-signals",
+      "title": "Đọc thị trường như một tập bằng chứng",
+      "sourcePages": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "termIds": [
+        "labor-market-signal",
+        "scenario",
+        "job-description",
+        "forward-deployed-engineer"
+      ],
+      "blocks": [
+        {
+          "id": "read-job-signals-situation",
+          "type": "paragraph",
+          "text": "Trang 10 dùng hai trục. Trục ngang đi từ mức sẵn sàng của lực lượng lao động hạn chế sang phổ biến. Trục dọc đi từ AI tiến bộ dần ở dưới đến tăng rất nhanh ở trên. Bốn ô là kịch bản có điều kiện."
+        },
+        {
+          "id": "read-job-signals-flow",
+          "type": "flow",
+          "text": "Đầu vào là biểu đồ hoặc mô tả vị trí. Đầu ra là một phát biểu có phạm vi và một năng lực có thể chứng minh.",
+          "steps": [
+            "Ghi nguồn, ngày, địa bàn, mẫu và định nghĩa chỉ số. Trang 11 đếm tin mở, trang 12 đếm người chịu ảnh hưởng bởi cắt giảm và trang 13 dùng chỉ số tuyển dụng cùng ứng viên trên vị trí; đọc mỗi số theo mẫu số và thời điểm của nó.",
+            "Trang 14 mô tả quan sát từ khảo sát theo nhãn Frontier Professionals. Trang 15–16 chuyển góc nhìn sang nhiệm vụ tích hợp hệ thống với môi trường khách hàng và đo giá trị sử dụng.",
+            "Rút động từ nghiệp vụ từ mô tả vị trí. Với mỗi động từ, viết một sản phẩm chứng minh năng lực và phép kiểm cụ thể."
+          ]
+        },
+        {
+          "id": "read-job-signals-example",
+          "type": "workedExample",
+          "text": "Ví dụ bổ sung từ trang 14–20.",
+          "steps": [
+            "Mô tả giả yêu cầu 'tích hợp trợ lý vào quy trình'. Tách thành biết quy trình hiện tại, nối dữ liệu, chuyển người khi thiếu căn cứ và đo kết quả.",
+            "Gắn ví dụ Ngày 11 về duyệt và Ngày 13 về chỉ số 24 giờ. Viết một thứ bạn đã làm và một thứ chỉ mới đọc.",
+            "Dùng biểu đồ Việt Nam ở trang 17–20 để tập phân biệt câu hỏi dự báo công nghệ, chiến lược, kỹ năng và vị trí khó tuyển."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "track-decision",
+      "title": "Viết bản ghi chọn hướng có thể xem lại",
+      "sourcePages": [
+        1,
+        8,
+        21,
+        22
+      ],
+      "termIds": [
+        "track-fit",
+        "track-decision-memo",
+        "skill-gap",
+        "portfolio"
+      ],
+      "blocks": [
+        {
+          "id": "track-decision-situation",
+          "type": "paragraph",
+          "text": "Trang 22 đặt ba cụm cạnh nhau. CP3 AI Engineering tập trung thiết kế tác nhân, ngữ cảnh và đánh giá. CP2 Infrastructure tập trung pipeline, phục vụ và quan sát. CP1 Business tập trung vấn đề, mức sẵn sàng, yêu cầu, rủi ro, UX và chi phí."
+        },
+        {
+          "id": "track-decision-flow",
+          "type": "flow",
+          "text": "Đầu vào là artifact cá nhân, công việc bạn muốn làm, khoảng trống kỹ năng và thời gian có thể dành. Đầu ra là một bản ghi chọn hướng tạm thời với tiêu chí xem lại.",
+          "steps": [
+            "Nêu mục tiêu cụ thể và so ba hướng trên bằng chứng hiện có.",
+            "Chọn một hướng thử, ghi lý do và phần chưa đủ bằng chứng. Chọn một phép thử nhỏ có sản phẩm, thời hạn và tiêu chí.",
+            "Hẹn mốc đọc lại. Nếu phép thử cho tín hiệu mới, cập nhật quyết định và giữ bản cũ để thấy bạn đã học gì."
+          ]
+        },
+        {
+          "id": "track-decision-example",
+          "type": "workedExample",
+          "text": "Ví dụ bổ sung từ trang 8, 21–22.",
+          "steps": [
+            "Memo giả chọn CP3 vì có trace ReAct và bài kiểm RAG muốn cải thiện. Khoảng trống là chưa tách được lỗi tìm nguồn khỏi lỗi sinh.",
+            "Trong một tuần, thử viết sáu ca cho một corpus giả, chạy hai cấu hình và ghi từng lỗi về truy xuất hoặc bộ sinh.",
+            "Tiêu chí xem lại là tái lập được kết quả và giải thích hai lỗi bằng nguồn. Nếu hứng thú hơn với dựng pipeline và vận hành ổn định, dùng kết quả phép thử để đối chiếu CP2."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "day": 5,
+  "questions": [
+    {
+      "id": "d05-uncertainty-layers",
+      "prompt": "Một trợ lý của phòng khám gặp ba tình huống:\nA. Bệnh nhân nhắn: “Cho tôi khám như lần trước.” Không có tên hay mã hồ sơ.\nB. Cùng câu hỏi “Trước khi siêu âm cần nhịn ăn không?”, hai lần hỏi cho hai câu trả lời có cách diễn đạt và mức chi tiết khác nhau.\nC. Trợ lý báo sai giá khám. Nhóm phát triển không biết nó đã đọc bảng giá nào và đã gọi công cụ nào.\n\n1. Mỗi tình huống thuộc lớp bất định nào: đầu vào, đầu ra hay quá trình? Giải thích ngắn.\n2. Với mỗi tình huống, nêu một cách xử lý trong thiết kế sản phẩm.",
+      "sampleAnswer": "1. A là bất định đầu vào vì câu hỏi thiếu dữ kiện. B là bất định đầu ra vì cùng câu hỏi có nhiều cách trả lời. C là bất định quá trình vì không thấy được nguồn và các bước đã chạy.\n2. A: hỏi lại tên hoặc mã hồ sơ và loại khám lần trước. B: dùng câu trả lời đã duyệt hoặc quy định các ý bắt buộc, rồi thử cùng câu nhiều lần. C: lưu nguồn, phiên bản bảng giá và lịch sử gọi công cụ cho mỗi câu trả lời, đồng thời hiện nguồn cho người dùng.",
+      "keyPoints": [
+        "A là bất định đầu vào vì thiếu dữ kiện",
+        "B là bất định đầu ra vì cùng câu hỏi cho nhiều câu trả lời",
+        "C là bất định quá trình vì không thấy nguồn hoặc bước đã chạy",
+        "Cách xử lý A là hỏi lại thông tin còn thiếu",
+        "Cách xử lý C là ghi lại hoặc hiện nguồn, phiên bản hay lời gọi công cụ"
+      ],
+      "sectionIds": [
+        "product-uncertainty"
+      ],
+      "sourcePages": [
+        8
+      ]
+    },
+    {
+      "id": "d05-drift-routing",
+      "prompt": "Tháng trước, trợ lý của một cửa hàng trả lời đúng phí giao hàng là 20.000 đồng. Đầu tháng này cửa hàng tăng phí lên 30.000 đồng nhưng tài liệu trợ lý đọc chưa được cập nhật. Mã nguồn, lời nhắc và mô hình đều giữ nguyên. Trợ lý vẫn trả lời 20.000 đồng.\n\n1. Vì sao không ai sửa mã mà câu trả lời lại trở thành sai? Nguồn thay đổi nằm ở đâu?\n2. Thiết kế đường xử lý theo bốn bước Detect, Route, Recover, Learn cho lỗi này. Mỗi bước viết một câu.\n3. Sau khi cập nhật tài liệu, cần làm gì để biết những câu khác không bị ảnh hưởng?",
+      "sampleAnswer": "1. Thực tế đã đổi nhưng dữ liệu trợ lý đọc còn cũ. Nguồn thay đổi là dữ liệu hoặc ngữ cảnh, không phải mã, lời nhắc hay mô hình.\n2. Detect: kiểm ngày hiệu lực của tài liệu phí và phát hiện tài liệu đã hết hạn. Route: không đưa ra con số, chuyển cho nhân viên hoặc tra bảng phí hiện hành. Recover: cho khách thấy nguồn, báo lại phí đúng và cho sửa đơn. Learn: ghi lại ca sai cùng phiên bản tài liệu, rồi thêm vào bộ ca kiểm.\n3. Chạy lại bộ ca đại diện với tài liệu mới và so với kết quả trước đó, có ghi phiên bản.",
+      "keyPoints": [
+        "Xác định nguồn thay đổi là dữ liệu hoặc tài liệu phí đã cũ, không phải mã hay mô hình",
+        "Detect nêu dấu hiệu phát hiện được, như tài liệu hết hiệu lực hoặc quá hạn cập nhật",
+        "Route chọn đường an toàn, như không báo con số, tra nguồn hiện hành hoặc chuyển người",
+        "Recover cho phép sửa lại kết quả sai và Learn ghi lại ca lỗi để cải thiện",
+        "Chạy lại bộ ca kiểm đại diện sau khi cập nhật"
+      ],
+      "sectionIds": [
+        "product-uncertainty"
+      ],
+      "sourcePages": [
+        9,
+        11
+      ]
+    },
+    {
+      "id": "d05-task-boundary",
+      "prompt": "Một công ty bảo hiểm muốn dùng AI trong quy trình bồi thường gồm bốn việc:\nA. Gửi tin xác nhận đã nhận hồ sơ, nội dung cố định.\nB. Tóm tắt hồ sơ 30 trang cho nhân viên thẩm định.\nC. Từ chối bồi thường. Khách khó khiếu nại lại, và quyết định sai gây thiệt hại lớn.\nD. Xếp hồ sơ vào nhóm xe hoặc sức khỏe. Nhân viên đổi nhóm được bằng một cú bấm.\n\n1. Với A và C, chọn để AI tự làm hay để người quyết định. Giải thích dựa trên hậu quả và khả năng sửa.\n2. Giám đốc nói: “AI đúng 99% thì cho tự động hết.” Chỉ ra điểm chưa ổn.\n3. Bản mô tả chỉ ghi “có người duyệt” cho việc B. Viết lại cho rõ: người đó làm gì và kết quả duyệt đi đâu?\n4. Cần xem số liệu nào trước khi cho AI tự xếp nhóm ở việc D mà không cần người xem từng hồ sơ?",
+      "sampleAnswer": "1. A để hệ thống tự gửi vì nội dung cố định, sai thì ít hại và dễ gửi lại. C phải do người có trách nhiệm quyết định vì sai gây thiệt hại lớn và khó đảo ngược. AI chỉ nên chuẩn bị thông tin.\n2. 99% là con số chung, không cho biết 1% sai rơi vào đâu. Với 1.000 hồ sơ có thể có khoảng 10 quyết định sai, và một lần từ chối nhầm đã rất nặng. Mức tự động phải xét theo từng việc.\n3. Ví dụ: “Nhân viên thẩm định đối chiếu bản tóm tắt với hồ sơ gốc, sửa hoặc từ chối bản tóm tắt. Bản đã duyệt được lưu vào hồ sơ, lý do sửa được ghi lại để đánh giá AI.”\n4. Tỷ lệ nhân viên phải đổi nhóm, tỷ lệ chuyển người, loại hồ sơ hay bị xếp sai và hậu quả của những lần sai.",
+      "keyPoints": [
+        "A cho tự động vì nội dung cố định hoặc sai ít hại, dễ sửa",
+        "C để người có trách nhiệm quyết định vì hậu quả lớn và khó đảo ngược",
+        "Chỉ ra tỷ lệ đúng chung không đủ, phải xét hậu quả và khả năng sửa của từng việc",
+        "Mô tả lại vai trò người duyệt ở việc B, gồm hành động cụ thể và nơi nhận kết quả duyệt",
+        "Nêu số liệu thực tế cần xem, như tỷ lệ sửa nhóm, tỷ lệ chuyển người hoặc hậu quả các lần sai"
+      ],
+      "sectionIds": [
+        "automation-and-human"
+      ],
+      "sourcePages": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    {
+      "id": "d05-precision-recall",
+      "prompt": "Một nhà máy dùng camera AI tìm sản phẩm lỗi. Lớp dương là “sản phẩm lỗi”. Trong 2.000 sản phẩm đã được kiểm tay, có 80 sản phẩm lỗi thật. AI gắn cờ 100 sản phẩm, trong đó 60 sản phẩm lỗi thật.\n\n1. Tính TP, FP, FN, TN.\n2. Tính precision và recall, ghi rõ công thức.\n3. Một bạn nói: “AI đúng 97% nên rất tốt.” Kiểm con số này và giải thích vì sao nó chưa cho biết AI bắt lỗi tốt đến đâu.",
+      "sampleAnswer": "1. TP = 60. FP = 100 − 60 = 40. FN = 80 − 60 = 20. TN = 2.000 − 60 − 40 − 20 = 1.880.\n2. Precision = TP ÷ (TP + FP) = 60 ÷ 100 = 60%. Recall = TP ÷ (TP + FN) = 60 ÷ 80 = 75%.\n3. Tỷ lệ đúng chung = (60 + 1.880) ÷ 2.000 = 97%, con số đúng. Nhưng phần lớn là sản phẩm tốt nên AI dễ đúng. Nếu không gắn cờ sản phẩm nào, tỷ lệ này vẫn là 96%. Thực tế AI bỏ sót 20 trên 80 sản phẩm lỗi, và 40 trên 100 cảnh báo là nhầm.",
+      "keyPoints": [
+        "TP = 60 và FP = 40",
+        "FN = 20 và TN = 1.880",
+        "Precision là 60%",
+        "Recall là 75%",
+        "Giải thích 97% cao chủ yếu vì đa số sản phẩm là tốt, nên nó che việc bỏ sót hoặc báo nhầm"
+      ],
+      "sectionIds": [
+        "product-requirement-eval"
+      ],
+      "sourcePages": [
+        22,
+        23
+      ]
+    },
+    {
+      "id": "d05-error-cost",
+      "prompt": "Một ứng dụng phát hiện khói trong bếp và gửi cảnh báo. Lớp dương là “có cháy”. Có hai phiên bản, thử trên cùng bộ dữ liệu có 20 vụ cháy thật:\nBản X: gửi 18 cảnh báo, 16 đúng.\nBản Y: gửi 50 cảnh báo, 19 đúng.\n\n1. Trong ứng dụng này, báo nhầm nghĩa là gì và bỏ sót nghĩa là gì? Nêu hậu quả của mỗi loại.\n2. Tính số báo nhầm và số bỏ sót của mỗi bản.\n3. Nếu bỏ sót gây hại lớn hơn nhiều, bạn chọn bản nào? Nêu cái giá phải trả và một cách thiết kế để giảm cái giá đó.\n4. Viết một yêu cầu sản phẩm có ngưỡng đo được và có cách xử lý khi hệ thống không chắc.",
+      "sampleAnswer": "1. Báo nhầm là báo cháy khi không có cháy, gây phiền và khiến người dùng dần bỏ qua cảnh báo. Bỏ sót là có cháy mà không báo, có thể gây thiệt hại về người và tài sản.\n2. Bản X: 2 báo nhầm, 4 bỏ sót. Bản Y: 31 báo nhầm, 1 bỏ sót.\n3. Chọn bản Y vì chỉ bỏ sót 1 vụ. Cái giá là 31 báo nhầm. Có thể giảm phiền bằng cách kèm hình ảnh và nút xác nhận nhanh, hoặc chia mức cảnh báo nhẹ và khẩn.\n4. Ví dụ: “Phát hiện ít nhất 95% vụ cháy trên bộ kiểm. Khi tín hiệu chưa rõ, gửi cảnh báo mức nhẹ kèm hình và hỏi người dùng xác nhận. Không phản hồi trong 30 giây thì chuyển sang mức khẩn.”",
+      "keyPoints": [
+        "Nêu đúng báo nhầm là báo khi không có cháy và bỏ sót là có cháy mà không báo, kèm hậu quả",
+        "Bản X có 2 báo nhầm và 4 bỏ sót",
+        "Bản Y có 31 báo nhầm và 1 bỏ sót",
+        "Chọn bản Y, nêu cái giá là nhiều báo nhầm và một cách giảm phiền hợp lý",
+        "Yêu cầu sản phẩm có ngưỡng bằng số và cách xử lý khi không chắc"
+      ],
+      "sectionIds": [
+        "product-requirement-eval"
+      ],
+      "sourcePages": [
+        18,
+        19,
+        22,
+        24,
+        25
+      ]
+    },
+    {
+      "id": "d05-finding-to-spec",
+      "prompt": "Nhóm bạn thử một ứng dụng lịch có AI. Người dùng gõ: “Dời mấy cuộc họp không quan trọng sang tuần sau.” AI dời luôn 5 cuộc, trong đó có buổi gặp khách hàng lớn. Ứng dụng chỉ hiện dòng “AI có thể mắc lỗi” và không có cách khôi phục.\n\n1. Viết phát hiện này theo mẫu: khi người dùng làm gì, AI sai thế nào, hậu quả là gì.\n2. Lỗi thuộc những lớp nào? Chọn hai lớp trong số: cam kết sản phẩm, ý định, dữ liệu và công cụ, an toàn và hành vi, khả năng phục hồi trong giao diện. Giải thích.\n3. Viết quyết định sửa, nêu rõ ứng dụng làm gì trước khi dời lịch và sau khi dời lịch.\n4. Vì sao dòng “AI có thể mắc lỗi” là chưa đủ?\n5. Nêu một chỉ số để biết bản sửa có hiệu quả.",
+      "sampleAnswer": "1. Khi người dùng yêu cầu dời các cuộc họp “không quan trọng”, AI tự đoán tiêu chí và dời cả buổi gặp khách hàng lớn. Hậu quả là người dùng có thể lỡ hẹn và mất uy tín với khách.\n2. Ý định: “không quan trọng” mơ hồ nhưng AI không hỏi lại. Khả năng phục hồi: dời xong không có cách hoàn tác.\n3. Trước khi dời, hiện danh sách dự kiến để người dùng bỏ chọn và xác nhận, hoặc hỏi lại thế nào là không quan trọng. Sau khi dời, hiện kết quả kèm nút hoàn tác.\n4. Dòng đó không cho biết sai ở đâu và không giúp sửa. Người dùng vẫn phải tự tìm và dời lại từng cuộc.\n5. Tỷ lệ cuộc họp bị người dùng bỏ chọn hoặc hoàn tác, đo trước và sau khi sửa.",
+      "keyPoints": [
+        "Viết phát hiện đủ tình huống kích hoạt, lỗi của AI và hậu quả",
+        "Chọn lớp ý định vì yêu cầu mơ hồ mà AI tự đoán",
+        "Chọn lớp khả năng phục hồi vì không có cách hoàn tác",
+        "Quyết định sửa có bước hỏi lại hoặc xác nhận trước khi dời và có hoàn tác hoặc sửa sau khi dời",
+        "Giải thích dòng cảnh báo chung không giúp người dùng thấy lỗi cụ thể hoặc sửa được",
+        "Nêu chỉ số đo được, như tỷ lệ hoàn tác hoặc tỷ lệ sửa"
+      ],
+      "sectionIds": [
+        "ux-failure-to-spec"
+      ],
+      "sourcePages": [
+        27,
+        29,
+        30,
+        31
+      ]
+    },
+    {
+      "id": "d05-evidence-slice",
+      "prompt": "Một nhóm muốn làm “trợ lý AI cho thư viện”. Nhóm đã quan sát 40 lượt hỏi ở quầy: 26 lượt thủ thư phải hỏi lại vì người đọc chỉ nhớ nội dung sách mà không nhớ tên. Mỗi lượt như vậy mất khoảng 6 phút.\n\n1. Tính tỷ lệ lượt phải hỏi lại. Viết một nhận định rút ra từ bằng chứng này, không chỉ lặp lại con số.\n2. “Trợ lý AI cho thư viện” còn quá rộng. Viết lại thành một phần nhỏ cần dựng, gồm: người dùng nào, tác vụ nào, AI quyết định gì và một trường hợp lỗi được xử lý.\n3. Nêu một cách làm không dùng AI để so sánh với bản thử.\n4. Nhóm cần đo gì để biết bản thử tốt hơn cách hiện tại?",
+      "sampleAnswer": "1. 26 ÷ 40 = 65%. Nhận định: người đọc không thiếu ý muốn tìm sách, họ thiếu cách biến nội dung mơ hồ thành từ khóa mà hệ thống tra được.\n2. Ví dụ: “Người đọc không nhớ tên sách mô tả nội dung bằng lời. AI gợi ý ba cuốn trong danh mục thư viện. Nếu không có cuốn nào khớp, AI hỏi thêm một câu rồi chuyển cho thủ thư.”\n3. Một biểu mẫu có sẵn các ô thể loại, nhân vật, thời gian xuất bản để lọc danh mục.\n4. Thời gian tìm được sách so với khoảng 6 phút hiện tại, tỷ lệ tìm đúng cuốn và tỷ lệ phải chuyển cho thủ thư.",
+      "keyPoints": [
+        "Tính đúng tỷ lệ 65%",
+        "Nhận định nêu nguyên nhân sâu hơn, như người đọc khó chuyển nội dung nhớ được thành từ khóa tra cứu",
+        "Phần cần dựng nêu rõ nhóm người dùng, một tác vụ và một quyết định của AI",
+        "Phần cần dựng có một nhánh xử lý khi AI không tìm được hoặc sai",
+        "Nêu một cách làm không dùng AI để so sánh, như biểu mẫu hoặc bộ lọc",
+        "Nêu số đo so được với hiện tại, như thời gian tìm hoặc tỷ lệ tìm đúng"
+      ],
+      "sectionIds": [
+        "research-build-slice"
+      ],
+      "sourcePages": [
+        33,
+        34,
+        35
+      ]
+    },
+    {
+      "id": "d05-four-paths",
+      "prompt": "Một ứng dụng chụp hóa đơn rồi AI tự điền loại chi tiêu: ăn uống, đi lại, nhà cửa hoặc khác. Viết đặc tả bốn nhánh cho tính năng này. Mỗi nhánh nêu điều người dùng thấy hoặc làm:\n1. Happy: AI đúng và có đủ dữ kiện.\n2. Low-confidence: hóa đơn mờ, AI không chắc.\n3. Failure: AI điền sai loại.\n4. Correction: người dùng đã sửa. Dữ liệu sửa đi đâu?\n\n5. Một bạn viết: “Người dùng sửa nhãn thì AI tự thông minh lên ngay.” Giải thích vì sao câu này chưa đúng.",
+      "sampleAnswer": "1. Ứng dụng hiện loại đã điền cùng tên cửa hàng và số tiền. Người dùng bấm một lần để xác nhận.\n2. Ứng dụng báo chưa đọc rõ, đưa hai loại khả dĩ để chọn hoặc đề nghị chụp lại.\n3. Người dùng đổi loại ngay trên hóa đơn hoặc bấm hoàn tác.\n4. Ghi loại cũ, loại mới và lý do vào nhật ký chỉnh sửa. Dữ liệu này được xem lại để thêm vào bộ kiểm hoặc sửa quy tắc.\n5. Sửa nhãn chỉ tạo ra dữ liệu. Cần có người hoặc quy trình xem lại, cập nhật quy tắc hay mô hình, rồi chạy lại bộ kiểm. Có lần sửa có thể sai hoặc chỉ là sở thích riêng.",
+      "keyPoints": [
+        "Happy cho người dùng thấy kết quả và chấp nhận nhanh",
+        "Low-confidence không tự điền chắc chắn mà hỏi lại, đưa lựa chọn hoặc đề nghị chụp lại",
+        "Failure cho người dùng sửa trực tiếp, hoàn tác hoặc chuyển người",
+        "Correction lưu lần sửa vào nhật ký hoặc bộ kiểm để dùng về sau",
+        "Giải thích lần sửa chỉ là dữ liệu, phải qua xem lại và cập nhật thì hệ thống mới thay đổi"
+      ],
+      "sectionIds": [
+        "research-build-slice"
+      ],
+      "sourcePages": [
+        37,
+        38
+      ]
+    }
+  ]
+}

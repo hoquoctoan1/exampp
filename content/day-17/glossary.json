@@ -1,0 +1,394 @@
+{
+  "day": 17,
+  "terms": [
+    {
+      "id": "memory",
+      "label": "Bộ nhớ (memory)",
+      "quickExplanation": "Dữ kiện và trạng thái hệ thống giữ để dùng lại.",
+      "knowledgePath": [
+        "Kiến trúc tác nhân AI",
+        "Các loại bộ nhớ"
+      ],
+      "flowSteps": [
+        "Nhận thông tin và phạm vi.",
+        "Bộ nhớ — lưu, tìm và chọn phần liên quan.",
+        "Trả ngữ cảnh hoặc trạng thái dùng lại."
+      ],
+      "example": "Đọc sở thích khi mở tiến trình mới.",
+      "sourcePages": [
+        5,
+        6,
+        11
+      ]
+    },
+    {
+      "id": "short-term-memory",
+      "label": "Bộ nhớ ngắn hạn (short-term memory)",
+      "quickExplanation": "Trạng thái và lịch sử đang cần cho phiên hiện tại.",
+      "knowledgePath": [
+        "Kiến trúc tác nhân AI",
+        "Các loại bộ nhớ"
+      ],
+      "flowSteps": [
+        "Nhận lượt mới và thông tin phiên.",
+        "Bộ nhớ ngắn hạn — thêm, cắt hoặc tóm tắt theo giới hạn.",
+        "Trả ngữ cảnh đang làm."
+      ],
+      "example": "Mã vé đang tra trong chat.",
+      "sourcePages": [
+        11,
+        12
+      ]
+    },
+    {
+      "id": "long-term-memory",
+      "label": "Bộ nhớ dài hạn (long-term memory)",
+      "quickExplanation": "Bản ghi bền vững có thể dùng lại trong những phiên phù hợp.",
+      "knowledgePath": [
+        "Kiến trúc tác nhân AI",
+        "Các loại bộ nhớ"
+      ],
+      "flowSteps": [
+        "Nhận sở thích hoặc dữ kiện đã xác nhận.",
+        "Bộ nhớ dài hạn — lưu theo phạm vi và vòng đời.",
+        "Trả bản ghi có thể truy xuất lại."
+      ],
+      "example": "Sở thích Python qua phiên.",
+      "sourcePages": [
+        11,
+        13,
+        26
+      ]
+    },
+    {
+      "id": "episodic-memory",
+      "label": "Bộ nhớ tình huống (episodic memory)",
+      "quickExplanation": "Lịch sử một tình huống với nhiệm vụ, hành động và kết quả.",
+      "knowledgePath": [
+        "Kiến trúc tác nhân AI",
+        "Các loại bộ nhớ"
+      ],
+      "flowSteps": [
+        "Nhận trace, kết quả và bài học.",
+        "Bộ nhớ tình huống — ghi rồi tìm tình huống gần.",
+        "Trả kinh nghiệm có thể đối chiếu."
+      ],
+      "example": "Tìm lần xử lý lỗi tương tự.",
+      "sourcePages": [
+        11,
+        17
+      ]
+    },
+    {
+      "id": "semantic-memory",
+      "label": "Bộ nhớ tri thức (semantic memory)",
+      "quickExplanation": "Kho tri thức hoặc dữ kiện miền có thể tìm theo nội dung.",
+      "knowledgePath": [
+        "Kiến trúc tác nhân AI",
+        "Các loại bộ nhớ"
+      ],
+      "flowSteps": [
+        "Nhận tài liệu và nguồn.",
+        "Bộ nhớ tri thức — lập chỉ mục rồi truy xuất.",
+        "Trả đoạn hoặc dữ kiện có nguồn."
+      ],
+      "example": "Lấy chính sách đúng phiên bản.",
+      "sourcePages": [
+        11,
+        18,
+        19
+      ]
+    },
+    {
+      "id": "memory-router",
+      "label": "Bộ định tuyến bộ nhớ (memory router)",
+      "quickExplanation": "Chọn nguồn bộ nhớ phù hợp với truy vấn và quyền.",
+      "knowledgePath": [
+        "Kiến trúc tác nhân AI",
+        "Ghi và đọc qua phiên"
+      ],
+      "flowSteps": [
+        "Nhận ý định, người dùng và kho khả dụng.",
+        "Bộ định tuyến bộ nhớ — chọn loại kho và điều kiện đọc.",
+        "Trả truy vấn có phạm vi."
+      ],
+      "example": "Hỏi sở thích thì chọn hồ sơ thay vì tài liệu chính sách.",
+      "sourcePages": [
+        19,
+        38
+      ]
+    },
+    {
+      "id": "namespace",
+      "label": "Không gian định danh (namespace)",
+      "quickExplanation": "Phạm vi phân chia bản ghi theo người, tổ chức hoặc chủ đề.",
+      "knowledgePath": [
+        "Kiến trúc tác nhân AI",
+        "Ghi và đọc qua phiên"
+      ],
+      "flowSteps": [
+        "Nhận định danh đã xác thực.",
+        "Không gian định danh — gắn truy vấn hoặc bản ghi vào phạm vi.",
+        "Trả đường kho được phép."
+      ],
+      "example": "org1/A tách khỏi org1/B.",
+      "sourcePages": [
+        26
+      ]
+    },
+    {
+      "id": "provenance",
+      "label": "Nguồn gốc dữ liệu (provenance)",
+      "quickExplanation": "Dữ kiện mô tả thông tin từ đâu và ở phiên bản nào.",
+      "knowledgePath": [
+        "Kiến trúc tác nhân AI",
+        "Ghi và đọc qua phiên"
+      ],
+      "flowSteps": [
+        "Nhận nội dung, thời điểm và nguồn.",
+        "Nguồn gốc dữ liệu — ghi nguồn và liên kết bản ghi.",
+        "Trả đường kiểm chứng."
+      ],
+      "example": "Giữ nguồn cho sở thích v2 của A.",
+      "sourcePages": [
+        22,
+        26,
+        32,
+        33,
+        34
+      ]
+    },
+    {
+      "id": "ttl",
+      "label": "Thời hạn tồn tại (time to live)",
+      "quickExplanation": "Thời gian hoặc mốc hiệu lực của dữ kiện.",
+      "knowledgePath": [
+        "Kiến trúc tác nhân AI",
+        "Ghi và đọc qua phiên"
+      ],
+      "flowSteps": [
+        "Nhận mốc tạo và chỉ định thời hạn.",
+        "Thời hạn tồn tại — tính và kiểm trước truy xuất.",
+        "Trả bản ghi còn hiệu lực hoặc hết hạn."
+      ],
+      "example": "Lời nhắc tạm hết hạn sau kỳ đã định.",
+      "sourcePages": [
+        22,
+        26
+      ]
+    },
+    {
+      "id": "consent",
+      "label": "Đồng ý sử dụng dữ liệu (consent)",
+      "quickExplanation": "Tín hiệu cho phép một mục đích ghi nhớ theo quy tắc của hệ thống.",
+      "knowledgePath": [
+        "Kiến trúc tác nhân AI",
+        "Ghi và đọc qua phiên"
+      ],
+      "flowSteps": [
+        "Nhận yêu cầu lưu và người có quyền.",
+        "Đồng ý sử dụng dữ liệu — ghi hoặc kiểm phạm vi cho phép.",
+        "Trả cho lưu, rút lại hoặc giữ ngoài kho."
+      ],
+      "example": "A đồng ý lưu ngôn ngữ ví dụ.",
+      "sourcePages": [
+        22,
+        26
+      ]
+    },
+    {
+      "id": "token-budget",
+      "label": "Ngân sách token (token budget)",
+      "quickExplanation": "Phần dung lượng gán cho các lớp ngữ cảnh và kết quả.",
+      "knowledgePath": [
+        "Kiến trúc tác nhân AI",
+        "Ngân sách ngữ cảnh"
+      ],
+      "flowSteps": [
+        "Nhận giới hạn cửa sổ và nhu cầu.",
+        "Ngân sách token — phân bổ và đo trước gọi.",
+        "Trả các ngưỡng cho từng lớp."
+      ],
+      "example": "Bốn phần bộ nhớ cộng thành 2.000 token.",
+      "sourcePages": [
+        9,
+        27,
+        28
+      ]
+    },
+    {
+      "id": "context-engineering",
+      "label": "Kỹ thuật ngữ cảnh (context engineering)",
+      "quickExplanation": "Chọn, tổ chức và giới hạn thông tin đưa vào mô hình.",
+      "knowledgePath": [
+        "Kiến trúc tác nhân AI",
+        "Ngân sách ngữ cảnh"
+      ],
+      "flowSteps": [
+        "Nhận tác vụ, lịch sử, chính sách và kết quả tra.",
+        "Kỹ thuật ngữ cảnh — xếp lớp theo quyền và độ liên quan.",
+        "Trả ngữ cảnh đủ dùng."
+      ],
+      "example": "Giữ chính sách, chọn ký ức theo nhiệm vụ.",
+      "sourcePages": [
+        8,
+        9,
+        28,
+        29,
+        30
+      ]
+    },
+    {
+      "id": "compaction",
+      "label": "Nén ngữ cảnh (context compaction)",
+      "quickExplanation": "Tóm tắt phần lịch sử để tiếp tục phiên trong ngân sách.",
+      "knowledgePath": [
+        "Kiến trúc tác nhân AI",
+        "Ngân sách ngữ cảnh"
+      ],
+      "flowSteps": [
+        "Nhận lịch sử, áp lực và các mục bắt buộc.",
+        "Nén ngữ cảnh — tóm tắt rồi dựng lại cùng lượt gần.",
+        "Trả ngữ cảnh rút gọn."
+      ],
+      "example": "Giữ mã vé, ràng buộc và định danh nguồn.",
+      "sourcePages": [
+        27,
+        28
+      ]
+    },
+    {
+      "id": "eviction",
+      "label": "Loại mục khỏi ngữ cảnh (eviction)",
+      "quickExplanation": "Gỡ dữ liệu theo quy tắc ưu tiên mà hệ thống nêu trước.",
+      "knowledgePath": [
+        "Kiến trúc tác nhân AI",
+        "Ngân sách ngữ cảnh"
+      ],
+      "flowSteps": [
+        "Nhận các mục và chế độ giữ.",
+        "Loại mục khỏi ngữ cảnh — kiểm điều kiện rồi bỏ mục thấp ưu tiên.",
+        "Trả ngữ cảnh sau cắt."
+      ],
+      "example": "Bỏ công cụ trả về cũ đã lưu và giữ quy tắc.",
+      "sourcePages": [
+        8,
+        38
+      ]
+    },
+    {
+      "id": "policy-context",
+      "label": "Ngữ cảnh chính sách (policy context)",
+      "quickExplanation": "Phần chỉ dẫn quyết định quyền và giới hạn hành vi.",
+      "knowledgePath": [
+        "Kiến trúc tác nhân AI",
+        "Ngân sách ngữ cảnh"
+      ],
+      "flowSteps": [
+        "Nhận quy tắc có thẩm quyền.",
+        "Ngữ cảnh chính sách — nạp trước và kiểm xung đột.",
+        "Trả giới hạn giữ qua các lượt."
+      ],
+      "example": "Sở thích người dùng không cấp thêm quyền gửi.",
+      "sourcePages": [
+        8,
+        29,
+        30
+      ]
+    },
+    {
+      "id": "heartbeat",
+      "label": "Tín hiệu chạy nền theo nhịp (heartbeat)",
+      "quickExplanation": "Tín hiệu đánh thức việc bảo trì định kỳ trong phạm vi đã cấp.",
+      "knowledgePath": [
+        "Kiến trúc tác nhân AI",
+        "Duy trì tri thức và việc nền"
+      ],
+      "flowSteps": [
+        "Nhận lịch và trạng thái có quyền đọc.",
+        "Tín hiệu chạy nền theo nhịp — kiểm chính sách và chạy việc được phép.",
+        "Trả danh sách việc hoặc bản nháp cập nhật."
+      ],
+      "example": "Đề xuất gộp ghi chú trùng.",
+      "sourcePages": [
+        31,
+        32
+      ]
+    },
+    {
+      "id": "compiled-kb",
+      "label": "Kho tri thức biên soạn (compiled knowledge base)",
+      "quickExplanation": "Tập trang đã tổng hợp từ nguồn thô có liên kết và quy tắc cập nhật.",
+      "knowledgePath": [
+        "Kiến trúc tác nhân AI",
+        "Duy trì tri thức và việc nền"
+      ],
+      "flowSteps": [
+        "Nhận nguồn thô và quy tắc biên tập.",
+        "Kho tri thức biên soạn — biên soạn, nối và đánh dấu mâu thuẫn.",
+        "Trả trang tri thức kiểm được."
+      ],
+      "example": "Wiki ghi chính sách v2 và ID nguồn.",
+      "sourcePages": [
+        33,
+        34
+      ]
+    },
+    {
+      "id": "memory-poisoning",
+      "label": "Nhiễm bẩn bộ nhớ (memory poisoning)",
+      "quickExplanation": "Lưu dữ kiện không đáng tin khiến các lượt tương lai dùng thông tin sai.",
+      "knowledgePath": [
+        "Kiến trúc tác nhân AI",
+        "Duy trì tri thức và việc nền"
+      ],
+      "flowSteps": [
+        "Nhận bản ghi ứng viên và mức tin cậy.",
+        "Nhiễm bẩn bộ nhớ — kiểm quyền, nguồn, loại ghi trước lưu.",
+        "Trả bản ghi hợp lệ hoặc chặn."
+      ],
+      "example": "Từ chối ghi hồ sơ từ bản nháp chưa duyệt.",
+      "sourcePages": [
+        32
+      ]
+    },
+    {
+      "id": "memory-hit-rate",
+      "label": "Tỷ lệ truy xuất bộ nhớ đúng (memory hit rate)",
+      "quickExplanation": "Phần ca cần truy xuất mà hệ thống tìm được bản ghi kỳ vọng.",
+      "knowledgePath": [
+        "Kiến trúc tác nhân AI",
+        "Đo chất lượng bộ nhớ"
+      ],
+      "flowSteps": [
+        "Nhận ca có đáp án và nhật ký lấy dữ liệu.",
+        "Tỷ lệ truy xuất bộ nhớ đúng — đếm đúng rồi chia số ca đủ điều kiện.",
+        "Trả tỷ lệ truy xuất đúng."
+      ],
+      "example": "6/8 ca đúng là 75%.",
+      "sourcePages": [
+        38
+      ]
+    },
+    {
+      "id": "benchmark",
+      "label": "Bộ đo chuẩn (benchmark)",
+      "quickExplanation": "Tập ca và cách đo dùng so chất lượng qua cấu hình.",
+      "knowledgePath": [
+        "Kiến trúc tác nhân AI",
+        "Đo chất lượng bộ nhớ"
+      ],
+      "flowSteps": [
+        "Nhận ca qua phiên, mục tiêu và cấu hình.",
+        "Bộ đo chuẩn — chạy đồng nhất rồi tổng hợp.",
+        "Trả bảng khác biệt có mẫu số."
+      ],
+      "example": "So có nhớ và không nhớ, cộng ca cô lập.",
+      "sourcePages": [
+        37,
+        38,
+        39
+      ]
+    }
+  ]
+}

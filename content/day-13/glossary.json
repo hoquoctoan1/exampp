@@ -1,0 +1,473 @@
+{
+  "day": 13,
+  "terms": [
+    {
+      "id": "cost-per-success",
+      "label": "Chi phí trên mỗi việc thành công (cost per successful task)",
+      "quickExplanation": "Tổng chi phí của mọi việc chia số việc đáp ứng điều kiện thành công.",
+      "knowledgePath": [
+        "Kinh tế sản phẩm AI",
+        "Đo chi phí, hiệu quả và bằng chứng pilot",
+        "Đo chi phí thật"
+      ],
+      "flowSteps": [
+        "Nhận chi phí và kết quả theo việc.",
+        "Chi phí trên mỗi việc thành công — cộng và chia theo mẫu số đã chốt.",
+        "Trả đồng trên việc thành công."
+      ],
+      "example": "124,2 triệu chia 31.500 bằng xấp xỉ 3.943 đồng.",
+      "sourcePages": [
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "id": "trace",
+      "label": "Dấu vết thực thi (trace)",
+      "quickExplanation": "Bản ghi các sự kiện liên kết dưới cùng mã công việc hoặc lượt chạy.",
+      "knowledgePath": [
+        "Kinh tế sản phẩm AI",
+        "Đo chi phí, hiệu quả và bằng chứng pilot",
+        "Đo chi phí thật"
+      ],
+      "flowSteps": [
+        "Nhận lần gọi model, tool và quyết định.",
+        "Dấu vết thực thi — gắn mã và ghi trình tự.",
+        "Trả đường theo dõi chi phí hoặc lỗi."
+      ],
+      "example": "Nối lần gọi thêm với vé ban đầu.",
+      "sourcePages": [
+        13,
+        46
+      ]
+    },
+    {
+      "id": "outcome",
+      "label": "Kết quả công việc (outcome)",
+      "quickExplanation": "Trạng thái cuối của công việc xét theo tiêu chí đã định.",
+      "knowledgePath": [
+        "Kinh tế sản phẩm AI",
+        "Đo chi phí, hiệu quả và bằng chứng pilot",
+        "Đo chi phí thật"
+      ],
+      "flowSteps": [
+        "Nhận vé, hành động và quan sát tiếp theo.",
+        "Kết quả công việc — kiểm điều kiện hoàn tất.",
+        "Trả đạt, không đạt hoặc chưa đủ quan sát."
+      ],
+      "example": "Chờ bảy ngày xem khách có mở lại.",
+      "sourcePages": [
+        11,
+        61
+      ]
+    },
+    {
+      "id": "rework",
+      "label": "Làm lại (rework)",
+      "quickExplanation": "Công việc sửa hoặc làm lại khi đầu ra ban đầu không dùng được.",
+      "knowledgePath": [
+        "Kinh tế sản phẩm AI",
+        "Đo chi phí, hiệu quả và bằng chứng pilot",
+        "Đo chi phí thật"
+      ],
+      "flowSteps": [
+        "Nhận kết quả lỗi và yêu cầu gốc.",
+        "Làm lại — người hoặc hệ thống thực hiện lại.",
+        "Trả kết quả sửa và chi phí thêm."
+      ],
+      "example": "Nhân viên mất 15 phút để sửa vé.",
+      "sourcePages": [
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "id": "retry",
+      "label": "Thử lại (retry)",
+      "quickExplanation": "Chạy lại một lần khi lượt trước chưa đạt theo quy tắc.",
+      "knowledgePath": [
+        "Kinh tế sản phẩm AI",
+        "Đo chi phí, hiệu quả và bằng chứng pilot",
+        "Kinh tế thử lại"
+      ],
+      "flowSteps": [
+        "Nhận lỗi và số vòng còn lại.",
+        "Thử lại — thử bước phù hợp.",
+        "Trả kết quả mới hoặc kết thúc."
+      ],
+      "example": "Sau lần 1 còn 20 ca thì chạy 20 ở lần 2.",
+      "sourcePages": [
+        14,
+        15
+      ]
+    },
+    {
+      "id": "pass-at-k",
+      "label": "Đạt ít nhất một lần (pass@k)",
+      "quickExplanation": "Xác suất hoặc tỷ lệ có ít nhất một lần đạt trong k lần thử.",
+      "knowledgePath": [
+        "Kinh tế sản phẩm AI",
+        "Đo chi phí, hiệu quả và bằng chứng pilot",
+        "Kinh tế thử lại"
+      ],
+      "flowSteps": [
+        "Nhận k lượt và nhãn đạt.",
+        "Đạt ít nhất một lần — kiểm có ít nhất một lần đúng.",
+        "Trả tỷ lệ ít nhất một lần đạt."
+      ],
+      "example": "p=0,8 và k=3 cho 99,2% theo giả định độc lập.",
+      "sourcePages": [
+        15,
+        61
+      ]
+    },
+    {
+      "id": "pass-power-k",
+      "label": "Đạt cả k lần (pass^k)",
+      "quickExplanation": "Xác suất hoặc tỷ lệ đạt ở tất cả k lượt.",
+      "knowledgePath": [
+        "Kinh tế sản phẩm AI",
+        "Đo chi phí, hiệu quả và bằng chứng pilot",
+        "Kinh tế thử lại"
+      ],
+      "flowSteps": [
+        "Nhận k lượt và nhãn đạt.",
+        "Đạt cả k lần — kiểm toàn bộ lượt đều đúng.",
+        "Trả tỷ lệ đạt ổn định."
+      ],
+      "example": "0,8³ bằng 51,2% nếu độc lập.",
+      "sourcePages": [
+        15,
+        61
+      ]
+    },
+    {
+      "id": "routing",
+      "label": "Định tuyến xử lý (routing)",
+      "quickExplanation": "Chọn đường xử lý dựa trên nhóm độ khó, rủi ro hoặc chi phí.",
+      "knowledgePath": [
+        "Kinh tế sản phẩm AI",
+        "Đo chi phí, hiệu quả và bằng chứng pilot",
+        "Kinh tế thử lại"
+      ],
+      "flowSteps": [
+        "Nhận yêu cầu và tín hiệu phân loại.",
+        "Định tuyến xử lý — chọn tuyến theo quy tắc.",
+        "Trả tuyến agent hoặc người."
+      ],
+      "example": "Chuyển ca quốc tế khó cho người sớm.",
+      "sourcePages": [
+        18,
+        19
+      ]
+    },
+    {
+      "id": "sensitivity-analysis",
+      "label": "Phân tích độ nhạy (sensitivity analysis)",
+      "quickExplanation": "Thay một hay nhiều giả định để xem chỉ số thay đổi ra sao.",
+      "knowledgePath": [
+        "Kinh tế sản phẩm AI",
+        "Đo chi phí, hiệu quả và bằng chứng pilot",
+        "Kinh tế thử lại"
+      ],
+      "flowSteps": [
+        "Nhận mô hình chi phí và dải giả định.",
+        "Phân tích độ nhạy — tính lại từng kịch bản.",
+        "Trả mức thay đổi của chỉ số."
+      ],
+      "example": "Tăng tiền xem lại 10 triệu và tính lại lợi ích.",
+      "sourcePages": [
+        16,
+        17
+      ]
+    },
+    {
+      "id": "baseline",
+      "label": "Đường cơ sở (baseline)",
+      "quickExplanation": "Giá trị tham chiếu từ cách làm hiện tại hoặc nhóm đối chứng.",
+      "knowledgePath": [
+        "Kinh tế sản phẩm AI",
+        "Đo chi phí, hiệu quả và bằng chứng pilot",
+        "So phương án"
+      ],
+      "flowSteps": [
+        "Nhận cùng loại yêu cầu và số đo chuẩn.",
+        "Đường cơ sở — tổng hợp đồng nhất đơn vị.",
+        "Trả mốc so chi phí hoặc hiệu suất."
+      ],
+      "example": "Nhân viên tốn 12.000 đồng mỗi yêu cầu.",
+      "sourcePages": [
+        24,
+        38
+      ]
+    },
+    {
+      "id": "build-vs-buy",
+      "label": "Tự làm hay mua (build versus buy)",
+      "quickExplanation": "Quyết định dùng năng lực tự xây hoặc dịch vụ nhà cung cấp.",
+      "knowledgePath": [
+        "Kinh tế sản phẩm AI",
+        "Đo chi phí, hiệu quả và bằng chứng pilot",
+        "So phương án"
+      ],
+      "flowSteps": [
+        "Nhận chi phí, yêu cầu, rủi ro vận hành và tích hợp.",
+        "Tự làm hay mua — so vòng đời cùng phạm vi.",
+        "Trả phương án có giả định."
+      ],
+      "example": "So thay nhà cung cấp với tự quản người trực.",
+      "sourcePages": [
+        26
+      ]
+    },
+    {
+      "id": "pricing-model",
+      "label": "Mô hình tính phí (pricing model)",
+      "quickExplanation": "Quy tắc chuyển sử dụng hoặc kết quả thành hóa đơn.",
+      "knowledgePath": [
+        "Kinh tế sản phẩm AI",
+        "Đo chi phí, hiệu quả và bằng chứng pilot",
+        "So phương án"
+      ],
+      "flowSteps": [
+        "Nhận đơn vị tính và mức giá.",
+        "Mô hình tính phí — áp quy tắc hợp đồng.",
+        "Trả chi phí phải trả."
+      ],
+      "example": "Tính theo ghế, lượt dùng hoặc kết quả.",
+      "sourcePages": [
+        27,
+        28
+      ]
+    },
+    {
+      "id": "adoption",
+      "label": "Mức sử dụng thực tế (adoption)",
+      "quickExplanation": "Mức người dùng đưa công cụ vào công việc thường ngày.",
+      "knowledgePath": [
+        "Kinh tế sản phẩm AI",
+        "Đo chi phí, hiệu quả và bằng chứng pilot",
+        "Đo hiệu quả"
+      ],
+      "flowSteps": [
+        "Nhận nhật ký sử dụng và số người đủ điều kiện.",
+        "Mức sử dụng thực tế — đếm dùng lại hoặc dùng có hiệu quả.",
+        "Trả tỷ lệ sử dụng theo mốc."
+      ],
+      "example": "68% nhân viên còn dùng sau bốn tuần.",
+      "sourcePages": [
+        31,
+        32
+      ]
+    },
+    {
+      "id": "primary-metric",
+      "label": "Chỉ số chính (primary metric)",
+      "quickExplanation": "Chỉ số được chọn trước để đánh giá kết quả chính của thử nghiệm.",
+      "knowledgePath": [
+        "Kinh tế sản phẩm AI",
+        "Đo chi phí, hiệu quả và bằng chứng pilot",
+        "Đo hiệu quả"
+      ],
+      "flowSteps": [
+        "Nhận mục tiêu và nguồn dữ liệu.",
+        "Chỉ số chính — chốt định nghĩa rồi tính theo nhóm.",
+        "Trả số để ra quyết định."
+      ],
+      "example": "Tỷ lệ giải quyết trong 24 giờ không mở lại trong 7 ngày.",
+      "sourcePages": [
+        38,
+        51
+      ]
+    },
+    {
+      "id": "safety-metric",
+      "label": "Chỉ số an toàn (safety metric)",
+      "quickExplanation": "Thước đo phát hiện tác hại hoặc vi phạm ranh giới triển khai.",
+      "knowledgePath": [
+        "Kinh tế sản phẩm AI",
+        "Đo chi phí, hiệu quả và bằng chứng pilot",
+        "Đo hiệu quả"
+      ],
+      "flowSteps": [
+        "Nhận mẫu kiểm và quy tắc an toàn.",
+        "Chỉ số an toàn — tính theo cửa sổ.",
+        "Trả tín hiệu giữ, thu hẹp hoặc dừng."
+      ],
+      "example": "Tỷ lệ hoàn tiền sai kiểm theo ngày.",
+      "sourcePages": [
+        31,
+        38,
+        55
+      ]
+    },
+    {
+      "id": "failure-taxonomy",
+      "label": "Hệ phân loại lỗi (failure taxonomy)",
+      "quickExplanation": "Tập nhãn và tiêu chí để phân nhóm lỗi nhất quán.",
+      "knowledgePath": [
+        "Kinh tế sản phẩm AI",
+        "Đo chi phí, hiệu quả và bằng chứng pilot",
+        "Xử lý lỗi"
+      ],
+      "flowSteps": [
+        "Nhận trace và hướng dẫn gắn nhãn.",
+        "Hệ phân loại lỗi — gắn nhãn bằng dấu hiệu quan sát.",
+        "Trả nhóm lỗi kèm hướng xử lý."
+      ],
+      "example": "Tách lỗi ngầm và lỗi ngoài phạm vi.",
+      "sourcePages": [
+        44,
+        45,
+        46
+      ]
+    },
+    {
+      "id": "silent-error",
+      "label": "Lỗi ngầm (silent error)",
+      "quickExplanation": "Lỗi xảy ra mà người dùng và hệ thống đều chưa báo.",
+      "knowledgePath": [
+        "Kinh tế sản phẩm AI",
+        "Đo chi phí, hiệu quả và bằng chứng pilot",
+        "Xử lý lỗi"
+      ],
+      "flowSteps": [
+        "Nhận kết quả và chuẩn đối chiếu.",
+        "Lỗi ngầm — kiểm mẫu độc lập.",
+        "Trả sai lệch được phát hiện."
+      ],
+      "example": "Hoàn thiếu trên một nhóm vé khi chưa có phàn nàn.",
+      "sourcePages": [
+        44,
+        45
+      ]
+    },
+    {
+      "id": "inter-annotator-agreement",
+      "label": "Đồng thuận giữa người gắn nhãn (inter-annotator agreement)",
+      "quickExplanation": "Mức hai người áp dụng bộ nhãn giống nhau.",
+      "knowledgePath": [
+        "Kinh tế sản phẩm AI",
+        "Đo chi phí, hiệu quả và bằng chứng pilot",
+        "Xử lý lỗi"
+      ],
+      "flowSteps": [
+        "Nhận hai bộ nhãn độc lập trên cùng ca.",
+        "Đồng thuận giữa người gắn nhãn — căn theo ID và tính tỷ lệ hoặc hệ số.",
+        "Trả mức nhất quán khi gắn nhãn."
+      ],
+      "example": "Trùng 8/10 ca bằng 80% đồng thuận thô.",
+      "sourcePages": [
+        46
+      ]
+    },
+    {
+      "id": "pilot",
+      "label": "Thử nghiệm giới hạn (pilot)",
+      "quickExplanation": "Thử trên vận hành thật có phạm vi, tiêu chí và thời hạn.",
+      "knowledgePath": [
+        "Kinh tế sản phẩm AI",
+        "Đo chi phí, hiệu quả và bằng chứng pilot",
+        "Thử nghiệm có đối chứng"
+      ],
+      "flowSteps": [
+        "Nhận đối tượng, thời hạn và thước đo.",
+        "Thử nghiệm giới hạn — chạy, quan sát và ra quyết định.",
+        "Trả bằng chứng có phạm vi."
+      ],
+      "example": "Sáu depot với yêu cầu dưới 2 triệu.",
+      "sourcePages": [
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57
+      ]
+    },
+    {
+      "id": "control-group",
+      "label": "Nhóm đối chứng (control group)",
+      "quickExplanation": "Nhóm tiếp tục theo điều kiện tham chiếu trong cùng kỳ đo.",
+      "knowledgePath": [
+        "Kinh tế sản phẩm AI",
+        "Đo chi phí, hiệu quả và bằng chứng pilot",
+        "Thử nghiệm có đối chứng"
+      ],
+      "flowSteps": [
+        "Nhận yêu cầu đủ điều kiện được phân nhóm.",
+        "Nhóm đối chứng — chạy quy trình tham chiếu.",
+        "Trả kết quả dùng so công bằng hơn."
+      ],
+      "example": "Giữ cách xử lý hiện tại ở nhóm đối chứng.",
+      "sourcePages": [
+        52,
+        53
+      ]
+    },
+    {
+      "id": "randomization",
+      "label": "Phân nhóm ngẫu nhiên (randomization)",
+      "quickExplanation": "Gán đơn vị thử vào nhóm theo cơ chế ngẫu nhiên đã định.",
+      "knowledgePath": [
+        "Kinh tế sản phẩm AI",
+        "Đo chi phí, hiệu quả và bằng chứng pilot",
+        "Thử nghiệm có đối chứng"
+      ],
+      "flowSteps": [
+        "Nhận đơn vị đủ điều kiện và tỷ lệ phân.",
+        "Phân nhóm ngẫu nhiên — gán rồi giữ cố định theo đơn vị.",
+        "Trả nhóm được gán có thể truy vết."
+      ],
+      "example": "Chia theo mã vé giữa hai luồng.",
+      "sourcePages": [
+        52,
+        57
+      ]
+    },
+    {
+      "id": "sample-size",
+      "label": "Cỡ mẫu (sample size)",
+      "quickExplanation": "Số đơn vị thử cần để đánh giá một mức chênh giả định.",
+      "knowledgePath": [
+        "Kinh tế sản phẩm AI",
+        "Đo chi phí, hiệu quả và bằng chứng pilot",
+        "Thử nghiệm có đối chứng"
+      ],
+      "flowSteps": [
+        "Nhận tỷ lệ kỳ vọng, mức chênh và giả định thống kê.",
+        "Cỡ mẫu — ước tính trước theo phép phân tích.",
+        "Trả số đơn vị mỗi nhóm."
+      ],
+      "example": "Slide minh họa khoảng 1.500 yêu cầu mỗi nhóm.",
+      "sourcePages": [
+        54,
+        57
+      ]
+    },
+    {
+      "id": "stop-condition",
+      "label": "Điều kiện dừng (stop condition)",
+      "quickExplanation": "Ngưỡng và cửa sổ làm phát sinh hành động đã định.",
+      "knowledgePath": [
+        "Kinh tế sản phẩm AI",
+        "Đo chi phí, hiệu quả và bằng chứng pilot",
+        "Thử nghiệm có đối chứng"
+      ],
+      "flowSteps": [
+        "Nhận tín hiệu thật và quy tắc dừng.",
+        "Điều kiện dừng — so điều kiện liên tục.",
+        "Trả dừng, tạm giữ hoặc xử lý."
+      ],
+      "example": "Hoàn sai vượt 1% hai ngày liên tiếp.",
+      "sourcePages": [
+        55,
+        57
+      ]
+    }
+  ]
+}

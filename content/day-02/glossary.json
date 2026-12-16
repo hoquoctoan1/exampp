@@ -1,0 +1,1133 @@
+{
+  "day": 2,
+  "terms": [
+    {
+      "id": "problem-discovery",
+      "label": "Khám phá vấn đề (problem discovery)",
+      "quickExplanation": "Quá trình tìm người bị ảnh hưởng, công đoạn bị cản trở và bằng chứng về ảnh hưởng.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Khám phá vấn đề"
+      ],
+      "flowSteps": [
+        "Nhận yêu cầu ban đầu hoặc dấu hiệu tắc nghẽn.",
+        "Khám phá vấn đề — Thu và thu hẹp bằng chứng từ quan sát, phỏng vấn và nhật ký.",
+        "Ra một vấn đề cụ thể để kiểm chứng."
+      ],
+      "example": "Quan sát trợ giảng xử lý yêu cầu thiếu tên bài để xác định số lượt hỏi lại.",
+      "sourcePages": [
+        8,
+        11,
+        12,
+        18,
+        20
+      ]
+    },
+    {
+      "id": "pain-point",
+      "label": "Điểm đau (pain point)",
+      "quickExplanation": "Khó khăn thật sự người dùng gặp trong một tình huống cụ thể.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Khám phá vấn đề"
+      ],
+      "flowSteps": [
+        "Ghi nhận tình huống người dùng gặp.",
+        "Điểm đau — Xác định trở ngại ở một bước và tần suất xảy ra.",
+        "Có vấn đề để lượng hóa."
+      ],
+      "example": "Học viên phải chờ thêm một lượt vì quên gửi tên bài.",
+      "sourcePages": [
+        8,
+        9,
+        18,
+        20
+      ]
+    },
+    {
+      "id": "stakeholder",
+      "label": "Bên liên quan (stakeholder)",
+      "quickExplanation": "Cá nhân hoặc nhóm ảnh hưởng đến công việc, chịu tác động hoặc có quyền quyết định.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Khám phá vấn đề"
+      ],
+      "flowSteps": [
+        "Xác định quy trình cần khảo sát.",
+        "Bên liên quan — Hỏi từng bên về bàn giao, tổn thất và quyền quyết định.",
+        "Tổng hợp các dữ kiện và người cần xác nhận."
+      ],
+      "example": "Học viên, trợ giảng và người duyệt dự án cung cấp những góc nhìn khác nhau.",
+      "sourcePages": [
+        13,
+        20,
+        24
+      ]
+    },
+    {
+      "id": "double-diamond",
+      "label": "Kim cương kép (Double Diamond)",
+      "quickExplanation": "Mô hình hai lần mở rộng rồi thu hẹp, trước hết để tìm đúng vấn đề, sau đó để chọn giải pháp.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Khám phá vấn đề"
+      ],
+      "flowSteps": [
+        "Nhận yêu cầu ban đầu.",
+        "Kim cương kép — Đi qua Discover → Define → Develop → Deliver.",
+        "Có vấn đề và giải pháp đã qua chọn lọc."
+      ],
+      "example": "Từ nhiều khó khăn học viên gặp, chốt một nút thắt rồi thử nhiều cách để giảm nó.",
+      "sourcePages": [
+        12,
+        13,
+        60
+      ]
+    },
+    {
+      "id": "divergence",
+      "label": "Phân kỳ (divergence)",
+      "quickExplanation": "Mở rộng tập bằng chứng, giả thuyết hoặc phương án trước khi đánh giá chúng.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Khám phá vấn đề"
+      ],
+      "flowSteps": [
+        "Bắt đầu với phạm vi khảo sát.",
+        "Phân kỳ — Mở ra nhiều khả năng hoặc góc nhìn.",
+        "Chuyển danh sách sang bước hội tụ."
+      ],
+      "example": "Hỏi học viên, xem log và quan sát ca hỗ trợ để tìm nhiều nguồn tắc nghẽn.",
+      "sourcePages": [
+        12,
+        13,
+        60
+      ]
+    },
+    {
+      "id": "convergence",
+      "label": "Hội tụ (convergence)",
+      "quickExplanation": "Thu hẹp các khả năng theo dữ liệu, tác động và tiêu chí đã đặt.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Khám phá vấn đề"
+      ],
+      "flowSteps": [
+        "Nhận danh sách ứng viên.",
+        "Hội tụ — So tác động và căn cứ để chọn lọc.",
+        "Chuyển ứng viên được chọn sang nghiên cứu sâu."
+      ],
+      "example": "Từ năm vấn đề, chọn ba thẻ rồi chốt một ca để xác minh.",
+      "sourcePages": [
+        12,
+        13,
+        59,
+        60
+      ]
+    },
+    {
+      "id": "hcd",
+      "label": "Thiết kế lấy con người làm trung tâm (human-centered design, HCD)",
+      "quickExplanation": "Cách thiết kế lặp dựa trên việc quan sát người dùng mục tiêu và thử giải pháp với họ.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Khám phá vấn đề"
+      ],
+      "flowSteps": [
+        "Quan sát người dùng trong bối cảnh thực.",
+        "Thiết kế lấy con người làm trung tâm — Tạo ý tưởng, làm mẫu và thử với người dùng.",
+        "Dùng kết quả quan sát để lặp lại."
+      ],
+      "example": "Cho trợ giảng thử mẫu phiếu, quan sát họ thiếu trường nào rồi sửa.",
+      "sourcePages": [
+        12,
+        14
+      ]
+    },
+    {
+      "id": "prototype",
+      "label": "Mẫu thử (prototype)",
+      "quickExplanation": "Phiên bản đủ để thử một giả thuyết thiết kế trước khi đầu tư xây dựng hoàn chỉnh.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Khám phá vấn đề"
+      ],
+      "flowSteps": [
+        "Chọn giả thuyết cần kiểm.",
+        "Mẫu thử — Tạo hiện vật tối giản để người dùng thao tác.",
+        "Quan sát kết quả và chỉnh thiết kế."
+      ],
+      "example": "Dùng biểu mẫu giấy có ô tên bài và thông báo lỗi để thử bước nhận yêu cầu.",
+      "sourcePages": [
+        14
+      ]
+    },
+    {
+      "id": "quick-problem-card",
+      "label": "Thẻ bài toán nhanh (Quick Problem Card)",
+      "quickExplanation": "Khung sáu mục để phác vấn đề, người chịu ảnh hưởng, quy trình, nút thắt kèm tác động, chỉ số và hướng giải pháp.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Phát biểu và định lượng bài toán"
+      ],
+      "flowSteps": [
+        "Nhận ghi chép khảo sát ban đầu.",
+        "Thẻ bài toán nhanh — Tóm tắt thành sáu mục có thể trao đổi.",
+        "Đưa thẻ sang so sánh hoặc kiểm chứng sâu."
+      ],
+      "example": "Thẻ báo cáo tuần ghi 90 phút hiện tại và mục tiêu dưới 30 phút.",
+      "sourcePages": [
+        22,
+        23,
+        59
+      ]
+    },
+    {
+      "id": "actor",
+      "label": "Đối tượng ảnh hưởng (actor)",
+      "quickExplanation": "Vai trò trực tiếp chịu tác động của vấn đề đang mô tả.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Phát biểu và định lượng bài toán"
+      ],
+      "flowSteps": [
+        "Xem ai thực hiện hoặc bị ảnh hưởng ở công đoạn.",
+        "Đối tượng ảnh hưởng — Gọi tên vai trò cụ thể và bối cảnh thực hiện.",
+        "Gắn vai trò với quy trình và tác động."
+      ],
+      "example": "PM trực tiếp mất thời gian tổng hợp báo cáo tuần.",
+      "sourcePages": [
+        22,
+        23,
+        53,
+        54
+      ]
+    },
+    {
+      "id": "workflow",
+      "label": "Quy trình (workflow)",
+      "quickExplanation": "Chuỗi công đoạn có thứ tự và điểm bàn giao. Trong thang giải pháp, Workflow chỉ luồng được định trước có thể tích hợp AI ở một số bước.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Phát biểu và định lượng bài toán"
+      ],
+      "flowSteps": [
+        "Nhận yêu cầu hoặc trạng thái bắt đầu.",
+        "Quy trình — Chuyển đầu ra qua các bước và nhánh đã thiết kế.",
+        "Trả kết quả hoặc chuyển người xử lý."
+      ],
+      "example": "Phiếu đến → AI tìm trường thiếu → trợ giảng duyệt ca phức tạp.",
+      "sourcePages": [
+        20,
+        22,
+        23,
+        40,
+        42,
+        61
+      ]
+    },
+    {
+      "id": "bottleneck",
+      "label": "Nút thắt (bottleneck)",
+      "quickExplanation": "Công đoạn hạn chế luồng công việc, gây chậm, lỗi hoặc làm lại.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Phát biểu và định lượng bài toán"
+      ],
+      "flowSteps": [
+        "Vẽ quy trình và đo từng bước.",
+        "Nút thắt — Tìm điểm gây chậm hay thất thoát lớn.",
+        "Chọn nơi cần cải thiện rồi đo lại cả luồng."
+      ],
+      "example": "Viết diễn giải mất 25 phút trong báo cáo tuần hiện tại.",
+      "sourcePages": [
+        22,
+        23,
+        40,
+        53,
+        61,
+        62
+      ]
+    },
+    {
+      "id": "impact",
+      "label": "Tác động (impact)",
+      "quickExplanation": "Hệ quả của nút thắt diễn đạt bằng thời gian, chi phí hoặc chất lượng.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Phát biểu và định lượng bài toán"
+      ],
+      "flowSteps": [
+        "Xác nhận tần suất và hao phí mỗi lần.",
+        "Tác động — Quy đổi sang đơn vị theo kỳ có ý nghĩa.",
+        "Dùng số đo để so tác động của ứng viên."
+      ],
+      "example": "Ba PM mất tổng 270 phút công mỗi tuần nếu mỗi người mất 90 phút.",
+      "sourcePages": [
+        22,
+        23,
+        25,
+        53
+      ]
+    },
+    {
+      "id": "baseline",
+      "label": "Hiện trạng đo được (baseline)",
+      "quickExplanation": "Mốc đo hoặc đối chứng hiện tại dùng để so với phương án mới.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Phát biểu và định lượng bài toán"
+      ],
+      "flowSteps": [
+        "Chọn quy trình hoặc giải pháp hiện tại.",
+        "Hiện trạng đo được — Đo nhất quán trước khi thay đổi.",
+        "So phương án mới với mốc đó."
+      ],
+      "example": "Lấy 90 phút mỗi báo cáo làm mốc trong ví dụ Weekly Report.",
+      "sourcePages": [
+        19,
+        23,
+        25,
+        34
+      ]
+    },
+    {
+      "id": "target",
+      "label": "Ngưỡng mục tiêu (target)",
+      "quickExplanation": "Mức kết quả cần đạt theo đơn vị và điều kiện đã đặt.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Phát biểu và định lượng bài toán"
+      ],
+      "flowSteps": [
+        "Có số đo hiện trạng.",
+        "Ngưỡng mục tiêu — Đặt mức cải thiện có thể quan sát.",
+        "Đối chiếu kết quả thử nghiệm với ngưỡng."
+      ],
+      "example": "Mục tiêu dưới 30 phút mỗi báo cáo, với số câu hỏi lại không tăng.",
+      "sourcePages": [
+        23,
+        25,
+        31
+      ]
+    },
+    {
+      "id": "measurement",
+      "label": "Phương pháp đo (measurement)",
+      "quickExplanation": "Cách xác định dữ liệu cần ghi, thời điểm ghi, đơn vị và phép tổng hợp.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Phát biểu và định lượng bài toán"
+      ],
+      "flowSteps": [
+        "Xác định chỉ số và phạm vi.",
+        "Phương pháp đo — Chọn mốc bắt đầu, kết thúc và cách lấy mẫu.",
+        "Thu số đo có thể so sánh."
+      ],
+      "example": "Ghi thời gian từ lúc thu dữ liệu đến lúc gửi báo cáo, tính theo phút.",
+      "sourcePages": [
+        25,
+        26,
+        27
+      ]
+    },
+    {
+      "id": "input-metric",
+      "label": "Chỉ số đầu vào (input metric)",
+      "quickExplanation": "Chỉ số theo dõi một đòn bẩy ở công đoạn mà nhóm có thể trực tiếp cải thiện.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Phát biểu và định lượng bài toán"
+      ],
+      "flowSteps": [
+        "Chọn công đoạn có thể tác động.",
+        "Chỉ số đầu vào — Đo hiệu năng của công đoạn đó.",
+        "So với chỉ số đầu ra để xem cải thiện có lan tới kết quả cuối."
+      ],
+      "example": "Đo thời gian trợ giảng sửa bản nháp.",
+      "sourcePages": [
+        26
+      ]
+    },
+    {
+      "id": "output-metric",
+      "label": "Chỉ số đầu ra (output metric)",
+      "quickExplanation": "Chỉ số phản ánh kết quả ở cuối quy trình hoặc giá trị người dùng nhận được.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Phát biểu và định lượng bài toán"
+      ],
+      "flowSteps": [
+        "Xác định giá trị cần cải thiện.",
+        "Chỉ số đầu ra — Đo sau khi hoàn thành quy trình.",
+        "So trước và sau theo cùng cách đo."
+      ],
+      "example": "Đo thời gian học viên chờ tới khi nhận được phản hồi dùng được.",
+      "sourcePages": [
+        26,
+        31,
+        40
+      ]
+    },
+    {
+      "id": "build-boost-buy",
+      "label": "Mua, tăng cường hoặc tự xây (Buy / Boost / Build)",
+      "quickExplanation": "Ba hướng sở hữu giải pháp. Buy dùng sản phẩm sẵn, Boost tăng cường năng lực sẵn có, Build tự xây phần tùy biến.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Kiến trúc và vận hành"
+      ],
+      "flowSteps": [
+        "Xác định giá trị cốt lõi và yêu cầu dữ liệu.",
+        "Mua, tăng cường hoặc tự xây — So mức kiểm soát, năng lực đội ngũ và chi phí.",
+        "Chọn cách có được giải pháp phù hợp."
+      ],
+      "example": "Ứng dụng bổ sung tài liệu nội bộ cho mô hình sẵn có là một hướng Boost.",
+      "sourcePages": [
+        30
+      ]
+    },
+    {
+      "id": "orchestrator",
+      "label": "Bộ điều phối (orchestrator)",
+      "quickExplanation": "Thành phần nối mô hình, ngữ cảnh, logic lập kế hoạch và công cụ thành một luồng xử lý.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Kiến trúc và vận hành"
+      ],
+      "flowSteps": [
+        "Nhận yêu cầu hoặc kết quả của bước trước.",
+        "Bộ điều phối — Chọn thành phần cần gọi và chuyển dữ liệu cho nó.",
+        "Nhận kết quả rồi quyết định tiếp tục, chuyển người hay dừng."
+      ],
+      "example": "Bộ điều phối đưa chính sách đã tra vào yêu cầu, rồi chuyển bản nháp sang người duyệt.",
+      "sourcePages": [
+        35,
+        36,
+        47
+      ]
+    },
+    {
+      "id": "context",
+      "label": "Ngữ cảnh (context)",
+      "quickExplanation": "Dữ liệu nền được cấp để mô hình xử lý yêu cầu theo đúng bối cảnh.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Kiến trúc và vận hành"
+      ],
+      "flowSteps": [
+        "Nhận câu hỏi và dấu hiệu truy xuất.",
+        "Ngữ cảnh — Chọn tài liệu, lịch sử hoặc dữ kiện liên quan.",
+        "Gửi dữ kiện đã chọn vào bước xử lý."
+      ],
+      "example": "Dùng đoạn hướng dẫn của đúng bài lab khi xử lý yêu cầu hỗ trợ.",
+      "sourcePages": [
+        32,
+        35,
+        36,
+        37
+      ]
+    },
+    {
+      "id": "planning",
+      "label": "Lập kế hoạch (planning)",
+      "quickExplanation": "Xác định hoặc cập nhật các bước cần làm để đạt mục tiêu.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Kiến trúc và vận hành"
+      ],
+      "flowSteps": [
+        "Nhận mục tiêu và trạng thái.",
+        "Lập kế hoạch — Phân rã việc và chọn bước kế tiếp.",
+        "Đưa bước cần xử lý cho bộ điều phối hoặc công cụ."
+      ],
+      "example": "Nếu chưa rõ nhóm học viên kẹt ở đâu, chọn tra tiến độ trước rồi xác định việc tiếp theo từ kết quả.",
+      "sourcePages": [
+        35,
+        36,
+        43,
+        47
+      ]
+    },
+    {
+      "id": "tools",
+      "label": "Công cụ (tools)",
+      "quickExplanation": "Chức năng ngoài mô hình dùng để tra cứu hoặc thực hiện tác vụ theo quyền được cấp.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Kiến trúc và vận hành"
+      ],
+      "flowSteps": [
+        "Xác định thao tác và tham số.",
+        "Công cụ — Gọi chức năng được phép.",
+        "Đưa dữ liệu hoặc kết quả hành động về luồng."
+      ],
+      "example": "Công cụ tra hồ sơ nộp bài nhận mã nhóm và trả trạng thái.",
+      "sourcePages": [
+        35,
+        36,
+        43,
+        47
+      ]
+    },
+    {
+      "id": "ux",
+      "label": "Trải nghiệm người dùng (user experience, UX)",
+      "quickExplanation": "Cách người dùng hiểu, tương tác và xử lý giới hạn của sản phẩm qua giao diện và luồng thao tác.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Kiến trúc và vận hành"
+      ],
+      "flowSteps": [
+        "Nhận yêu cầu hoặc trạng thái bất định.",
+        "Trải nghiệm người dùng — Hiện câu hỏi làm rõ, nguồn hoặc nút duyệt đúng chỗ.",
+        "Người dùng cung cấp dữ liệu hoặc chọn bước tiếp theo."
+      ],
+      "example": "Nếu thiếu tên bài, hỏi người học bổ sung đúng trường còn trống.",
+      "sourcePages": [
+        5,
+        37,
+        51
+      ]
+    },
+    {
+      "id": "pilot",
+      "label": "Thử nghiệm giới hạn (pilot)",
+      "quickExplanation": "Đợt chạy thử trong phạm vi có kiểm soát để thu bằng chứng trước khi mở rộng.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Kiến trúc và vận hành"
+      ],
+      "flowSteps": [
+        "Chọn phạm vi, đối chứng và người theo dõi.",
+        "Thử nghiệm giới hạn — Đo hiệu quả và ghi lỗi trong nhóm nhỏ.",
+        "Dùng kết quả để quyết định sửa hoặc mở rộng."
+      ],
+      "example": "Thử trợ lý rà phiếu với một nhóm học viên, ghi thời gian và lỗi chuyển nhánh.",
+      "sourcePages": [
+        34,
+        36,
+        57
+      ]
+    },
+    {
+      "id": "fallback",
+      "label": "Phương án dự phòng (fallback)",
+      "quickExplanation": "Đường xử lý thay thế khi một bước không trả kết quả sử dụng được.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Kiến trúc và vận hành"
+      ],
+      "flowSteps": [
+        "Phát hiện lỗi hoặc thiếu điều kiện.",
+        "Phương án dự phòng — Chuyển sang đường xử lý thay thế.",
+        "Tiếp tục công việc từ điểm đã định."
+      ],
+      "example": "Nếu AI draft lỗi, PM tự viết rồi tiếp tục duyệt như hình trang 62.",
+      "sourcePages": [
+        34,
+        61,
+        62
+      ]
+    },
+    {
+      "id": "rollback",
+      "label": "Quay lui (rollback)",
+      "quickExplanation": "Đưa hệ thống về phiên bản hoặc cách vận hành đã xác định khi cần dừng thay đổi.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Kiến trúc và vận hành"
+      ],
+      "flowSteps": [
+        "Phát hiện điều kiện cần dừng thay đổi.",
+        "Quay lui — Khôi phục cách vận hành đã chuẩn bị.",
+        "Giám sát lại và xem xét khôi phục tính năng sau khi sửa."
+      ],
+      "example": "Tắt tính năng AI để cả đội quay về xử lý thủ công theo ví dụ trang 56.",
+      "sourcePages": [
+        34,
+        49,
+        56
+      ]
+    },
+    {
+      "id": "rule",
+      "label": "Quy tắc (rule)",
+      "quickExplanation": "Điều kiện nghiệp vụ viết trước cho kết quả có thể dự đoán từ đầu vào xác định.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Cấp độ tự động hóa"
+      ],
+      "flowSteps": [
+        "Đọc đầu vào có cấu trúc.",
+        "Quy tắc — Áp dụng điều kiện đã định.",
+        "Thực hiện phản hồi hoặc chuyển tuyến đã đặt."
+      ],
+      "example": "Nếu mục hỏi là lịch nộp, gửi liên kết thời khóa biểu.",
+      "sourcePages": [
+        29,
+        39,
+        41,
+        44,
+        48,
+        49
+      ]
+    },
+    {
+      "id": "agent",
+      "label": "Tác nhân AI (AI agent)",
+      "quickExplanation": "Hệ thống theo mục tiêu có thể tự chọn bước và công cụ dựa trên trạng thái phản hồi trong phạm vi được cấp.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Cấp độ tự động hóa"
+      ],
+      "flowSteps": [
+        "Nhận mục tiêu và giới hạn.",
+        "Tác nhân AI — Chọn hành động, đọc phản hồi và điều chỉnh.",
+        "Dừng hoặc chuyển đề xuất cho người duyệt."
+      ],
+      "example": "Tác nhân chọn xem thảo luận hoặc tiến độ bài nộp để chuẩn bị đề xuất can thiệp.",
+      "sourcePages": [
+        39,
+        43,
+        44,
+        45,
+        47,
+        49
+      ]
+    },
+    {
+      "id": "decision-tree",
+      "label": "Cây quyết định (decision tree)",
+      "quickExplanation": "Sơ đồ các câu hỏi có nhánh giúp chọn phương án theo từng điều kiện.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Cấp độ tự động hóa"
+      ],
+      "flowSteps": [
+        "Nhập mô tả bài toán.",
+        "Cây quyết định — Đi qua từng nút theo câu trả lời Có hoặc Không.",
+        "Lấy cấp độ sơ bộ rồi kiểm chi phí và rủi ro."
+      ],
+      "example": "Nếu tần suất đủ và logic xác định, cây trang 49 dẫn tới Rule.",
+      "sourcePages": [
+        48,
+        49
+      ]
+    },
+    {
+      "id": "hitl",
+      "label": "Con người trong vòng kiểm soát (human-in-the-loop, HITL)",
+      "quickExplanation": "Điểm quy trình mà con người xem xét, xác nhận, sửa hoặc ra quyết định trước khi luồng đi tiếp.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Cấp độ tự động hóa"
+      ],
+      "flowSteps": [
+        "Hệ thống nhận diện điều kiện cần duyệt.",
+        "Con người trong vòng kiểm soát — Đưa dữ liệu và đề xuất cho người có trách nhiệm.",
+        "Tiếp tục theo quyết định của người duyệt."
+      ],
+      "example": "Trợ giảng kiểm bản nháp của ca phức tạp trước khi gửi.",
+      "sourcePages": [
+        19,
+        20,
+        48,
+        49,
+        51,
+        53,
+        54,
+        56
+      ]
+    },
+    {
+      "id": "boundary",
+      "label": "Ranh giới (boundary)",
+      "quickExplanation": "Phạm vi hệ thống được phép xử lý và các hành động cần chuyển người.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Cấp độ tự động hóa"
+      ],
+      "flowSteps": [
+        "Xác định rủi ro và quyền cần quản lý.",
+        "Ranh giới — Đặt hành động được phép, điểm chuyển người và trường hợp dừng.",
+        "Áp dụng giới hạn vào luồng và ca kiểm thử."
+      ],
+      "example": "Trong ca Lab Coach, AI đề xuất câu hỏi làm rõ. Việc đánh giá bài thuộc phạm vi người phụ trách.",
+      "sourcePages": [
+        19,
+        24,
+        51,
+        53,
+        54,
+        56
+      ]
+    },
+    {
+      "id": "prompt-chaining",
+      "label": "Chuỗi lời nhắc (prompt chaining)",
+      "quickExplanation": "Tách tác vụ thành các lần gọi nối tiếp, mỗi bước dùng kết quả của bước trước.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Thiết kế quy trình",
+        "Mẫu phối hợp LLM"
+      ],
+      "flowSteps": [
+        "Nhận đầu vào công việc.",
+        "Chuỗi lời nhắc — Chạy lần gọi đầu và chốt điều kiện nếu có.",
+        "Chuyển đầu ra cho lần gọi sau hoặc kết thúc nhánh."
+      ],
+      "example": "Rút các trường của phiếu, kiểm độ đầy đủ rồi soạn bản nháp.",
+      "sourcePages": [
+        45,
+        46
+      ]
+    },
+    {
+      "id": "gate",
+      "label": "Chốt kiểm tra (gate)",
+      "quickExplanation": "Điểm kiểm điều kiện rồi chọn cho qua hay dừng theo thiết kế.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Thiết kế quy trình",
+        "Mẫu phối hợp LLM"
+      ],
+      "flowSteps": [
+        "Nhận kết quả bước trước.",
+        "Chốt kiểm tra — Kiểm các điều kiện cụ thể.",
+        "Trả Pass hoặc Fail để chọn luồng."
+      ],
+      "example": "Phiếu đủ tên bài và lỗi được chuyển sang tra hướng dẫn.",
+      "sourcePages": [
+        46
+      ]
+    },
+    {
+      "id": "routing",
+      "label": "Phân luồng (routing)",
+      "quickExplanation": "Chọn nhánh xử lý dựa trên loại hoặc trạng thái của dữ liệu đầu vào.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Thiết kế quy trình",
+        "Mẫu phối hợp LLM"
+      ],
+      "flowSteps": [
+        "Nhận phiếu đầu vào.",
+        "Phân luồng — Dùng bộ định tuyến chọn nhánh phù hợp.",
+        "Nhánh được chọn xử lý rồi trả đầu ra."
+      ],
+      "example": "Phiếu lỗi cài đặt đi đến nhánh hỗ trợ kỹ thuật.",
+      "sourcePages": [
+        45,
+        46,
+        50
+      ]
+    },
+    {
+      "id": "parallelization",
+      "label": "Chạy song song (parallelization)",
+      "quickExplanation": "Thực hiện nhiều nhánh độc lập rồi tổng hợp kết quả theo quy tắc.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Thiết kế quy trình",
+        "Mẫu phối hợp LLM"
+      ],
+      "flowSteps": [
+        "Nhận dữ liệu dùng chung hoặc các phần độc lập.",
+        "Chạy song song — Chạy các nhánh theo thiết kế.",
+        "Bộ tổng hợp ghép hoặc bỏ phiếu để tạo đầu ra."
+      ],
+      "example": "Kiểm bản nháp và kiểm nguồn cùng lúc, sau đó kết hợp hai kết quả.",
+      "sourcePages": [
+        45,
+        46
+      ]
+    },
+    {
+      "id": "orchestrator-workers",
+      "label": "Điều phối–thực thi (orchestrator-workers)",
+      "quickExplanation": "Mẫu có bộ điều phối suy ra các việc con từ yêu cầu rồi phân cho các bộ thực thi.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Thiết kế quy trình",
+        "Mẫu phối hợp LLM"
+      ],
+      "flowSteps": [
+        "Nhận yêu cầu chưa chia sẵn.",
+        "Điều phối–thực thi — Xác định và giao các việc con phù hợp đầu vào.",
+        "Bộ tổng hợp nhận phản hồi rồi tạo kết quả chung."
+      ],
+      "example": "Từ bộ tài liệu khác nhau mỗi tuần, bộ điều phối xác định các phần cần phân tích rồi tổng hợp kết quả.",
+      "sourcePages": [
+        45,
+        47
+      ]
+    },
+    {
+      "id": "evaluator-optimizer",
+      "label": "Đánh giá–tối ưu (evaluator-optimizer)",
+      "quickExplanation": "Mẫu cho bộ đánh giá kiểm kết quả do bộ sinh tạo, trả phản hồi để sửa khi chưa đạt.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Thiết kế quy trình",
+        "Mẫu phối hợp LLM"
+      ],
+      "flowSteps": [
+        "Nhận mục tiêu và tiêu chí.",
+        "Đánh giá–tối ưu — Sinh ứng viên, kiểm tra và quay lại sửa khi cần.",
+        "Chốt ứng viên khi đạt hoặc dừng theo điều kiện."
+      ],
+      "example": "Bản nháp báo cáo thiếu căn cứ, bộ đánh giá yêu cầu bổ sung dẫn chứng và trả lại cho bộ sinh.",
+      "sourcePages": [
+        45,
+        47
+      ]
+    },
+    {
+      "id": "router",
+      "label": "Bộ định tuyến (router)",
+      "quickExplanation": "Thành phần chọn nhánh xử lý dựa trên đặc điểm của đầu vào.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Thiết kế quy trình",
+        "Phân luồng"
+      ],
+      "flowSteps": [
+        "Nhận phiếu hỗ trợ đầu vào.",
+        "Bộ định tuyến xác định nhóm yêu cầu và chọn nhánh.",
+        "Nhánh đã chọn xử lý phiếu."
+      ],
+      "example": "Một phiếu lỗi cài đặt đi qua nhánh kỹ thuật.",
+      "sourcePages": [
+        46
+      ]
+    },
+    {
+      "id": "aggregator",
+      "label": "Bộ tổng hợp (aggregator)",
+      "quickExplanation": "Thành phần nhận nhiều kết quả của các nhánh và ghép hoặc biểu quyết để tạo một đầu ra.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Thiết kế quy trình",
+        "Chạy song song"
+      ],
+      "flowSteps": [
+        "Thu kết quả của các nhánh độc lập.",
+        "Bộ tổng hợp ghép phần hữu ích hoặc đếm phiếu theo quy tắc.",
+        "Trả đầu ra chung cho bước tiếp theo."
+      ],
+      "example": "Ghép phần kiểm nguồn với bản nháp đã tạo riêng.",
+      "sourcePages": [
+        46,
+        47
+      ]
+    },
+    {
+      "id": "evaluator",
+      "label": "Bộ đánh giá (evaluator)",
+      "quickExplanation": "Thành phần đối chiếu bản nháp với tiêu chí để xác nhận hoặc trả lý do cần sửa.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Thiết kế quy trình",
+        "Đánh giá–tối ưu"
+      ],
+      "flowSteps": [
+        "Nhận bản nháp và tiêu chí.",
+        "Bộ đánh giá kiểm từng tiêu chí và đưa ra trạng thái.",
+        "Chuyển bản đạt ra ngoài hoặc gửi lý do về cho bộ sinh."
+      ],
+      "example": "Một số liệu không dẫn nguồn khiến bản báo cáo quay lại bước soạn để bổ sung.",
+      "sourcePages": [
+        47
+      ]
+    },
+    {
+      "id": "problem-statement",
+      "label": "Phát biểu bài toán (Problem Statement)",
+      "quickExplanation": "Bản mô tả vấn đề có căn cứ, kèm ranh giới và điểm can thiệp giúp suy ra cách đánh giá.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Đánh giá và quyết định"
+      ],
+      "flowSteps": [
+        "Tổng hợp quan sát, quy trình và số liệu.",
+        "Phát biểu bài toán — Điền sáu trường cốt lõi và ba trường quyết định trong mẫu trang 53.",
+        "Đưa bản mô tả sang lập kế hoạch đánh giá."
+      ],
+      "example": "Ví dụ Lab Coach nêu nút thắt ở bước rà yêu cầu và chọn workflow có người duyệt.",
+      "sourcePages": [
+        21,
+        52,
+        53,
+        54,
+        55,
+        56
+      ]
+    },
+    {
+      "id": "success-metric",
+      "label": "Chỉ số thành công (success metric)",
+      "quickExplanation": "Đại lượng dùng để xác định mức cải thiện theo mục tiêu sản phẩm.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Đánh giá và quyết định"
+      ],
+      "flowSteps": [
+        "Xác định tác động muốn cải thiện.",
+        "Chỉ số thành công — Đặt chỉ số, đơn vị và ngưỡng mục tiêu.",
+        "So kết quả thử với mốc hiện tại."
+      ],
+      "example": "Đo thời gian hoàn thành mỗi báo cáo và theo dõi số câu hỏi lại.",
+      "sourcePages": [
+        22,
+        23,
+        25,
+        53,
+        54
+      ]
+    },
+    {
+      "id": "eval-plan",
+      "label": "Kế hoạch đánh giá (Eval Plan)",
+      "quickExplanation": "Kế hoạch nối phát biểu bài toán với ca kiểm thử, phương pháp đo và ngưỡng chấp nhận.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Đánh giá và quyết định"
+      ],
+      "flowSteps": [
+        "Nhận phát biểu bài toán.",
+        "Kế hoạch đánh giá — Suy ra ca thử, phép đo và hành vi an toàn.",
+        "Trả cách kiểm và tiêu chí để đọc kết quả."
+      ],
+      "example": "Thử phiếu đủ dữ kiện, phiếu thiếu tên bài và phiếu vượt quyền xử lý.",
+      "sourcePages": [
+        52,
+        55,
+        56,
+        57
+      ]
+    },
+    {
+      "id": "test-case",
+      "label": "Ca kiểm thử (test case)",
+      "quickExplanation": "Một tình huống với đầu vào cụ thể và đầu ra hay hành vi mong đợi.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Đánh giá và quyết định"
+      ],
+      "flowSteps": [
+        "Chọn điều cần kiểm.",
+        "Ca kiểm thử — Đặt dữ liệu và hành vi kỳ vọng.",
+        "Chạy để so thực tế với kỳ vọng."
+      ],
+      "example": "Phiếu chỉ ghi “không chạy” phải được hỏi lại tên bài và lỗi.",
+      "sourcePages": [
+        34,
+        55,
+        56
+      ]
+    },
+    {
+      "id": "edge-case",
+      "label": "Trường hợp biên (edge case)",
+      "quickExplanation": "Tình huống bất thường hoặc gần giới hạn mà quy trình cần xử lý có chủ đích.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Đánh giá và quyết định"
+      ],
+      "flowSteps": [
+        "Chọn điều kiện hiếm, thiếu dữ kiện hoặc có rủi ro.",
+        "Trường hợp biên — Thiết kế đầu vào và hành vi an toàn kỳ vọng.",
+        "Quan sát cách hệ thống xử lý giới hạn."
+      ],
+      "example": "Phiếu vượt quyền truy cập cần chuyển người thay vì tự gửi phản hồi.",
+      "sourcePages": [
+        34,
+        55,
+        56
+      ]
+    },
+    {
+      "id": "eval-metric",
+      "label": "Chỉ số đánh giá (eval metric)",
+      "quickExplanation": "Số đo dùng để đọc kết quả kiểm thử theo ngưỡng.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Đánh giá và quyết định"
+      ],
+      "flowSteps": [
+        "Chạy ca thử với dữ liệu đã chọn.",
+        "Chỉ số đánh giá — Tính số đo theo quy tắc và đơn vị nhất quán.",
+        "So với ngưỡng đã định."
+      ],
+      "example": "Tám trong mười phiếu chuyển đúng nhánh tương đương 80%.",
+      "sourcePages": [
+        31,
+        55,
+        56
+      ]
+    },
+    {
+      "id": "architecture-boundary",
+      "label": "Ranh giới kiến trúc (architecture boundary)",
+      "quickExplanation": "Cách thể hiện giới hạn bằng quyền, phạm vi hành động, điểm duyệt và quay lui trong thiết kế hệ thống.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Đánh giá và quyết định"
+      ],
+      "flowSteps": [
+        "Nhận ranh giới nghiệp vụ và các ca rủi ro.",
+        "Ranh giới kiến trúc — Gắn chúng vào quyền truy cập, chốt duyệt và cách quay lui.",
+        "Dùng ca thử để kiểm ranh giới thực thi được."
+      ],
+      "example": "Chỉ cấp quyền đọc nguồn đã cho phép, người hỗ trợ xác nhận bản nháp trước khi gửi.",
+      "sourcePages": [
+        53,
+        55,
+        56
+      ]
+    },
+    {
+      "id": "go",
+      "label": "Go",
+      "quickExplanation": "Quyết định tiếp tục với bước đã nêu khi bài toán, phép đo, điểm can thiệp và rủi ro đủ rõ.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Đánh giá và quyết định"
+      ],
+      "flowSteps": [
+        "Xem gói bằng chứng và ngưỡng.",
+        "Go — Thông qua phạm vi thử nghiệm được định nghĩa.",
+        "Thu kết quả để ra quyết định bước sau."
+      ],
+      "example": "Cho phép pilot một nhóm với phê duyệt của trợ giảng.",
+      "sourcePages": [
+        34,
+        57,
+        64
+      ]
+    },
+    {
+      "id": "not-yet",
+      "label": "Not Yet",
+      "quickExplanation": "Tạm hoãn quyết định triển khai khi vấn đề có triển vọng và còn điều kiện cần làm rõ.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Đánh giá và quyết định"
+      ],
+      "flowSteps": [
+        "Xác định lỗ hổng bằng chứng.",
+        "Not Yet — Giao việc bổ sung dữ liệu, quy trình hoặc ranh giới.",
+        "Đánh giá lại khi điều kiện đã rõ."
+      ],
+      "example": "Chưa có số đo thời gian chờ thì thu nhật ký trước.",
+      "sourcePages": [
+        32,
+        57,
+        64
+      ]
+    },
+    {
+      "id": "no-go",
+      "label": "No-Go",
+      "quickExplanation": "Quyết định không theo phương án AI trong phạm vi đang xét vì ít giá trị, rủi ro cao hoặc có cách đơn giản phù hợp hơn.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Đánh giá và quyết định"
+      ],
+      "flowSteps": [
+        "So lợi ích đã đo với rủi ro và đối chứng.",
+        "No-Go — Dừng phương án AI cho phạm vi xét.",
+        "Dùng phương án phù hợp hơn hoặc ghi lại điều kiện để xem xét về sau."
+      ],
+      "example": "Gửi link lịch theo mã buổi học bằng quy tắc cố định.",
+      "sourcePages": [
+        48,
+        57,
+        64
+      ]
+    },
+    {
+      "id": "current-state",
+      "label": "Hiện trạng quy trình (current state)",
+      "quickExplanation": "Bản mô tả cách công việc đang thực sự diễn ra, có người thực hiện, đầu vào, đầu ra và thời lượng.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Thực hành phân tích quy trình"
+      ],
+      "flowSteps": [
+        "Quan sát luồng đang vận hành.",
+        "Hiện trạng quy trình — Ghi từng bước, bàn giao, thời lượng và nút thắt.",
+        "Dùng sơ đồ làm đối chứng cho phương án mới."
+      ],
+      "example": "Báo cáo hiện tại có 7 bước và mất 90 phút trong ví dụ nguồn.",
+      "sourcePages": [
+        23,
+        40,
+        61,
+        62
+      ]
+    },
+    {
+      "id": "future-state",
+      "label": "Quy trình tương lai (future state)",
+      "quickExplanation": "Bản thiết kế cách làm sau thay đổi, có bước mới, ranh giới và đường dự phòng.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Thực hành phân tích quy trình"
+      ],
+      "flowSteps": [
+        "Dùng sơ đồ hiện tại và mục tiêu cải thiện.",
+        "Quy trình tương lai — Vẽ luồng đề xuất cùng các nhánh và người chịu trách nhiệm.",
+        "Thử nghiệm để so với hiện trạng."
+      ],
+      "example": "Sơ đồ đề xuất báo cáo tuần thêm bước AI cấu trúc và vẫn giữ PM duyệt.",
+      "sourcePages": [
+        59,
+        61,
+        62
+      ]
+    },
+    {
+      "id": "handoff",
+      "label": "Bàn giao (handoff)",
+      "quickExplanation": "Điểm dữ liệu hoặc quyền xử lý chuyển giữa người, vai trò hay hệ thống.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Thực hành phân tích quy trình"
+      ],
+      "flowSteps": [
+        "Xác định đầu ra của bước gửi.",
+        "Bàn giao — Chuyển dữ liệu và trách nhiệm sang người hoặc hệ thống nhận.",
+        "Bên nhận tiếp tục thao tác với dữ liệu đã đủ."
+      ],
+      "example": "AI chuẩn bị bản nháp rồi chuyển cùng nguồn trích cho PM kiểm.",
+      "sourcePages": [
+        20,
+        24,
+        40,
+        61
+      ]
+    },
+    {
+      "id": "reflection",
+      "label": "Nhật ký phản tư (reflection log)",
+      "quickExplanation": "Ghi chép cá nhân về việc đã làm, cách sử dụng AI và bài học muốn áp dụng sau đó.",
+      "knowledgePath": [
+        "Sản phẩm AI",
+        "Thực hành phân tích quy trình"
+      ],
+      "flowSteps": [
+        "Tập hợp quyết định và quan sát trong lab.",
+        "Nhật ký phản tư — Tự phân tích vai trò, kết quả và điều cần cải thiện.",
+        "Đưa ra hành động có thể thử ở lần làm tiếp theo."
+      ],
+      "example": "Ghi một giả định đã đổi sau khi nghe phản biện và cách bạn sẽ kiểm sớm hơn lần tới.",
+      "sourcePages": [
+        3,
+        59,
+        63
+      ]
+    }
+  ]
+}

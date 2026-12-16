@@ -1,0 +1,238 @@
+{
+  "day": 5,
+  "title": "Thiết kế sản phẩm AI cho sự không chắc chắn",
+  "sourcePdf": "materials/day05-lecture-slides-batch03.pdf",
+  "overview": "Dùng ví dụ lọc thư và hỗ trợ trợ giảng để học cách xác định lỗi nào đắt hơn, đặt quyền cho AI và giữ đường phục hồi cho người dùng. Kết thúc bằng một bản đặc tả đủ để kiểm nguyên mẫu.",
+  "objectives": [
+    "Nhận diện ba lớp bất định và vẽ đường xử lý lỗi.",
+    "Chọn tăng cường hoặc tự động hóa theo tác vụ và chỉ ra người quyết định cuối.",
+    "Tính precision, recall và diễn giải hậu quả của báo nhầm, bỏ sót.",
+    "Đưa một lỗi vào đặc tả rồi chọn phần tối thiểu cần dựng và tín hiệu để kiểm."
+  ],
+  "sections": [
+    {
+      "id": "product-uncertainty",
+      "title": "Từ demo chạy được đến sản phẩm có đường xử lý lỗi",
+      "sourcePages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "termIds": [
+        "uncertainty",
+        "drift",
+        "version-log",
+        "error-routing",
+        "fallback"
+      ],
+      "blocks": [
+        {
+          "id": "uncertainty-three-layers",
+          "type": "paragraph",
+          "text": "Một bot trả lời đúng hạn nộp bài khi đề cho đủ tên lớp và tài liệu mới. Hãy dự đoán điều gì xảy ra với câu “Cái hôm qua nộp lúc nào?”. Trang 8 tách bất định đầu vào (ý định, dữ kiện thiếu), đầu ra (nhiều đáp án khả dĩ) và quá trình (nguồn, chuỗi công cụ hoặc bước khó quan sát)."
+        },
+        {
+          "id": "uncertainty-product-sequence",
+          "type": "flow",
+          "text": "Trang 2 đi từ trái sang phải. Demo xác nhận một khả năng, sau đó kiểm người dùng thật, lỗi thật, quyết định quyền, phần cần dựng và bằng chứng của bản thử.",
+          "steps": [
+            "Quan sát người dùng, tác vụ, nút thắt và hậu quả khi sai.",
+            "Trang 9 liệt kê các nguồn đổi hành vi: cập nhật mô hình → dữ liệu/ngữ cảnh đổi → cách hỏi thay đổi → lời nhắc tích tụ quy tắc. Các mũi tên trình bày nhóm nguyên nhân theo thứ tự, mỗi loại có thể xuất hiện riêng.",
+            "Lưu phiên bản và chạy lại bộ ca đại diện khi đổi một thành phần. Mở đường dự phòng nếu kết quả vượt giới hạn."
+          ]
+        },
+        {
+          "id": "uncertainty-deadline-path",
+          "type": "workedExample",
+          "text": "Minh họa bổ sung cho trang 10–11. Luồng Detect → Route → Recover → Learn đi từ trái sang phải.",
+          "steps": [
+            "Detect nhận câu hỏi và trạng thái tài liệu, phát hiện thiếu lớp hoặc tài liệu hết hiệu lực.",
+            "Route hỏi lớp hoặc chuyển người theo quy tắc. Khi đã có dữ kiện và nguồn còn hiệu lực, trả hạn có dẫn nguồn.",
+            "Recover cho phép sửa mã lớp hoặc dùng hướng tra thủ công. Learn ghi số lần hỏi lại, sửa và chuyển người để tìm mẫu lỗi.",
+            "Đầu ra gồm câu trả lời hoặc trạng thái hỗ trợ. Hãy xác định chỗ sẽ thay đổi nếu dữ liệu cũ là nguyên nhân chính."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "automation-and-human",
+      "title": "Chọn quyền hành động cho từng tác vụ",
+      "sourcePages": [
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "termIds": [
+        "augmentation",
+        "automation",
+        "task-boundary",
+        "accountability",
+        "hitl",
+        "reviewer",
+        "decider",
+        "trainer",
+        "rescuer"
+      ],
+      "blocks": [
+        {
+          "id": "automation-levels",
+          "type": "paragraph",
+          "text": "Trong tăng cường (augmentation), AI tóm tắt hoặc đề xuất, người chịu trách nhiệm chọn kết quả. Trong tự động hóa (automation), hệ thống tự hoàn thành một bước trong phạm vi đã định. Hình trang 15 đi từ bên trái có người chọn sang các mức tự động hóa cao hơn, có các ví dụ minh họa tại 60%, 95% và 99,5%. Việc cấp quyền còn phụ thuộc hậu quả, khả năng sửa và bằng chứng trên tác vụ."
+        },
+        {
+          "id": "automation-ta-audit",
+          "type": "workedExample",
+          "text": "Ca trợ giảng ở trang 14. Minh họa bổ sung về điểm bàn giao của từng bước.",
+          "steps": [
+            "Chia yêu cầu thành nhận phiếu, xác định loại, tra nguồn, tạo gợi ý và gửi kết quả.",
+            "FAQ lịch nộp có mã lớp và nguồn còn hiệu lực có thể trả theo quy tắc. Ca gỡ lỗi có bối cảnh rộng có thể dùng bản tóm tắt AI cho trợ giảng quyết định bước tiếp.",
+            "Người rà soát nhận bản nháp và sửa hoặc từ chối. Người quyết định chốt hướng xử lý. Người tạo tín hiệu ghi lý do sửa để dùng cho đánh giá. Người can thiệp tiếp nhận ca cần chuyển tay.",
+            "Trước khi tăng quyền, xem tỷ lệ duyệt, sửa, bàn giao và hậu quả của lần sai. Hãy chỉ ra ai chịu trách nhiệm gửi kết luận trong ca gỡ lỗi."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "product-requirement-eval",
+      "title": "Nối yêu cầu sản phẩm với báo nhầm và bỏ sót",
+      "sourcePages": [
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "termIds": [
+        "ai-requirement",
+        "evaluation",
+        "failure-mode",
+        "decision-threshold",
+        "false-positive",
+        "false-negative",
+        "precision",
+        "recall"
+      ],
+      "blocks": [
+        {
+          "id": "eval-three-pillars",
+          "type": "paragraph",
+          "text": "Trang 18 kết nối yêu cầu, trải nghiệm và đánh giá. Yêu cầu mô tả kết quả, nguồn, ngưỡng và đường dự phòng. Trải nghiệm mô tả cách dùng và sửa. Đánh giá đo nhiều ca và phân loại nguyên nhân. Nếu ngưỡng dựa trên độ tin cậy từng dự đoán, cần kiểm trên dữ liệu phù hợp. Các tỷ lệ minh họa của PDF chỉ dùng để hiểu cấu trúc đặc tả."
+        },
+        {
+          "id": "eval-confusion-counts",
+          "type": "workedExample",
+          "text": "Ví dụ nguồn trang 23. Đặt lớp dương là giao dịch đáng ngờ theo nhãn đối chiếu. Đầu vào là kết quả kiểm 1.000 giao dịch.",
+          "steps": [
+            "Hệ thống gắn cờ 40, trong đó 30 đúng. TP = 30, FP = 40 − 30 = 10.",
+            "Có 50 ca dương thực tế nên FN = 50 − 30 = 20. Còn lại TN = 1.000 − 30 − 10 − 20 = 940.",
+            "Độ chính xác của cảnh báo (precision) = TP ÷ (TP + FP) = 30 ÷ 40 = 75%. Độ bao phủ (recall) = TP ÷ (TP + FN) = 30 ÷ 50 = 60%.",
+            "Đầu ra là hai tỷ lệ và số lỗi theo loại. Nếu bỏ sót gây hậu quả lớn, xem cách tăng bao phủ và tính khối lượng cảnh báo cần người duyệt."
+          ]
+        },
+        {
+          "id": "eval-class-choice",
+          "type": "paragraph",
+          "text": "Trong bộ lọc thư trang 10 và 22, nếu lớp dương là spam, thư thật bị gắn spam là báo nhầm. Spam lọt hộp thư đến là bỏ sót. Khi viết yêu cầu, nêu lớp dương trước rồi mô tả hai hậu quả. Precision và recall có thể cùng giảm hoặc cùng tăng theo dữ liệu và mô hình, nên dùng số đo thực tế của mỗi thay đổi."
+        }
+      ]
+    },
+    {
+      "id": "ux-failure-to-spec",
+      "title": "Chuyển lỗi quan sát được thành quyết định giao diện và đặc tả",
+      "sourcePages": [
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "termIds": [
+        "ux",
+        "graceful-failure",
+        "undo",
+        "failure-taxonomy",
+        "product-spec"
+      ],
+      "blocks": [
+        {
+          "id": "ux-four-cases",
+          "type": "paragraph",
+          "text": "Trang 26 hỏi người dùng thấy gì khi AI đúng, hệ thống làm gì khi không chắc, người dùng sửa thế nào khi sai và có thể rút lại quyền hoặc khôi phục niềm tin ra sao. Ở trang 28, các khung đi từ trái sang phải: lời nhắc → kế hoạch chỉnh được → hiển thị tiến trình vừa đủ → đề xuất bước sau. Hiện trạng thái đọc dữ liệu giúp người dùng biết hệ thống đang làm gì."
+        },
+        {
+          "id": "ux-from-finding",
+          "type": "flow",
+          "text": "Trang 29 dùng năm lớp: cam kết sản phẩm, ý định, dữ liệu/công cụ, an toàn/hành vi và khả năng phục hồi trong giao diện. Theo trang 30–31, đi từ phát hiện → lớp lỗi → quyết định → mục đặc tả → ca thử.",
+          "steps": [
+            "Minh họa bổ sung: người dùng nhờ lọc các mục “linh tinh”, hệ thống dùng chữ đó như một từ khóa và bỏ sót mục họ muốn lọc.",
+            "Ghi tác động và lớp lỗi: ý định chưa rõ và thiếu đường sửa.",
+            "Đặc tả hỏi lại tiêu chí hoặc cho chọn nhóm mục, sau đó hiện kết quả có thể chỉnh và nút hoàn tác.",
+            "Thử cùng câu mơ hồ, kiểm câu hỏi làm rõ, lần sửa và kết quả cuối. Một chỉ số có thể theo dõi là tỷ lệ người dùng phải sửa nhãn."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "research-build-slice",
+      "title": "Từ bằng chứng đến phần sản phẩm cần dựng",
+      "sourcePages": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "termIds": [
+        "user-evidence",
+        "insight",
+        "opportunity",
+        "build-slice",
+        "product-canvas",
+        "learning-signal",
+        "correction-log",
+        "prototype"
+      ],
+      "blocks": [
+        {
+          "id": "research-synthesis",
+          "type": "flow",
+          "text": "Trang 33 đề xuất tự trải nghiệm, gặp người dùng và tổng hợp đánh giá. Hình trang 34 nối bốn hộp từ trái sang phải. Minh họa bổ sung bằng tác vụ phân nhóm yêu cầu hỗ trợ.",
+          "steps": [
+            "Bằng chứng: ghi nguyên câu hỏi, thời điểm chờ và số lần trợ giảng phải hỏi lại.",
+            "Insight: nếu nhiều ca tương tự thiếu tên lớp, nút thắt có thể là thiếu ngữ cảnh có cấu trúc ngay đầu luồng.",
+            "Cơ hội: so một biểu mẫu bắt buộc điền tên lớp với AI tìm trường thiếu trong văn bản tự do.",
+            "Phần cần dựng chỉ gồm một nhóm người dùng, một tác vụ, một quyết định AI và một nhánh lỗi quan sát được."
+          ]
+        },
+        {
+          "id": "research-spec-four-paths",
+          "type": "workedExample",
+          "text": "Minh họa bổ sung cho trang 35–38. Điền giá trị, tin cậy và khả thi trong AI Product Canvas trước khi mô tả bốn nhánh.",
+          "steps": [
+            "Happy: phiếu đủ dữ liệu, AI đề xuất đúng nhóm, trợ giảng xác nhận bằng một thao tác.",
+            "Low-confidence: thiếu tên lớp hoặc lý do chưa rõ. Hỏi lại đúng dữ kiện cần.",
+            "Failure: đề xuất sai, trợ giảng sửa hoặc hoàn tác; nếu chưa giải quyết thì chuyển người.",
+            "Correction: ghi đổi nhãn và lý do trong nhật ký chỉnh sửa. Đưa mẫu đi xem xét cho bộ đánh giá hoặc sửa quy tắc, giữ phiên bản. So tỷ lệ sửa và thời gian xử lý với cách hiện tại."
+          ]
+        }
+      ]
+    }
+  ]
+}

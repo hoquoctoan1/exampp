@@ -1,0 +1,882 @@
+{
+  "day": 9,
+  "terms": [
+    {
+      "id": "context-bottleneck",
+      "label": "Nút thắt ngữ cảnh (context bottleneck)",
+      "quickExplanation": "Dữ liệu, chỉ dẫn và lịch sử tranh nhau phần token giới hạn của một lượt.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Phối hợp nhiều tác nhân"
+      ],
+      "flowSteps": [
+        "Đếm từng phần ngữ cảnh.",
+        "Nút thắt ngữ cảnh — Nhận ra phần chiếm ngân sách hoặc thiếu bằng chứng.",
+        "Rút gọn, chia việc hoặc chọn lại bước."
+      ],
+      "example": "Chỉ còn 3.000 token sau khi tính prompt, lịch sử và Tool output.",
+      "sourcePages": [
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "id": "baseline",
+      "label": "Mốc đối chứng (baseline)",
+      "quickExplanation": "Phương án và số đo dùng để so trước và sau khi chia vai.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Phối hợp nhiều tác nhân"
+      ],
+      "flowSteps": [
+        "Chọn cấu hình hiện tại.",
+        "Mốc đối chứng — Chạy cùng bộ ca và ghi kết quả.",
+        "Đối chiếu cấu hình mới."
+      ],
+      "example": "Dùng một RAG agent để so chất lượng và chi phí với hệ nhiều worker.",
+      "sourcePages": [
+        8,
+        10,
+        12,
+        60,
+        61
+      ]
+    },
+    {
+      "id": "multi-agent",
+      "label": "Hệ nhiều tác nhân (multi-agent system)",
+      "quickExplanation": "Hệ phân chia việc và ngữ cảnh cho nhiều đơn vị xử lý có phối hợp.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Phối hợp nhiều tác nhân"
+      ],
+      "flowSteps": [
+        "Nhận nhiệm vụ chung.",
+        "Hệ nhiều tác nhân — Giao vai và kiểm phản hồi qua hợp đồng.",
+        "Gom kết quả và báo thiếu."
+      ],
+      "example": "Một worker lấy chính sách và một worker tra trạng thái đơn.",
+      "sourcePages": [
+        9,
+        12,
+        17,
+        18,
+        23,
+        61
+      ]
+    },
+    {
+      "id": "pipeline-pattern",
+      "label": "Mẫu chuỗi xử lý (pipeline pattern)",
+      "quickExplanation": "Mẫu nối một số bước theo thứ tự dữ liệu cần truyền.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Phối hợp nhiều tác nhân"
+      ],
+      "flowSteps": [
+        "Nhận dữ liệu ban đầu.",
+        "Mẫu chuỗi xử lý — Chạy từng bước trên đầu ra bước trước.",
+        "Trả kết quả sau bước cuối."
+      ],
+      "example": "Parser → Research → Writer → Review.",
+      "sourcePages": [
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "id": "debate-pattern",
+      "label": "Mẫu tranh biện (debate pattern)",
+      "quickExplanation": "Nhiều tác nhân xem cùng vấn đề, kết quả được đối chiếu hoặc tổng hợp.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Phối hợp nhiều tác nhân"
+      ],
+      "flowSteps": [
+        "Nhận cùng câu hỏi và tiêu chí.",
+        "Mẫu tranh biện — Thu các kết quả độc lập hoặc phản biện.",
+        "Gom điểm đồng thuận và mâu thuẫn."
+      ],
+      "example": "Hai bên kiểm cùng một đề xuất theo góc độ khác nhau.",
+      "sourcePages": [
+        17,
+        18,
+        20
+      ]
+    },
+    {
+      "id": "hierarchical-pattern",
+      "label": "Mẫu phân cấp (hierarchical pattern)",
+      "quickExplanation": "Các cấp điều phối lồng nhau để chia phạm vi quản lý.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Phối hợp nhiều tác nhân"
+      ],
+      "flowSteps": [
+        "Nhận nhiệm vụ nhiều nhóm.",
+        "Mẫu phân cấp — Phân quyền theo cấp và giới hạn.",
+        "Thu báo cáo từ các cụm."
+      ],
+      "example": "Supervisor chính giao riêng một cụm tra cứu cho cấp phụ.",
+      "sourcePages": [
+        17,
+        18
+      ]
+    },
+    {
+      "id": "supervisor-worker",
+      "label": "Mẫu điều phối–thực thi (supervisor–worker)",
+      "quickExplanation": "Một supervisor phân công và tổng hợp, các worker tập trung từng công việc hẹp.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Phối hợp nhiều tác nhân"
+      ],
+      "flowSteps": [
+        "Nhận yêu cầu chung.",
+        "Mẫu điều phối–thực thi — Chọn worker theo kế hoạch.",
+        "Kết hợp kết quả dưới cùng quy tắc."
+      ],
+      "example": "Supervisor gọi retrieval và tool trước bước tổng hợp.",
+      "sourcePages": [
+        17,
+        18,
+        21,
+        23,
+        24,
+        70
+      ]
+    },
+    {
+      "id": "supervisor",
+      "label": "Bộ giám sát (supervisor)",
+      "quickExplanation": "Thành phần chọn vai xử lý và theo dõi trạng thái, retry và nhánh duyệt.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Phối hợp nhiều tác nhân"
+      ],
+      "flowSteps": [
+        "Nhận nhiệm vụ và trạng thái.",
+        "Bộ giám sát — Phân việc hoặc chuyển theo điều kiện.",
+        "Theo dõi kết quả và quyết định dừng."
+      ],
+      "example": "Supervisor ghi plan và trạng thái sau mỗi worker.",
+      "sourcePages": [
+        23,
+        24,
+        26,
+        48,
+        50,
+        51,
+        72
+      ]
+    },
+    {
+      "id": "worker",
+      "label": "Bộ thực thi chuyên trách (worker)",
+      "quickExplanation": "Thành phần đảm nhiệm một năng lực hẹp với hợp đồng rõ.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Phối hợp nhiều tác nhân"
+      ],
+      "flowSteps": [
+        "Nhận đúng trường cần cho việc.",
+        "Bộ thực thi chuyên trách — Xử lý trong quyền được giao.",
+        "Trả đầu ra đã chuẩn hóa."
+      ],
+      "example": "Retrieval nhận query và trả đoạn có ID.",
+      "sourcePages": [
+        21,
+        23,
+        24,
+        25,
+        71,
+        72
+      ]
+    },
+    {
+      "id": "shared-state",
+      "label": "Trạng thái dùng chung (shared state)",
+      "quickExplanation": "Bản dữ liệu cùng một luồng mà các vai đọc và cập nhật theo quyền.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Phối hợp nhiều tác nhân"
+      ],
+      "flowSteps": [
+        "Khởi tạo task và plan.",
+        "Trạng thái dùng chung — Mỗi vai ghi trường sở hữu.",
+        "Đưa state mới cho router hoặc worker sau."
+      ],
+      "example": "Tool cập nhật tool_result, phần tổng hợp đọc kết quả đã kiểm.",
+      "sourcePages": [
+        27,
+        28,
+        48,
+        70,
+        72
+      ]
+    },
+    {
+      "id": "message-passing",
+      "label": "Truyền thông điệp (message passing)",
+      "quickExplanation": "Trao đổi dữ liệu giữa các thành phần qua bản tin có hợp đồng.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Phối hợp nhiều tác nhân"
+      ],
+      "flowSteps": [
+        "Đóng gói nội dung cần.",
+        "Truyền thông điệp — Gửi và kiểm định ở bên nhận.",
+        "Tiếp tục khi phản hồi hợp lệ."
+      ],
+      "example": "Worker gửi kết quả có danh sách ID nguồn thay vì chia toàn bộ lịch sử.",
+      "sourcePages": [
+        27,
+        39,
+        40,
+        41,
+        44
+      ]
+    },
+    {
+      "id": "field-ownership",
+      "label": "Quyền ghi từng trường (field ownership)",
+      "quickExplanation": "Quy ước vai trò nào được cập nhật mỗi trường trạng thái.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Phối hợp nhiều tác nhân"
+      ],
+      "flowSteps": [
+        "Liệt kê trường và vai.",
+        "Quyền ghi từng trường — Chỉ định người ghi và cách gộp.",
+        "Duy trì trạng thái không bị ghi đè ngoài ý muốn."
+      ],
+      "example": "Retrieval ghi retrieval_result, supervisor ghi plan.",
+      "sourcePages": [
+        27,
+        28,
+        48,
+        72,
+        75
+      ]
+    },
+    {
+      "id": "mcp",
+      "label": "Giao thức ngữ cảnh mô hình (Model Context Protocol, MCP)",
+      "quickExplanation": "Chuẩn kết nối ứng dụng với công cụ, tài nguyên và mẫu chỉ dẫn do server công bố.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Phối hợp nhiều tác nhân"
+      ],
+      "flowSteps": [
+        "Nhận khả năng từ server.",
+        "Giao thức ngữ cảnh mô hình — Chọn và gọi công cụ hợp lệ.",
+        "Đưa kết quả về luồng tác nhân."
+      ],
+      "example": "Tool worker tra chính sách từ server được cấp quyền.",
+      "sourcePages": [
+        30,
+        31,
+        32,
+        33,
+        35,
+        37
+      ]
+    },
+    {
+      "id": "mcp-client",
+      "label": "Máy khách MCP (MCP client)",
+      "quickExplanation": "Thành phần kết nối, khám phá và gửi yêu cầu tới server.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Phối hợp nhiều tác nhân"
+      ],
+      "flowSteps": [
+        "Nhận yêu cầu từ ứng dụng.",
+        "Máy khách MCP — Trao đổi với server theo giao thức.",
+        "Trả kết quả cho ứng dụng."
+      ],
+      "example": "Gửi yêu cầu gọi công cụ tra chính sách đã chọn.",
+      "sourcePages": [
+        32,
+        33,
+        35,
+        37
+      ]
+    },
+    {
+      "id": "mcp-server",
+      "label": "Máy chủ MCP (MCP server)",
+      "quickExplanation": "Thành phần công bố khả năng và thực thi quyền truy cập nguồn.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Phối hợp nhiều tác nhân"
+      ],
+      "flowSteps": [
+        "Nhận một yêu cầu đã được đóng gói.",
+        "Máy chủ MCP — Kiểm schema, quyền và chạy nguồn.",
+        "Trả dữ liệu hoặc lỗi có cấu trúc."
+      ],
+      "example": "Server công bố search_policy và get_faq.",
+      "sourcePages": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        73
+      ]
+    },
+    {
+      "id": "tool-discovery",
+      "label": "Khám phá công cụ (tool discovery)",
+      "quickExplanation": "Lấy tên, mô tả và schema các công cụ do server cung cấp.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Phối hợp nhiều tác nhân"
+      ],
+      "flowSteps": [
+        "Kết nối tới server.",
+        "Khám phá công cụ — Lấy danh sách rồi so khả năng với nhiệm vụ.",
+        "Chọn công cụ phù hợp để kiểm và gọi."
+      ],
+      "example": "Đọc inputSchema trước khi chuẩn bị tham số search_policy.",
+      "sourcePages": [
+        31,
+        32,
+        35,
+        75
+      ]
+    },
+    {
+      "id": "least-privilege",
+      "label": "Quyền tối thiểu (least privilege)",
+      "quickExplanation": "Chỉ cấp quyền cần để hoàn thành phần việc được giao.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Phối hợp nhiều tác nhân"
+      ],
+      "flowSteps": [
+        "Nhận vai trò đã xác thực.",
+        "Quyền tối thiểu — Giới hạn dữ liệu đọc và thao tác được phép.",
+        "Chặn truy cập vượt phạm vi."
+      ],
+      "example": "Tool worker đọc chính sách mà không có quyền thay đổi nguồn.",
+      "sourcePages": [
+        27,
+        35,
+        44,
+        73
+      ]
+    },
+    {
+      "id": "a2a",
+      "label": "Giao tiếp giữa tác nhân (Agent2Agent, A2A)",
+      "quickExplanation": "Giao thức cho các hệ tác nhân trao đổi và xử lý nhiệm vụ có cấu trúc.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Phối hợp nhiều tác nhân"
+      ],
+      "flowSteps": [
+        "Xác định tác nhân và khả năng cần.",
+        "Giao tiếp giữa tác nhân — Gửi yêu cầu trong phạm vi đã cấp.",
+        "Nhận phản hồi, trạng thái hoặc artifact."
+      ],
+      "example": "Một tác nhân giao yêu cầu tra cứu cho tác nhân của dịch vụ khác.",
+      "sourcePages": [
+        38,
+        39,
+        40,
+        41,
+        43,
+        44
+      ]
+    },
+    {
+      "id": "agent-card",
+      "label": "Hồ sơ năng lực tác nhân (Agent Card)",
+      "quickExplanation": "Metadata A2A giới thiệu tác nhân, khả năng và thông tin kết nối. Đây là khái niệm bổ sung để định vị giao thức trong phần trang 38–41.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Phối hợp nhiều tác nhân"
+      ],
+      "flowSteps": [
+        "Nhận thông tin khám phá.",
+        "Hồ sơ năng lực tác nhân — Kiểm khả năng, địa chỉ và điều kiện xác thực.",
+        "Dùng thông tin để quyết định có kết nối không."
+      ],
+      "example": "Tác nhân gọi xem khả năng tra cứu và yêu cầu xác thực trước khi kết nối.",
+      "sourcePages": [
+        38,
+        39,
+        41
+      ]
+    },
+    {
+      "id": "a2a-task",
+      "label": "Đơn vị công việc A2A (A2A task)",
+      "quickExplanation": "Đơn vị công việc có thể theo dõi bằng ID và vòng đời khi triển khai giao thức A2A.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Phối hợp nhiều tác nhân"
+      ],
+      "flowSteps": [
+        "Nhận yêu cầu có cấu trúc.",
+        "Đơn vị công việc A2A — Theo dõi tiến độ bằng định danh.",
+        "Trả trạng thái và kết quả khi sẵn sàng."
+      ],
+      "example": "Task tra điều khoản có trạng thái đang chạy rồi hoàn thành.",
+      "sourcePages": [
+        38,
+        40,
+        41,
+        43
+      ]
+    },
+    {
+      "id": "artifact",
+      "label": "Sản phẩm đầu ra (artifact)",
+      "quickExplanation": "Kết quả bàn giao của một công việc. Trong A2A, đây có thể là đầu ra như tài liệu hoặc dữ liệu có cấu trúc.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Phối hợp nhiều tác nhân"
+      ],
+      "flowSteps": [
+        "Nhận việc và khuôn đầu ra.",
+        "Sản phẩm đầu ra — Tạo kết quả có thể lưu và đối chiếu.",
+        "Chuyển kết quả cho bên yêu cầu."
+      ],
+      "example": "Bản tổng hợp có danh sách nguồn và điều khoản.",
+      "sourcePages": [
+        6,
+        29,
+        38,
+        41,
+        74
+      ]
+    },
+    {
+      "id": "message-contract",
+      "label": "Hợp đồng thông điệp (message contract)",
+      "quickExplanation": "Quy định các dữ kiện, kiểu và trạng thái trao đổi giữa hai bên.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Phối hợp nhiều tác nhân"
+      ],
+      "flowSteps": [
+        "Xác định mục tiêu và dữ liệu cần biết.",
+        "Hợp đồng thông điệp — Đóng gói đầu vào và yêu cầu đầu ra.",
+        "Xác thực lúc nhận kết quả."
+      ],
+      "example": "Yêu cầu top 3 kèm chuẩn định dạng, trả ID nguồn hoặc lỗi.",
+      "sourcePages": [
+        27,
+        39,
+        40,
+        41,
+        42,
+        44
+      ]
+    },
+    {
+      "id": "trust-boundary",
+      "label": "Ranh giới tin cậy (trust boundary)",
+      "quickExplanation": "Điểm chuyển giao nơi dữ liệu, quyền hoặc kết quả cần được kiểm.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Phối hợp nhiều tác nhân"
+      ],
+      "flowSteps": [
+        "Nhận dữ liệu từ vai hoặc dịch vụ khác.",
+        "Ranh giới tin cậy — Xác thực theo quyền, schema và phạm vi.",
+        "Cấp dữ liệu đã kiểm hoặc trả lỗi."
+      ],
+      "example": "Ứng dụng kiểm phản hồi worker ngoài tiến trình.",
+      "sourcePages": [
+        42,
+        44,
+        52
+      ]
+    },
+    {
+      "id": "async",
+      "label": "Xử lý bất đồng bộ (asynchronous execution)",
+      "quickExplanation": "Bên gọi có thể làm việc khác trong khi chờ một công việc dài.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Phối hợp nhiều tác nhân"
+      ],
+      "flowSteps": [
+        "Khởi động việc có ID theo dõi.",
+        "Xử lý bất đồng bộ — Thu cập nhật, timeout và kết quả về không cùng lúc.",
+        "Tổng hợp theo điều kiện hoàn tất."
+      ],
+      "example": "Hai worker đọc độc lập và gửi kết quả khi xong.",
+      "sourcePages": [
+        43,
+        61,
+        65
+      ]
+    },
+    {
+      "id": "langgraph",
+      "label": "LangGraph (LangGraph)",
+      "quickExplanation": "Khung mô hình hóa luồng bằng trạng thái, nút và cạnh.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Phối hợp nhiều tác nhân"
+      ],
+      "flowSteps": [
+        "Định nghĩa state và vai trò.",
+        "LangGraph — Khai báo nút và đường chuyển.",
+        "Chạy luồng và theo dõi trạng thái."
+      ],
+      "example": "Vẽ supervisor dẫn tới tool hoặc retrieval.",
+      "sourcePages": [
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ]
+    },
+    {
+      "id": "agent-state",
+      "label": "Trạng thái tác nhân (agent state)",
+      "quickExplanation": "Dữ liệu tác vụ hiện tại gồm kế hoạch, kết quả và tiến độ.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Phối hợp nhiều tác nhân"
+      ],
+      "flowSteps": [
+        "Khởi tạo yêu cầu.",
+        "Trạng thái tác nhân — Nút cập nhật trường được sở hữu.",
+        "Router đọc dữ liệu mới."
+      ],
+      "example": "Sau khi tool chạy, state lưu kết quả và cờ đã hoàn tất.",
+      "sourcePages": [
+        27,
+        28,
+        48,
+        49,
+        50,
+        72
+      ]
+    },
+    {
+      "id": "node",
+      "label": "Nút xử lý (node)",
+      "quickExplanation": "Một hàm hoặc bước đọc trạng thái, làm việc và trả cập nhật.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Phối hợp nhiều tác nhân"
+      ],
+      "flowSteps": [
+        "Nhận dữ liệu từ cạnh vào.",
+        "Nút xử lý — Chạy phần việc theo quyền.",
+        "Trả thay đổi trạng thái."
+      ],
+      "example": "Human review nhận bản nháp và cập nhật quyết định.",
+      "sourcePages": [
+        47,
+        48,
+        49,
+        51,
+        52
+      ]
+    },
+    {
+      "id": "edge",
+      "label": "Cạnh (edge)",
+      "quickExplanation": "Chuyển tiếp có hướng từ một nút sang nút kế tiếp.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Phối hợp nhiều tác nhân"
+      ],
+      "flowSteps": [
+        "Kết thúc nút nguồn.",
+        "Cạnh — Áp đường chuyển đã cấu hình.",
+        "Kích hoạt nút đích."
+      ],
+      "example": "Một cạnh từ Synthesis sang Human Review.",
+      "sourcePages": [
+        47,
+        48,
+        49,
+        50
+      ]
+    },
+    {
+      "id": "conditional-edge",
+      "label": "Cạnh có điều kiện (conditional edge)",
+      "quickExplanation": "Đích chuyển thay đổi theo điều kiện của trạng thái.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Phối hợp nhiều tác nhân"
+      ],
+      "flowSteps": [
+        "Nhận trạng thái sau nút.",
+        "Cạnh có điều kiện — Đọc điều kiện rẽ nhánh.",
+        "Kích hoạt đúng đích."
+      ],
+      "example": "Nếu cần tra thì chuyển retrieval, nếu đủ thì synthesis.",
+      "sourcePages": [
+        47,
+        48,
+        49,
+        50,
+        75
+      ]
+    },
+    {
+      "id": "router",
+      "label": "Bộ định tuyến (router)",
+      "quickExplanation": "Thành phần chọn tên nút kế tiếp dựa vào trạng thái.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Phối hợp nhiều tác nhân"
+      ],
+      "flowSteps": [
+        "Nhận state đã cập nhật.",
+        "Bộ định tuyến — Kiểm nhu cầu và bước đã hoàn tất.",
+        "Trả nhánh phù hợp."
+      ],
+      "example": "Ưu tiên tool nếu còn need_tool.",
+      "sourcePages": [
+        49,
+        50,
+        51,
+        74,
+        75
+      ]
+    },
+    {
+      "id": "hitl",
+      "label": "Con người trong vòng kiểm soát (human-in-the-loop, HITL)",
+      "quickExplanation": "Điểm con người quyết định trước khi hệ thống đi qua hành động hay kết luận cần duyệt.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Phối hợp nhiều tác nhân"
+      ],
+      "flowSteps": [
+        "Nhận trạng thái cần duyệt.",
+        "Con người trong vòng kiểm soát — Lưu tiến độ và lấy quyết định hợp lệ.",
+        "Tiếp tục hoặc dừng theo quyết định."
+      ],
+      "example": "Một kết quả rủi ro cao dừng ở human_review.",
+      "sourcePages": [
+        14,
+        24,
+        46,
+        49,
+        52,
+        56
+      ]
+    },
+    {
+      "id": "observability",
+      "label": "Khả năng quan sát hệ thống (observability)",
+      "quickExplanation": "Khả năng biết các vai, dữ kiện và nguyên nhân tạo nên kết quả.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Phối hợp nhiều tác nhân"
+      ],
+      "flowSteps": [
+        "Thu sự kiện kèm thời gian và trạng thái.",
+        "Khả năng quan sát hệ thống — Nối lại theo ID và bước đã chạy.",
+        "Tìm nguồn lỗi và kiểm bản sửa."
+      ],
+      "example": "Trace cho biết tool đã timeout dù câu cuối trông hợp lý.",
+      "sourcePages": [
+        53,
+        54,
+        55,
+        56,
+        57,
+        58
+      ]
+    },
+    {
+      "id": "trace",
+      "label": "Bản ghi thực thi (trace)",
+      "quickExplanation": "Chuỗi sự kiện có thể đối chiếu từ định tuyến tới đầu ra.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Phối hợp nhiều tác nhân"
+      ],
+      "flowSteps": [
+        "Quan sát bước chạy.",
+        "Bản ghi thực thi — Ghi tóm tắt, thời gian, trạng thái.",
+        "Đọc lại đường xử lý theo ca."
+      ],
+      "example": "Một dòng ghi supervisor, route, worker đích và 312 ms.",
+      "sourcePages": [
+        23,
+        28,
+        54,
+        55,
+        56,
+        57,
+        72
+      ]
+    },
+    {
+      "id": "latency",
+      "label": "Độ trễ (latency)",
+      "quickExplanation": "Khoảng thời gian từ một mốc đến mốc đo, phụ thuộc thứ tự và phần điều phối.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Phối hợp nhiều tác nhân"
+      ],
+      "flowSteps": [
+        "Ghi thời điểm bắt đầu.",
+        "Độ trễ — Đo các nhánh và điểm hoàn tất.",
+        "Đối chiếu cùng mốc giữa cấu hình."
+      ],
+      "example": "Hai nhánh độc lập 400 và 600 ms có thể chồng lên nhau.",
+      "sourcePages": [
+        10,
+        19,
+        43,
+        55,
+        60,
+        61
+      ]
+    },
+    {
+      "id": "timeout",
+      "label": "Thời gian chờ tối đa (timeout)",
+      "quickExplanation": "Ngưỡng chờ một worker hoặc công cụ trước khi xác định lỗi thời hạn.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Phối hợp nhiều tác nhân"
+      ],
+      "flowSteps": [
+        "Khởi tạo thao tác có thời hạn.",
+        "Thời gian chờ tối đa — Theo dõi kết quả hoặc thời hạn.",
+        "Chọn retry hoặc dự phòng."
+      ],
+      "example": "Khi tool hết thời gian chờ, supervisor ghi trạng thái lỗi thay vì đợi mãi.",
+      "sourcePages": [
+        43,
+        56,
+        62
+      ]
+    },
+    {
+      "id": "retry",
+      "label": "Thử lại (retry)",
+      "quickExplanation": "Lặp thao tác lỗi đủ điều kiện, trong số lần được phép.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Phối hợp nhiều tác nhân"
+      ],
+      "flowSteps": [
+        "Nhận lỗi và số lần đã chạy.",
+        "Thử lại — Kiểm điều kiện retry.",
+        "Thử lại hoặc dừng."
+      ],
+      "example": "Thử lại một lần đọc trạng thái khi lỗi tạm thời.",
+      "sourcePages": [
+        24,
+        56,
+        60,
+        62
+      ]
+    },
+    {
+      "id": "partial-failure",
+      "label": "Thất bại cục bộ (partial failure)",
+      "quickExplanation": "Một nhánh không hoàn tất nhưng nhánh khác vẫn cho kết quả dùng được.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Phối hợp nhiều tác nhân"
+      ],
+      "flowSteps": [
+        "Ghi trạng thái theo từng nhánh.",
+        "Thất bại cục bộ — Giữ phần đủ căn cứ và đánh dấu thiếu.",
+        "Trả kết quả giới hạn hoặc chuyển người."
+      ],
+      "example": "Có điều khoản nhưng chưa tra được trạng thái đơn.",
+      "sourcePages": [
+        24,
+        26,
+        55,
+        62,
+        74
+      ]
+    },
+    {
+      "id": "fallback",
+      "label": "Phương án dự phòng (fallback)",
+      "quickExplanation": "Đường thay thế khi nhánh chính lỗi hoặc không đủ thông tin.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Phối hợp nhiều tác nhân"
+      ],
+      "flowSteps": [
+        "Nhận lỗi hoặc trạng thái thiếu.",
+        "Phương án dự phòng — Chọn nhánh dự phòng theo quy tắc.",
+        "Trả phần có thể dùng và lý do giới hạn."
+      ],
+      "example": "Nêu nguồn chính sách chung rồi chuyển người xác minh đơn.",
+      "sourcePages": [
+        26,
+        56,
+        62,
+        72,
+        74
+      ]
+    },
+    {
+      "id": "evaluation",
+      "label": "Đánh giá (evaluation, eval)",
+      "quickExplanation": "Đo và so hành vi trên cùng bộ ca để kiểm giá trị thiết kế.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Phối hợp nhiều tác nhân"
+      ],
+      "flowSteps": [
+        "Đặt kỳ vọng và dữ liệu thử.",
+        "Đánh giá — Chạy và tổng hợp kết quả từng lớp.",
+        "Chọn thay đổi hoặc giữ cấu hình."
+      ],
+      "example": "So ca thành công và ca worker lỗi với baseline.",
+      "sourcePages": [
+        57,
+        60,
+        61,
+        66,
+        74,
+        75
+      ]
+    },
+    {
+      "id": "blueprint",
+      "label": "Bản thiết kế hệ thống (blueprint)",
+      "quickExplanation": "Bản mô tả các vai, luồng, trạng thái, kết nối và bằng chứng cần bàn giao.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Phối hợp nhiều tác nhân"
+      ],
+      "flowSteps": [
+        "Thu mục tiêu, giới hạn và vai trò.",
+        "Bản thiết kế hệ thống — Vẽ luồng, hợp đồng và ca thử.",
+        "Dùng bản thiết kế để nghiệm thu bản dựng."
+      ],
+      "example": "Supervisor với hai worker, một capability và trace đọc được.",
+      "sourcePages": [
+        63,
+        66,
+        70,
+        71,
+        72,
+        73,
+        74
+      ]
+    }
+  ]
+}

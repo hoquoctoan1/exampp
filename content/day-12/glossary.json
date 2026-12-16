@@ -1,0 +1,626 @@
+{
+  "day": 12,
+  "terms": [
+    {
+      "id": "deployment",
+      "label": "Triển khai (deployment)",
+      "quickExplanation": "Đưa phiên bản ứng dụng vào môi trường có thể phục vụ.",
+      "knowledgePath": [
+        "Vận hành tác nhân AI",
+        "Đóng gói, phục vụ và phục hồi",
+        "Môi trường và phụ thuộc"
+      ],
+      "flowSteps": [
+        "Nhận image, cấu hình và lựa chọn hạ tầng.",
+        "Triển khai — khởi chạy và xác nhận phục vụ.",
+        "Trả phiên bản hoạt động."
+      ],
+      "example": "Đưa service giả lên staging.",
+      "sourcePages": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "id": "production",
+      "label": "Môi trường vận hành (production)",
+      "quickExplanation": "Môi trường phục vụ tải thật và có người vận hành.",
+      "knowledgePath": [
+        "Vận hành tác nhân AI",
+        "Đóng gói, phục vụ và phục hồi",
+        "Môi trường và phụ thuộc"
+      ],
+      "flowSteps": [
+        "Nhận bản phát hành và yêu cầu thật.",
+        "Môi trường vận hành — chạy và theo dõi.",
+        "Trả kết quả và tín hiệu vận hành."
+      ],
+      "example": "Replica đã sẵn sàng nhận tải.",
+      "sourcePages": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "id": "dependency",
+      "label": "Phụ thuộc (dependency)",
+      "quickExplanation": "Thành phần ngoài mã ứng dụng mà ứng dụng cần để chạy.",
+      "knowledgePath": [
+        "Vận hành tác nhân AI",
+        "Đóng gói, phục vụ và phục hồi",
+        "Môi trường và phụ thuộc"
+      ],
+      "flowSteps": [
+        "Nhận thư viện, model hoặc kho lưu.",
+        "Phụ thuộc — kết nối hoặc nạp ở bước phù hợp.",
+        "Trả chức năng dùng được hoặc lỗi phụ thuộc."
+      ],
+      "example": "Gateway model trả giới hạn lượt gọi.",
+      "sourcePages": [
+        8,
+        14
+      ]
+    },
+    {
+      "id": "environment-variable",
+      "label": "Biến môi trường (environment variable)",
+      "quickExplanation": "Cấu hình truyền khi khởi chạy tiến trình qua môi trường.",
+      "knowledgePath": [
+        "Vận hành tác nhân AI",
+        "Đóng gói, phục vụ và phục hồi",
+        "Môi trường và phụ thuộc"
+      ],
+      "flowSteps": [
+        "Nhận tên và giá trị cấu hình.",
+        "Biến môi trường — runtime đọc theo tên.",
+        "Trả chế độ hoặc địa chỉ được cấu hình."
+      ],
+      "example": "Đổi APP_MODE khi khởi động lại container.",
+      "sourcePages": [
+        8,
+        10
+      ]
+    },
+    {
+      "id": "secret",
+      "label": "Bí mật truy cập (secret)",
+      "quickExplanation": "Giá trị nhạy cảm dùng để xác thực hoặc cấp quyền.",
+      "knowledgePath": [
+        "Vận hành tác nhân AI",
+        "Đóng gói, phục vụ và phục hồi",
+        "Môi trường và phụ thuộc"
+      ],
+      "flowSteps": [
+        "Nhận mã truy cập của dịch vụ.",
+        "Bí mật truy cập — truyền an toàn cho tiến trình được phép.",
+        "Trả quyền truy cập được kiểm soát."
+      ],
+      "example": "Backend nhận khóa từ kho bí mật.",
+      "sourcePages": [
+        10,
+        30,
+        46
+      ]
+    },
+    {
+      "id": "container",
+      "label": "Vùng chạy cô lập (container)",
+      "quickExplanation": "Tiến trình chạy từ image với môi trường và giới hạn riêng.",
+      "knowledgePath": [
+        "Vận hành tác nhân AI",
+        "Đóng gói, phục vụ và phục hồi",
+        "Đóng gói runtime"
+      ],
+      "flowSteps": [
+        "Nhận image và cấu hình.",
+        "Vùng chạy cô lập — runtime tạo và khởi chạy.",
+        "Trả tiến trình phục vụ."
+      ],
+      "example": "Chạy hai replica từ một image.",
+      "sourcePages": [
+        16
+      ]
+    },
+    {
+      "id": "container-image",
+      "label": "Ảnh vùng chạy (container image)",
+      "quickExplanation": "Gói phiên bản gồm nội dung dùng để tạo container.",
+      "knowledgePath": [
+        "Vận hành tác nhân AI",
+        "Đóng gói, phục vụ và phục hồi",
+        "Đóng gói runtime"
+      ],
+      "flowSteps": [
+        "Nhận mã và phụ thuộc.",
+        "Ảnh vùng chạy — đóng gói theo quy trình build.",
+        "Trả gói định danh được."
+      ],
+      "example": "Dùng cùng image ID ở hai môi trường.",
+      "sourcePages": [
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    {
+      "id": "dockerfile",
+      "label": "Tệp mô tả dựng ảnh (Dockerfile)",
+      "quickExplanation": "Tệp chỉ dẫn để xây dựng image qua các bước.",
+      "knowledgePath": [
+        "Vận hành tác nhân AI",
+        "Đóng gói, phục vụ và phục hồi",
+        "Đóng gói runtime"
+      ],
+      "flowSteps": [
+        "Nhận mã nguồn, image nền và phụ thuộc.",
+        "Tệp mô tả dựng ảnh — chạy các bước dựng.",
+        "Trả image."
+      ],
+      "example": "Build phụ thuộc rồi copy phần runtime.",
+      "sourcePages": [
+        17,
+        19
+      ]
+    },
+    {
+      "id": "compose",
+      "label": "Mô tả nhiều dịch vụ (Docker Compose)",
+      "quickExplanation": "Khai báo và chạy nhiều dịch vụ cấu thành một hệ thống.",
+      "knowledgePath": [
+        "Vận hành tác nhân AI",
+        "Đóng gói, phục vụ và phục hồi",
+        "Đóng gói runtime"
+      ],
+      "flowSteps": [
+        "Nhận cấu hình service, network và volume.",
+        "Mô tả nhiều dịch vụ — khởi tạo dịch vụ theo khai báo.",
+        "Trả stack có thể thử cùng nhau."
+      ],
+      "example": "Chạy service giả cùng kho lưu cục bộ.",
+      "sourcePages": [
+        20
+      ]
+    },
+    {
+      "id": "sbom",
+      "label": "Danh mục thành phần phần mềm (software bill of materials)",
+      "quickExplanation": "Bản kê thành phần và phiên bản trong gói phần mềm.",
+      "knowledgePath": [
+        "Vận hành tác nhân AI",
+        "Đóng gói, phục vụ và phục hồi",
+        "Đóng gói runtime"
+      ],
+      "flowSteps": [
+        "Nhận nội dung và phụ thuộc của image.",
+        "Danh mục thành phần phần mềm — lập danh mục.",
+        "Trả bản kê để kiểm tra."
+      ],
+      "example": "Tìm thư viện đang dùng phiên bản nào.",
+      "sourcePages": [
+        19
+      ]
+    },
+    {
+      "id": "timeout",
+      "label": "Giới hạn thời gian chờ (timeout)",
+      "quickExplanation": "Thời gian tối đa chấp nhận chờ ở một ranh giới.",
+      "knowledgePath": [
+        "Vận hành tác nhân AI",
+        "Đóng gói, phục vụ và phục hồi",
+        "Phục vụ tác vụ dài"
+      ],
+      "flowSteps": [
+        "Nhận tác vụ và thời hạn.",
+        "Giới hạn thời gian chờ — đo thời gian và ngắt theo chính sách.",
+        "Trả kết quả hoặc lỗi quá hạn."
+      ],
+      "example": "Gateway giả đợi tối đa 30 giây.",
+      "sourcePages": [
+        23
+      ]
+    },
+    {
+      "id": "sse",
+      "label": "Sự kiện do máy chủ gửi (server-sent events)",
+      "quickExplanation": "Dòng sự kiện một chiều từ máy chủ đến client qua HTTP.",
+      "knowledgePath": [
+        "Vận hành tác nhân AI",
+        "Đóng gói, phục vụ và phục hồi",
+        "Phục vụ tác vụ dài"
+      ],
+      "flowSteps": [
+        "Nhận kết nối và sự kiện.",
+        "Sự kiện do máy chủ gửi — ghi từng sự kiện trên luồng.",
+        "Trả client đọc tiến độ hoặc phần kết quả."
+      ],
+      "example": "Hiển thị đoạn đầu ở giây 2.",
+      "sourcePages": [
+        24
+      ]
+    },
+    {
+      "id": "async-job",
+      "label": "Tác vụ bất đồng bộ (asynchronous job)",
+      "quickExplanation": "Công việc được nhận và xử lý ngoài lượt yêu cầu ban đầu.",
+      "knowledgePath": [
+        "Vận hành tác nhân AI",
+        "Đóng gói, phục vụ và phục hồi",
+        "Phục vụ tác vụ dài"
+      ],
+      "flowSteps": [
+        "Nhận dữ liệu hợp lệ.",
+        "Tác vụ bất đồng bộ — lưu job, trả mã và lập lịch.",
+        "Trả job ID cùng trạng thái tra cứu."
+      ],
+      "example": "Tra J-42 tới khi done.",
+      "sourcePages": [
+        25
+      ]
+    },
+    {
+      "id": "job-queue",
+      "label": "Hàng đợi công việc (job queue)",
+      "quickExplanation": "Cơ chế giao tác vụ từ nơi nhận yêu cầu cho worker.",
+      "knowledgePath": [
+        "Vận hành tác nhân AI",
+        "Đóng gói, phục vụ và phục hồi",
+        "Phục vụ tác vụ dài"
+      ],
+      "flowSteps": [
+        "Nhận công việc có ID.",
+        "Hàng đợi công việc — xếp và giao theo quy tắc.",
+        "Trả tác vụ worker nhận để chạy."
+      ],
+      "example": "Worker lấy J-42 và ghi running.",
+      "sourcePages": [
+        25
+      ]
+    },
+    {
+      "id": "concurrency",
+      "label": "Mức đồng thời (concurrency)",
+      "quickExplanation": "Số tác vụ đang xử lý trong cùng một khoảng thời gian.",
+      "knowledgePath": [
+        "Vận hành tác nhân AI",
+        "Đóng gói, phục vụ và phục hồi",
+        "Phục vụ tác vụ dài"
+      ],
+      "flowSteps": [
+        "Nhận nhiều yêu cầu và sức chứa.",
+        "Mức đồng thời — phân bổ công việc đồng thời.",
+        "Trả tải đang chạy và phần chờ."
+      ],
+      "example": "Một replica nhận hai job, job sau chờ.",
+      "sourcePages": [
+        27,
+        48
+      ]
+    },
+    {
+      "id": "api-gateway",
+      "label": "Cổng API (API gateway)",
+      "quickExplanation": "Điểm tiếp nhận và áp chính sách chung trước khi chuyển vào service.",
+      "knowledgePath": [
+        "Vận hành tác nhân AI",
+        "Đóng gói, phục vụ và phục hồi",
+        "Cổng API và quyền"
+      ],
+      "flowSteps": [
+        "Nhận yêu cầu của client.",
+        "Cổng API — kiểm danh tính và giới hạn.",
+        "Trả từ chối hoặc chuyển vào tác nhân."
+      ],
+      "example": "Yêu cầu thiếu quyền dừng trước vòng lặp.",
+      "sourcePages": [
+        43
+      ]
+    },
+    {
+      "id": "authentication",
+      "label": "Xác thực danh tính (authentication)",
+      "quickExplanation": "Xác minh danh tính mà yêu cầu đưa ra.",
+      "knowledgePath": [
+        "Vận hành tác nhân AI",
+        "Đóng gói, phục vụ và phục hồi",
+        "Cổng API và quyền"
+      ],
+      "flowSteps": [
+        "Nhận thông tin xác thực.",
+        "Xác thực danh tính — đối chiếu tính hợp lệ.",
+        "Trả danh tính đã xác minh hoặc từ chối."
+      ],
+      "example": "Hệ thống nhận diện đúng dịch vụ gọi.",
+      "sourcePages": [
+        43,
+        44
+      ]
+    },
+    {
+      "id": "rate-limit",
+      "label": "Giới hạn tần suất (rate limit)",
+      "quickExplanation": "Giới hạn số yêu cầu theo thời gian và định danh.",
+      "knowledgePath": [
+        "Vận hành tác nhân AI",
+        "Đóng gói, phục vụ và phục hồi",
+        "Cổng API và quyền"
+      ],
+      "flowSteps": [
+        "Nhận đếm yêu cầu và hạn mức.",
+        "Giới hạn tần suất — đo theo cửa sổ hoặc cơ chế cấp lượt.",
+        "Trả chấp nhận hoặc từ chối."
+      ],
+      "example": "Quá số lượt của người dùng thì chặn sớm.",
+      "sourcePages": [
+        43,
+        45
+      ]
+    },
+    {
+      "id": "admission-control",
+      "label": "Kiểm soát tiếp nhận (admission control)",
+      "quickExplanation": "Quyết định nhận công việc dựa trên chất lượng đầu vào, tải hoặc ngân sách.",
+      "knowledgePath": [
+        "Vận hành tác nhân AI",
+        "Đóng gói, phục vụ và phục hồi",
+        "Cổng API và quyền"
+      ],
+      "flowSteps": [
+        "Nhận yêu cầu, dự toán và số dư.",
+        "Kiểm soát tiếp nhận — so điều kiện trước thực thi.",
+        "Trả nhận hoặc từ chối có lý do."
+      ],
+      "example": "0,012 USD vượt số dư 0,010 USD.",
+      "sourcePages": [
+        43,
+        45,
+        74
+      ]
+    },
+    {
+      "id": "least-privilege",
+      "label": "Quyền tối thiểu (least privilege)",
+      "quickExplanation": "Giới hạn quyền mỗi danh tính vào tài nguyên cần thiết.",
+      "knowledgePath": [
+        "Vận hành tác nhân AI",
+        "Đóng gói, phục vụ và phục hồi",
+        "Cổng API và quyền"
+      ],
+      "flowSteps": [
+        "Nhận tác vụ và danh tính service.",
+        "Quyền tối thiểu — cấp phạm vi quyền nhỏ nhất phù hợp.",
+        "Trả quyền cần thiết để chạy."
+      ],
+      "example": "Worker đọc kho vé mà không có quyền xóa.",
+      "sourcePages": [
+        67,
+        68,
+        69
+      ]
+    },
+    {
+      "id": "mcp",
+      "label": "Giao thức ngữ cảnh mô hình (Model Context Protocol)",
+      "quickExplanation": "Giao thức kết nối ứng dụng với tài nguyên và công cụ qua một MCP server.",
+      "knowledgePath": [
+        "Vận hành tác nhân AI",
+        "Đóng gói, phục vụ và phục hồi",
+        "Cổng API và quyền"
+      ],
+      "flowSteps": [
+        "Nhận yêu cầu từ MCP client.",
+        "Giao thức ngữ cảnh mô hình — trao đổi qua transport đã cấu hình.",
+        "Trả phản hồi từ MCP server."
+      ],
+      "example": "Dùng tiến trình cục bộ cho tool giả.",
+      "sourcePages": [
+        41
+      ]
+    },
+    {
+      "id": "startup-probe",
+      "label": "Kiểm tra khởi động (startup probe)",
+      "quickExplanation": "Phép kiểm ứng dụng đã hoàn tất giai đoạn khởi động.",
+      "knowledgePath": [
+        "Vận hành tác nhân AI",
+        "Đóng gói, phục vụ và phục hồi",
+        "Vận hành bản phát hành"
+      ],
+      "flowSteps": [
+        "Nhận tiến trình mới và thời gian khởi động.",
+        "Kiểm tra khởi động — kiểm đạt mốc khởi tạo.",
+        "Trả đã khởi động hoặc lỗi."
+      ],
+      "example": "Chờ nạp cấu hình trước khi kiểm thường xuyên.",
+      "sourcePages": [
+        49
+      ]
+    },
+    {
+      "id": "liveness-probe",
+      "label": "Kiểm tra còn sống (liveness probe)",
+      "quickExplanation": "Phép kiểm tiến trình còn hoạt động đủ để tránh cần khởi động lại.",
+      "knowledgePath": [
+        "Vận hành tác nhân AI",
+        "Đóng gói, phục vụ và phục hồi",
+        "Vận hành bản phát hành"
+      ],
+      "flowSteps": [
+        "Nhận trạng thái tiến trình.",
+        "Kiểm tra còn sống — kiểm vòng xử lý cơ bản.",
+        "Trả còn sống hoặc cần phục hồi."
+      ],
+      "example": "Phát hiện tiến trình kẹt.",
+      "sourcePages": [
+        49
+      ]
+    },
+    {
+      "id": "readiness-probe",
+      "label": "Kiểm tra sẵn sàng (readiness probe)",
+      "quickExplanation": "Phép kiểm tiến trình có thể nhận yêu cầu mới.",
+      "knowledgePath": [
+        "Vận hành tác nhân AI",
+        "Đóng gói, phục vụ và phục hồi",
+        "Vận hành bản phát hành"
+      ],
+      "flowSteps": [
+        "Nhận tiến trình và phụ thuộc thiết yếu.",
+        "Kiểm tra sẵn sàng — đánh giá khả năng phục vụ.",
+        "Trả gắn hoặc rút khỏi tuyến nhận tải."
+      ],
+      "example": "v2 sống nhưng kho vé chưa sẵn sàng.",
+      "sourcePages": [
+        49
+      ]
+    },
+    {
+      "id": "graceful-shutdown",
+      "label": "Tắt có kiểm soát (graceful shutdown)",
+      "quickExplanation": "Ngừng nhận việc mới và xử lý phần công việc đang chạy theo hạn đã định.",
+      "knowledgePath": [
+        "Vận hành tác nhân AI",
+        "Đóng gói, phục vụ và phục hồi",
+        "Vận hành bản phát hành"
+      ],
+      "flowSteps": [
+        "Nhận tín hiệu dừng và danh sách việc đang chạy.",
+        "Tắt có kiểm soát — làm cạn, bàn giao hoặc lưu trạng thái.",
+        "Trả tắt với trạng thái công việc rõ."
+      ],
+      "example": "v1 xử lý xong hai job trước khi dừng.",
+      "sourcePages": [
+        50
+      ]
+    },
+    {
+      "id": "eval-gate",
+      "label": "Cổng đánh giá (evaluation gate)",
+      "quickExplanation": "Điểm quyết định phát hành dựa trên đánh giá hành vi đã định trước.",
+      "knowledgePath": [
+        "Vận hành tác nhân AI",
+        "Đóng gói, phục vụ và phục hồi",
+        "Vận hành bản phát hành"
+      ],
+      "flowSteps": [
+        "Nhận kết quả kiểm thử và ngưỡng.",
+        "Cổng đánh giá — so với tiêu chí.",
+        "Trả mở bản hoặc giữ lại."
+      ],
+      "example": "Giữ v2 ở staging khi bộ câu đạt thấp.",
+      "sourcePages": [
+        60
+      ]
+    },
+    {
+      "id": "rollback",
+      "label": "Quay về phiên bản trước (rollback)",
+      "quickExplanation": "Khôi phục cách phục vụ trước khi bản mới gây lỗi vượt giới hạn.",
+      "knowledgePath": [
+        "Vận hành tác nhân AI",
+        "Đóng gói, phục vụ và phục hồi",
+        "Vận hành bản phát hành"
+      ],
+      "flowSteps": [
+        "Nhận bản cũ, tín hiệu lỗi và khả năng tương thích.",
+        "Quay về phiên bản trước — chuyển tải theo kế hoạch.",
+        "Trả dịch vụ về bản ổn định."
+      ],
+      "example": "Dẫn tải về v1.",
+      "sourcePages": [
+        50,
+        71
+      ]
+    },
+    {
+      "id": "idempotency-key",
+      "label": "Khóa chống thực hiện lặp (idempotency key)",
+      "quickExplanation": "Khóa nhận diện lần gửi lại của cùng thao tác.",
+      "knowledgePath": [
+        "Vận hành tác nhân AI",
+        "Đóng gói, phục vụ và phục hồi",
+        "Phục hồi công việc"
+      ],
+      "flowSteps": [
+        "Nhận mã thao tác và tham số đã xác nhận.",
+        "Khóa chống thực hiện lặp — đối chiếu bản ghi của lần trước.",
+        "Trả kết quả cũ hoặc một thao tác mới hợp lệ."
+      ],
+      "example": "R7 trả cùng mã giữ chỗ H1.",
+      "sourcePages": [
+        63,
+        64
+      ]
+    },
+    {
+      "id": "durable-execution",
+      "label": "Thực thi bền vững (durable execution)",
+      "quickExplanation": "Giữ tiến độ và kết quả bước để phục hồi công việc sau gián đoạn.",
+      "knowledgePath": [
+        "Vận hành tác nhân AI",
+        "Đóng gói, phục vụ và phục hồi",
+        "Phục hồi công việc"
+      ],
+      "flowSteps": [
+        "Nhận lịch sử bước và trạng thái.",
+        "Thực thi bền vững — đọc nhật ký và tiếp tục theo hợp đồng thực thi.",
+        "Trả trạng thái đã phục hồi."
+      ],
+      "example": "Đọc kết quả trước khi quyết định gọi model lại.",
+      "sourcePages": [
+        65
+      ]
+    },
+    {
+      "id": "checkpoint",
+      "label": "Điểm lưu trạng thái (checkpoint)",
+      "quickExplanation": "Ảnh chụp trạng thái tại mốc cho phép tiếp tục.",
+      "knowledgePath": [
+        "Vận hành tác nhân AI",
+        "Đóng gói, phục vụ và phục hồi",
+        "Phục hồi công việc"
+      ],
+      "flowSteps": [
+        "Nhận trạng thái tiến trình.",
+        "Điểm lưu trạng thái — lưu phiên bản vào kho.",
+        "Trả mốc để khôi phục."
+      ],
+      "example": "Lưu trước bước xác nhận.",
+      "sourcePages": [
+        65
+      ]
+    },
+    {
+      "id": "saga",
+      "label": "Chuỗi tác vụ có bù trừ (saga)",
+      "quickExplanation": "Điều phối nhiều thao tác cục bộ với bước bù trừ khi dở dang.",
+      "knowledgePath": [
+        "Vận hành tác nhân AI",
+        "Đóng gói, phục vụ và phục hồi",
+        "Phục hồi công việc"
+      ],
+      "flowSteps": [
+        "Nhận các bước, điều kiện và hành động bù trừ.",
+        "Chuỗi tác vụ có bù trừ — thực thi, ghi lại, bù theo thứ tự phù hợp.",
+        "Trả hoàn thành hoặc trạng thái bù đã xử lý."
+      ],
+      "example": "Giải phóng giữ chỗ khi xác nhận hết hạn.",
+      "sourcePages": [
+        66
+      ]
+    }
+  ]
+}

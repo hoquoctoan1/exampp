@@ -1,0 +1,166 @@
+{
+  "day": 13,
+  "questions": [
+    {
+      "id": "d13-cost-per-success",
+      "prompt": "Một trợ lý trả lời đơn xin nghỉ xử lý 2.000 đơn trong tháng:\n- Mỗi đơn chạy trung bình 1,5 lần, mỗi lần 400 đồng tiền token và công cụ. Số lần này đã gồm chạy lại.\n- 20% đơn có người xem lại, mỗi đơn 3 phút. 5% đơn phải làm lại, mỗi đơn 10 phút. Một phút công là 2.000 đồng.\n- 80% đơn được xử lý thành công theo định nghĩa đã chốt.\n\n1. Tính ba khoản chi phí và tổng.\n2. Tính chi phí trên mỗi việc thành công.\n3. Một bạn chia riêng tiền token và công cụ cho 2.000 đơn rồi nói \"mỗi đơn chỉ tốn 600 đồng\". Nêu hai chỗ cách tính này khác với chi phí trên mỗi việc thành công.\n4. Có nên cộng thêm một dòng \"chi phí chạy lại\" không? Vì sao?",
+      "sampleAnswer": "1. Token và công cụ: 2.000 × 1,5 × 400 = 1,2 triệu. Xem lại: 20% × 2.000 × 3 × 2.000 = 2,4 triệu. Làm lại: 5% × 2.000 × 10 × 2.000 = 2 triệu. Tổng 5,6 triệu đồng.\n2. Số việc thành công: 80% × 2.000 = 1.600. Chi phí: 5.600.000 / 1.600 = 3.500 đồng.\n3. Bỏ sót tiền công người xem lại và làm lại. Ngoài ra chia cho mọi đơn thay vì chỉ chia cho đơn thành công.\n4. Không. Con số 1,5 lần đã gồm chạy lại, cộng thêm là đếm hai lần.",
+      "keyPoints": [
+        "Token và công cụ 1,2 triệu đồng",
+        "Xem lại 2,4 triệu đồng",
+        "Làm lại 2 triệu đồng",
+        "Tổng 5,6 triệu đồng",
+        "Chi phí mỗi việc thành công 3.500 đồng",
+        "Nêu cách tính của bạn kia bỏ sót công của người",
+        "Nêu cách tính của bạn kia chia cho mọi đơn thay vì số việc thành công",
+        "Không cộng thêm chi phí chạy lại vì đã tính trong 1,5 lần"
+      ],
+      "sectionIds": [
+        "cost-per-success"
+      ],
+      "sourcePages": [
+        11,
+        12
+      ]
+    },
+    {
+      "id": "d13-retry-mix",
+      "prompt": "Trợ lý đọc đơn thuốc xử lý 100 đơn, mỗi đơn được chạy tối đa 2 lần. Đơn sai lần đầu thì chạy lại.\n- 60 đơn in rõ: mỗi lần chạy đúng 90%.\n- 40 đơn viết tay: mỗi lần chạy đúng 20%.\nGiả định các lần chạy độc lập.\n\n1. Tính số đơn đúng kỳ vọng ở lần 1, số đơn phải chạy lần 2 và số đơn đúng thêm ở lần 2.\n2. Tính tổng số lượt chạy, tổng số đơn đúng và số lượt trên mỗi đơn đúng. Làm tròn hai chữ số thập phân.\n3. Tính lại số lượt trên mỗi đơn đúng nếu chỉ đưa 60 đơn in rõ cho trợ lý, vẫn chạy tối đa 2 lần, còn đơn viết tay giao người ngay từ đầu.\n4. Từ hai tỷ số, đề xuất cách xử lý đơn viết tay.",
+      "sampleAnswer": "1. Lần 1 đúng: 60 × 0,9 + 40 × 0,2 = 54 + 8 = 62. Phải chạy lần 2: 6 đơn in và 32 đơn viết tay, tổng 38. Đúng thêm: 6 × 0,9 + 32 × 0,2 = 5,4 + 6,4 = 11,8.\n2. Tổng 138 lượt, 73,8 đơn đúng. 138 / 73,8 ≈ 1,87 lượt cho mỗi đơn đúng.\n3. Lượt: 60 + 6 = 66. Đúng: 54 + 5,4 = 59,4. 66 / 59,4 ≈ 1,11.\n4. Nhận ra đơn viết tay từ đầu và giao cho người. Chạy lại chủ yếu tốn vào nhóm khó mà ít khi đúng thêm.",
+      "keyPoints": [
+        "Lần 1 đúng 62 đơn",
+        "Phải chạy lần 2 là 38 đơn",
+        "Đúng thêm 11,8 đơn ở lần 2",
+        "Tổng 138 lượt và 73,8 đơn đúng",
+        "Khoảng 1,87 lượt trên mỗi đơn đúng",
+        "Chỉ đơn in thì khoảng 1,11 lượt trên mỗi đơn đúng",
+        "Đề xuất chuyển đơn viết tay cho người từ đầu"
+      ],
+      "sectionIds": [
+        "retry-economics"
+      ],
+      "sourcePages": [
+        14,
+        15
+      ]
+    },
+    {
+      "id": "d13-pass-at-k",
+      "prompt": "Một trợ lý đúng 70% ở mỗi lần chạy. Giả định các lần chạy độc lập.\n\n1. Tính xác suất đúng ít nhất một lần trong 2 lần chạy, và xác suất đúng cả 2 lần.\n2. Chọn số phù hợp cho từng tình huống và giải thích:\nA. Viết gợi ý tiêu đề, người dùng xem hai bản và chọn bản ưng ý.\nB. Tự trả lời hai khách khác nhau về cùng quy định, cả hai câu đều phải đúng.\n3. Trên dữ liệu thật, những đơn sai lần đầu thường sai tiếp. Giả định nào không còn đúng? Với trường hợp \"ít nhất một lần\", con số ở câu 1 sẽ cao hơn hay thấp hơn thực tế?",
+      "sampleAnswer": "1. Ít nhất một lần: 1 − 0,3² = 0,91. Cả hai lần: 0,7² = 0,49.\n2. A dùng 0,91, vì chỉ cần một bản tốt và có người chọn. B dùng 0,49, vì mọi câu trả lời đều phải đúng.\n3. Giả định các lần chạy độc lập và cùng xác suất không còn đúng. Số 0,91 cao hơn thực tế, vì các đơn khó vẫn sai khi chạy lại.",
+      "keyPoints": [
+        "Đúng ít nhất một lần 0,91",
+        "Đúng cả hai lần 0,49",
+        "A dùng xác suất ít nhất một lần vì chỉ cần một bản tốt",
+        "B dùng xác suất cả hai lần vì mọi câu đều phải đúng",
+        "Nêu giả định độc lập hoặc cùng xác suất bị sai",
+        "Nêu 0,91 cao hơn thực tế"
+      ],
+      "sectionIds": [
+        "retry-economics"
+      ],
+      "sourcePages": [
+        15,
+        61,
+        62
+      ]
+    },
+    {
+      "id": "d13-business-sensitivity",
+      "prompt": "Một trung tâm dịch thuật nhận 10.000 yêu cầu mỗi tháng. Làm hoàn toàn bằng người tốn 9.000 đồng mỗi yêu cầu.\nPhương án có trợ lý: chi phí trợ lý 30 triệu đồng, chi phí cố định 15 triệu đồng, và 25% yêu cầu trợ lý không làm được phải giao người với giá 9.000 đồng mỗi yêu cầu.\n\n1. Tính tổng chi phí hai phương án, số tiền chênh và phần trăm tiết kiệm.\n2. Thử lại với 45% yêu cầu phải giao người, giữ nguyên các số khác. Chênh còn bao nhiêu?\n3. Ở tỷ lệ giao người nào thì hai phương án tốn như nhau?\n4. Nhà cung cấp chào giá \"trả tiền theo yêu cầu đã giải quyết\". Nêu một điều khoản phải làm rõ trước khi so với tự làm.",
+      "sampleAnswer": "1. Bằng người: 10.000 × 9.000 = 90 triệu. Có trợ lý: 30 + 15 + 25% × 90 = 30 + 15 + 22,5 = 67,5 triệu. Chênh 22,5 triệu, tức 25%.\n2. Phần giao người 40,5 triệu, tổng 85,5 triệu. Chênh còn 4,5 triệu.\n3. Còn 90 − 45 = 45 triệu cho phần giao người, tức 45/90 = 50%.\n4. Thế nào là \"đã giải quyết\". Ví dụ khách mở lại sau ba ngày có bị tính tiền không, và định nghĩa đó có trùng với cách trung tâm tính việc thành công không.",
+      "keyPoints": [
+        "Bằng người 90 triệu đồng",
+        "Có trợ lý 67,5 triệu đồng",
+        "Chênh 22,5 triệu đồng, tức 25%",
+        "Với 45% chênh còn 4,5 triệu đồng",
+        "Hòa ở tỷ lệ giao người 50%",
+        "Nêu một điều khoản cần làm rõ, như định nghĩa yêu cầu đã giải quyết hoặc trường hợp khách mở lại"
+      ],
+      "sectionIds": [
+        "business-case"
+      ],
+      "sourcePages": [
+        24,
+        25,
+        26,
+        29
+      ]
+    },
+    {
+      "id": "d13-three-tiers",
+      "prompt": "Một trợ lý soạn email cho phòng bán hàng có kết quả sau 4 tuần:\n- 75% nhân viên còn dùng (mục tiêu ≥ 70%).\n- Chỉ số chính đã chọn trước: tỷ lệ khách được trả lời trong 4 giờ, từ 50% lên 56% (mục tiêu ≥ 60%).\n- Chi phí mỗi email giảm từ 6.000 xuống 5.000 đồng.\n- Email gửi sai thông tin giá: 1,4% (không được quá 1%).\n\n1. Xếp từng số vào: mức dùng, kết quả công việc, lợi ích tổ chức, hoặc an toàn.\n2. Chỉ số chính tăng mấy điểm phần trăm? Đạt mục tiêu chưa?\n3. Trưởng phòng nói \"75% còn dùng, vậy là thành công, mở rộng thôi\". Nêu hai lý do từ bảng số để chưa mở rộng.\n4. Có thể khẳng định trợ lý làm chỉ số chính tăng không? Cần gì để biết?",
+      "sampleAnswer": "1. 75% còn dùng là mức dùng. Trả lời trong 4 giờ là kết quả công việc. Chi phí mỗi email là lợi ích tổ chức. Email sai giá là an toàn.\n2. Tăng 6 điểm phần trăm. Chưa đạt, còn thiếu 4 điểm so với 60%.\n3. Chỉ số chính chưa đạt mục tiêu, và lỗi sai giá 1,4% vượt mức 1%. Nhiều người dùng chưa chứng minh công việc tốt hơn.\n4. Chưa. Đây là so trước và sau, có thể có nguyên nhân khác như ít khách hơn. Cần một nhóm đối chứng làm theo cách cũ trong cùng thời gian.",
+      "keyPoints": [
+        "Xếp 75% vào mức dùng",
+        "Xếp tỷ lệ trả lời trong 4 giờ vào kết quả công việc",
+        "Xếp chi phí mỗi email vào lợi ích tổ chức",
+        "Xếp email sai giá vào an toàn",
+        "Tăng 6 điểm phần trăm và chưa đạt 60%",
+        "Nêu chỉ số chính chưa đạt là lý do chưa mở rộng",
+        "Nêu chỉ số an toàn vượt 1% là lý do chưa mở rộng",
+        "Nói chưa khẳng định được và cần nhóm đối chứng"
+      ],
+      "sectionIds": [
+        "success-metrics"
+      ],
+      "sourcePages": [
+        31,
+        32,
+        33,
+        38
+      ]
+    },
+    {
+      "id": "d13-error-types",
+      "prompt": "Trợ lý tính phí ship của một shop có bốn ca lỗi:\nA. Khách gõ thiếu một số trong mã đơn.\nB. Trợ lý tính phí 12 kg theo bảng giá hàng dưới 5 kg, khách báo lại.\nC. Trợ lý thu thiếu phí của đơn đi đảo suốt hai tháng. Không khách nào phàn nàn, hệ thống không báo gì.\nD. Khách hỏi gửi hàng ra nước ngoài, shop chưa hỗ trợ.\n\n1. Gắn nhãn cho từng ca: lỗi do người dùng, lỗi hệ thống, giới hạn phạm vi hoặc lỗi ngầm.\n2. Nêu cách khắc phục cho A và D.\n3. Vì sao không thể chờ báo lỗi để tìm ra những ca như C? Đề xuất cách phát hiện và người phụ trách.\n4. Hai người gắn nhãn độc lập 25 ca và trùng 19 ca. Tính tỷ lệ trùng. Quy ước cần từ 80%, vậy nên làm gì?",
+      "sampleAnswer": "1. A lỗi do người dùng. B lỗi hệ thống. C lỗi ngầm. D giới hạn phạm vi.\n2. A: kiểm định dạng mã và hỏi lại, kèm ví dụ mã đúng. D: nói rõ chưa hỗ trợ và chuyển nhân viên kèm tóm tắt.\n3. Cả khách lẫn hệ thống đều không nhận ra nên không có ai báo. Nhóm kiểm soát chất lượng lấy mẫu định kỳ, ví dụ 2% đơn mỗi tuần, rồi so phí với bảng giá.\n4. 19/25 = 76%, chưa đạt 80%. Xem lại 6 ca khác nhau, viết rõ định nghĩa nhãn rồi gắn lại độc lập.",
+      "keyPoints": [
+        "A là lỗi do người dùng",
+        "B là lỗi hệ thống",
+        "C là lỗi ngầm",
+        "D là giới hạn phạm vi",
+        "Cách sửa A là kiểm định dạng hoặc hỏi lại",
+        "Cách sửa D là nói rõ giới hạn hoặc chuyển người",
+        "Phát hiện C bằng lấy mẫu kiểm định kỳ",
+        "Giao người hoặc nhóm phụ trách việc kiểm mẫu",
+        "Tỷ lệ trùng 76%, chưa đạt 80%",
+        "Đề xuất xem ca bất đồng hoặc làm rõ định nghĩa nhãn"
+      ],
+      "sectionIds": [
+        "error-operations"
+      ],
+      "sourcePages": [
+        44,
+        45,
+        46
+      ]
+    },
+    {
+      "id": "d13-pilot-card",
+      "prompt": "Một ngân hàng muốn thử trợ lý trả lời câu hỏi về thẻ. Chỉ số chính: tỷ lệ câu hỏi xong trong 24 giờ và không bị hỏi lại trong 7 ngày sau khi xong.\n\n1. Nhóm định cho trợ lý chạy ở chi nhánh Hà Nội và so với chi nhánh Huế theo cách cũ. Nêu một vấn đề. Đề xuất cách chia nhóm tốt hơn.\n2. Câu hỏi cuối cùng của pilot được trả lời xong vào ngày 20. Sớm nhất ngày nào mới tính được chỉ số chính cho câu đó? Vì sao?\n3. Kết quả giả lập: nhóm cũ 660/1.200 đạt, nhóm trợ lý 720/1.200 đạt. Tính mức chênh theo điểm phần trăm. Có thể mở rộng ngay chỉ vì con số này không?\n4. Viết một điều kiện dừng có ngưỡng, thời gian và hành động, cùng người có quyền dừng.",
+      "sampleAnswer": "1. Hai chi nhánh có thể khác nhau sẵn về loại khách và số lượng câu hỏi, và chỉ có hai đơn vị để so. Nên chia ngẫu nhiên từng yêu cầu hoặc từng khách đủ điều kiện vào hai nhóm trong cùng thời gian, và giữ nguyên nhóm đến khi xong.\n2. Ngày 27. Phải đợi đủ 7 ngày để biết khách có hỏi lại không.\n3. 720/1.200 = 60%, 660/1.200 = 55%. Chênh 5 điểm phần trăm. Chưa mở rộng ngay: đây là chênh lệch quan sát, còn phải xét độ bất định, chỉ số an toàn và ngưỡng đã ký.\n4. Nếu tỷ lệ trả lời sai về phí thẻ vượt 1% trong hai ngày liên tiếp thì tắt trợ lý và chuyển mọi câu hỏi cho nhân viên trong 1 giờ. Trưởng ca có quyền dừng.",
+      "keyPoints": [
+        "Nêu hai chi nhánh có thể khác nhau sẵn nên khó so",
+        "Đề xuất chia ngẫu nhiên trong cùng thời gian",
+        "Nêu ngày 27 vì phải đợi đủ 7 ngày",
+        "Tính chênh 5 điểm phần trăm",
+        "Nói chưa đủ để mở rộng vì cần xét độ bất định, an toàn hoặc ngưỡng đã ký",
+        "Điều kiện dừng có ngưỡng và khoảng thời gian",
+        "Điều kiện dừng có hành động cụ thể",
+        "Nêu người có quyền dừng"
+      ],
+      "sectionIds": [
+        "pilot-plan"
+      ],
+      "sourcePages": [
+        51,
+        52,
+        53,
+        54,
+        55,
+        56
+      ]
+    }
+  ]
+}

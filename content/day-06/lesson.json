@@ -1,0 +1,348 @@
+{
+  "day": 6,
+  "title": "Kỹ thuật dữ liệu cho tác nhân AI",
+  "sourcePdf": "materials/n06-data-engineering.pdf",
+  "overview": "Lần theo một câu trả lời trích sai phiên bản để học cách nạp, làm sạch, kiểm và phục vụ dữ liệu cho tác nhân. Tính lại truy xuất kết hợp và độ đồng thuận giữa người gán nhãn trên các ví dụ nhỏ.",
+  "objectives": [
+    "Chọn khóa định danh và xử lý lịch sử hiệu lực.",
+    "Đo trích xuất và viết cổng chặn lỗi.",
+    "Chọn truy xuất theo kiểu câu hỏi và tính điểm RRF.",
+    "Truy vết kết quả và tính Cohen’s kappa."
+  ],
+  "sections": [
+    {
+      "id": "data-cascade",
+      "title": "Lần từ câu trả lời sai về dữ liệu nguồn",
+      "sourcePages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "termIds": [
+        "data-cascade",
+        "corpus",
+        "ingestion",
+        "access-pattern"
+      ],
+      "blocks": [
+        {
+          "id": "cascade-hook",
+          "type": "paragraph",
+          "text": "Tác nhân LogiX-VN trả “7 ngày”, có nguồn và không báo lỗi. Theo trang 2, kho có bản 2024 ghi 7 ngày, bản 2025 hiệu lực từ 01/07 ghi 14 ngày và một bản chat đăng năm 2026 chép lại bản 2024. Hãy dự đoán liệu tăng khả năng của mô hình có giúp nó phân biệt được hiệu lực khi metadata bị thiếu."
+        },
+        {
+          "id": "cascade-arrows",
+          "type": "flow",
+          "text": "Trang 13 theo hàng ngang từ trái sang phải: bản chat → nạp dữ liệu → kho tài liệu → bộ truy xuất. Mũi tên xuống dẫn tới câu của agent; nét đứt từ agent sang trái dẫn tới khiếu nại muộn.",
+          "steps": [
+            "Phần nạp (ingestion) đưa ba bản ngang hàng vì thiếu ngày hiệu lực và quan hệ sao chép.",
+            "Bộ truy xuất xếp theo liên quan và đưa nội dung cũ tới mô hình.",
+            "Trang 16 chuyển sang luồng có định danh → trích xuất đo được → cổng kiểm chất lượng; mũi tên nét đứt từ gate tới tầng phục vụ chỉ bản hiện hành."
+          ]
+        },
+        {
+          "id": "cascade-count",
+          "type": "workedExample",
+          "text": "Ví dụ trang 14. Giả sử ba bản có cùng khả năng được chọn.",
+          "steps": [
+            "Hai trong ba tài liệu mang nội dung 7 ngày, nên xác suất trúng bản cũ là 2 ÷ 3.",
+            "Lọc đúng phiên bản trước xếp hạng để loại hai bản cũ khỏi luồng hiện hành. Nếu thiếu bản có hiệu lực, báo dữ liệu chưa đủ.",
+            "Trang 7–10 nối bốn thời kỳ từ phần mềm, big data, ML đến agent. Trong mỗi thời kỳ vẫn cần định danh, kiểm chất lượng, truy vết và chọn kho theo kiểu truy cập."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-identity-pipeline",
+      "title": "Tạo pipeline chạy lại được và giữ lịch sử phiên bản",
+      "sourcePages": [
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "termIds": [
+        "raw-clean-serve",
+        "doc-version",
+        "sha256",
+        "idempotency",
+        "supersession",
+        "deduplication"
+      ],
+      "blocks": [
+        {
+          "id": "identity-tier",
+          "type": "flow",
+          "text": "Trang 18 đi theo mũi tên Raw → Clean, rồi cạnh nét đứt Clean → Serve.",
+          "steps": [
+            "Raw nhận byte gốc, định dạng nguồn và vị trí tra cứu. Lưu hash của byte gốc tại đây.",
+            "Clean biểu diễn mỗi bản đã kiểm thành record với doc_id, version, ngày hiệu lực, hash và thông tin nguồn. Gộp trùng byte có đối chiếu lineage, đánh dấu gần trùng.",
+            "Serve chỉ công bố bản hợp lệ cho kiểu truy vấn đã định. Luồng hiện hành lấy is_current, truy vấn lịch sử dùng hiệu lực theo thời điểm nếu được phép."
+          ]
+        },
+        {
+          "id": "identity-reload",
+          "type": "workedExample",
+          "text": "Ví dụ trang 19–23. Đầu vào có hai phiên bản của cùng chính sách.",
+          "steps": [
+            "Nạp bằng append hai lần vào bảng phiên bản cho bốn dòng. Dùng merge theo (doc_id, version) cho hai dòng nếu lặp cùng dữ liệu và cập nhật nhất quán.",
+            "v2024 ghi 7 ngày, từ 01/03/2024 đến hết 30/06/2025. v2025 ghi 14 ngày, bắt đầu 01/07/2025. Bản sau mở hiệu lực và đóng lịch sử bản trước, kiểu SCD Type 2.",
+            "Với giao dịch tháng 11/2025, tra theo hiệu lực cho 14 ngày. Với tháng 5/2025, cho 7 ngày. Bản chat đăng sau mang nội dung cũ.",
+            "Nhập lại cùng byte dưới tên khác rồi dự đoán hash và khóa nghiệp vụ. Hash giữ nguyên nếu byte giữ nguyên, đường dẫn vẫn có thể đổi."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extraction-quality",
+      "title": "Đo trích xuất và chuẩn hóa tiếng Việt",
+      "sourcePages": [
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        78
+      ],
+      "termIds": [
+        "extraction",
+        "ocr",
+        "unicode-nfc",
+        "fact-ledger",
+        "recall"
+      ],
+      "blocks": [
+        {
+          "id": "extraction-mechanisms",
+          "type": "paragraph",
+          "text": "Scan không có lớp chữ có thể trả chuỗi rỗng. PDF hai cột có thể trộn thứ tự. Word có bảng lồng, sheet ẩn hoặc email có dữ liệu bọc MIME cần cách đọc thích hợp cùng quy tắc nội dung được dùng. Trang 78 đề nghị so OCR và mô hình nhìn ảnh theo từng loại tài liệu."
+        },
+        {
+          "id": "extraction-unicode",
+          "type": "workedExample",
+          "text": "Ví dụ trang 32–34. Đầu vào là byte và mã hóa đã biết, đầu ra là chữ có thể so khớp.",
+          "steps": [
+            "Giải mã CP1258 đúng rồi chuẩn hóa Unicode NFC. Dùng chế độ bỏ qua lỗi UTF-8 với dữ liệu CP1258 có thể làm mất dấu mà ứng dụng vẫn chạy.",
+            "Ví dụ “Hoàn tiền” có 9 điểm mã ở NFC và 12 ở NFD. Hai chuỗi nhìn giống nhau nhưng cần chuẩn hóa trước so sánh.",
+            "Giữ byte nguyên gốc và hash riêng. Nếu tính hash cho nội dung đã chuẩn hóa, lưu thành trường riêng và ghi quy tắc chuẩn hóa.",
+            "Minh họa bổ sung: ledger có 5 fact đã duyệt. Nếu parser lấy lại đúng 4, recall của parser là 4 ÷ 5 = 80%. Giữ cùng ledger, chuẩn hóa và bộ ca ẩn khi so hai cách đọc."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-contract-gate",
+      "title": "Kiểm chất lượng trước khi công bố",
+      "sourcePages": [
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "termIds": [
+        "data-contract",
+        "quality-gate",
+        "critical-warning"
+      ],
+      "blocks": [
+        {
+          "id": "gate-quality-dimensions",
+          "type": "flow",
+          "text": "Sáu chiều ở trang 38 biến thành kiểm tra có thể chạy trên dữ liệu.",
+          "steps": [
+            "Accuracy đối số ngày với văn bản duyệt. Completeness phát hiện thiếu ngày hiệu lực. Consistency phát hiện hai bản cùng hiện hành.",
+            "Timeliness so với ngày hiệu lực cần dùng. Validity xác thực kiểu và miền giá trị. Uniqueness phát hiện trùng khóa (doc_id, version).",
+            "Trang 41: batch từ raw đi vào gate, nhánh trên chặn cả batch khi critical, nhánh giữa cho warning đi qua kèm báo cáo và nhánh dưới đưa lô sạch vào clean."
+          ]
+        },
+        {
+          "id": "gate-calculation",
+          "type": "workedExample",
+          "text": "Ví dụ trang 39–44. Đây là số minh họa để chọn ngưỡng.",
+          "steps": [
+            "refund_days = 7 là số nguyên nằm trong miền cho phép. Nếu v2024 và v2025 đều is_current, kiểm consistency phải bắt lỗi.",
+            "Gần trùng đã đánh dấu có thể là warning theo contract. Đếm bản hiện hành khác 1 cho mã cần có bản hiện hành là lỗi critical.",
+            "Slide 43 minh họa bắt 7 trên 10 lỗi critical, chặn nhầm 0 trên 50 record thử sạch. Có 3 lỗi lọt, nên chưa đạt mục tiêu bắt hết trên mẫu đã cài. Giữ báo cáo của batch để biết kiểm nào cần sửa."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "storage-and-ranking",
+      "title": "Chọn kho và lọc phiên bản trước khi xếp hạng",
+      "sourcePages": [
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60
+      ],
+      "termIds": [
+        "relational-lookup",
+        "full-text-search",
+        "embedding",
+        "ann",
+        "hybrid-search",
+        "rrf",
+        "graph-store"
+      ],
+      "blocks": [
+        {
+          "id": "storage-fit",
+          "type": "paragraph",
+          "text": "Trang 47–51 chọn cách lưu theo câu hỏi. Tra hiện hành theo mã dùng tra cứu có điều kiện cấu trúc. Tìm chính xác mã hoặc từ khóa cần xem cách tokenizer xử lý dấu. Tìm câu diễn đạt khác dùng embedding tương thích. Đo riêng để biết phương pháp có phù hợp dữ liệu của mình."
+        },
+        {
+          "id": "storage-index-build",
+          "type": "flow",
+          "text": "Sơ đồ trang 52 từ trái sang phải: record clean → chunk có định danh/phạm vi → embedding ghim mô hình → cập nhật và xóa theo khóa → index phục vụ.",
+          "steps": [
+            "Chia chunk, giữ doc_id, version và clause_ids khi có.",
+            "Tạo vector với cùng mô hình và revision. Nạp lại bằng upsert theo khóa và loại mục đã hết hiệu lực, hoặc dựng index mới rồi chuyển sang bản mới.",
+            "ANN là tìm gần đúng để đổi tốc độ lấy độ bao phủ. Nếu chỉ 10% ứng viên đạt bộ lọc và lấy 40 ứng viên, kỳ vọng đơn giản là 4 mục hợp lệ. Đây là minh họa, số thật tùy phân phối và cấu hình."
+          ]
+        },
+        {
+          "id": "storage-rrf-example",
+          "type": "workedExample",
+          "text": "Ví dụ trang 57. RRF nhận các danh sách có hạng, cộng 1/(60 + hạng) cho mỗi lần một mục xuất hiện rồi xếp theo điểm.",
+          "steps": [
+            "CHAT-2026 có hạng 3 theo BM25 và hạng 1 theo vector. Điểm 1/63 + 1/61 ≈ 0,03227.",
+            "POL-2025 có hạng 2 và 3. Điểm 1/62 + 1/63 ≈ 0,03200. Bản chat cũ đứng trên dù nội dung hết hiệu lực.",
+            "Lọc hai bản cũ rồi đánh hạng lại trong ví dụ. Hai mục còn lại đồng điểm 1/61 + 1/62. Chọn tiếp theo ràng buộc nguồn nghiệp vụ.",
+            "Trang 58 hướng các cạnh từ tài liệu dẫn tới tài liệu được dẫn: FAQ → CHAT → v2024; SOP → v2025; v2025 → v2024 qua SUPERSEDES. Đi ngược các cạnh dẫn nguồn để tìm những tài liệu còn dựa vào v2024."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lineage-governance",
+      "title": "Truy vết câu trả lời và quản trị quyền truy cập",
+      "sourcePages": [
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        79,
+        80,
+        81
+      ],
+      "termIds": [
+        "lineage",
+        "provenance",
+        "least-privilege",
+        "quasi-identifier"
+      ],
+      "blocks": [
+        {
+          "id": "lineage-traverse",
+          "type": "flow",
+          "text": "Trang 63 đi từ trái sang phải qua các ô. Minh họa bằng câu “14 ngày”.",
+          "steps": [
+            "Câu trả lời trỏ đến chunk c-0412, rồi đến record POL-HOANTIEN v2025.",
+            "Định vị điều khoản HT-3.1 ở đoạn 1204–1268 như trong ví dụ và so với ảnh hoặc văn bản nguồn.",
+            "Kiểm ngày hiệu lực 01/07/2025 và hash của byte lưu ở raw. Hash hỗ trợ xác nhận byte trùng với dữ liệu đã theo dõi; vẫn cần đối chiếu điều khoản và quyền áp dụng."
+          ]
+        },
+        {
+          "id": "governance-controls",
+          "type": "paragraph",
+          "text": "Trang 64–68 dùng lịch bảo trì có người phụ trách, tần suất và cảnh báo. Cho agent quyền đọc tối thiểu ở phạm vi serve đã định, xử lý email như dữ liệu không đáng tin. Để giảm khả năng lộ cá nhân, cắt những thuộc tính kết hợp không cần cho nhiệm vụ và kiểm dữ liệu được phép ra khỏi lớp lưu trữ. Trang 79–81 nối truy vết của nền tảng với trường nguồn tự quản và luật cập nhật bộ nhớ."
+        }
+      ]
+    },
+    {
+      "id": "gold-set-kappa",
+      "title": "Đo độ đồng thuận nhãn trước khi dùng tập chuẩn",
+      "sourcePages": [
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90
+      ],
+      "termIds": [
+        "gold-set",
+        "annotation-guideline",
+        "cohens-kappa",
+        "bootstrap"
+      ],
+      "blocks": [
+        {
+          "id": "gold-rule",
+          "type": "paragraph",
+          "text": "Một mục gold set ở trang 70 gồm câu hỏi, phản hồi và nhãn người gán. Trang 71 ghi rõ chỉ đạt khi cả giá trị lẫn nguồn phù hợp bản hiện hành. Nếu câu đúng nhưng thiếu nguồn, theo quy ước của bộ này phải gán không đạt. Hai người nên gán độc lập trước khi so đồng thuận."
+        },
+        {
+          "id": "gold-kappa-example",
+          "type": "workedExample",
+          "text": "Trang 72–75. Đầu vào là bảng hai người gán với cùng hai nhãn. Đầu ra là đồng ý quan sát được và kappa đã điều chỉnh theo biên.",
+          "steps": [
+            "Bảng [[13, 2], [1, 14]] có 30 mục. p_o = (13 + 14)/30 = 0,90.",
+            "Biên của A là (15,15), của B là (14,16). p_e = (15×14 + 15×16)/30² = 0,50. Kappa = (0,90 − 0,50)/(1 − 0,50) = 0,80.",
+            "Bảng [[27,1],[2,0]] cũng có p_o = 0,90 nhưng p_e = (28×29 + 2×1)/900 ≈ 0,90444, cho kappa ≈ −0,05.",
+            "Trang 75 lấy mẫu lại theo cặp mục để ước tính khoảng 95%. Báo cáo kappa cùng bảng đếm, cỡ mẫu và khoảng bất định. Khi p_e = 1 thì mẫu số bằng 0 và kappa không xác định."
+          ]
+        },
+        {
+          "id": "gold-follow-up",
+          "type": "paragraph",
+          "text": "Xem lại hướng dẫn nếu người gán bất đồng ở nhóm phản hồi thiếu nguồn. Sau khi chốt quy tắc, dùng tập chuẩn để đo trước và sau khi sửa pipeline. Trang 88 nối dữ liệu đã qua gate với truy xuất ở ngày kế tiếp."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,690 @@
+{
+  "day": 7,
+  "terms": [
+    {
+      "id": "rag",
+      "label": "Sinh tăng cường truy xuất (retrieval-augmented generation, RAG)",
+      "quickExplanation": "Tìm đoạn liên quan, đưa vào ngữ cảnh và dùng làm căn cứ sinh trả lời.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Truy xuất và kỹ thuật ngữ cảnh"
+      ],
+      "flowSteps": [
+        "Nhận câu hỏi.",
+        "Sinh tăng cường truy xuất — Tìm và đóng gói đoạn theo quyền.",
+        "Sinh phản hồi có nguồn."
+      ],
+      "example": "Tra Điều 4.2 rồi giải thích phần phí được hoàn.",
+      "sourcePages": [
+        5,
+        6,
+        10,
+        11,
+        13
+      ]
+    },
+    {
+      "id": "context-engineering",
+      "label": "Kỹ thuật ngữ cảnh (context engineering)",
+      "quickExplanation": "Chọn và bố trí dữ liệu, chỉ dẫn và trạng thái cần cho một lượt.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Truy xuất và kỹ thuật ngữ cảnh"
+      ],
+      "flowSteps": [
+        "Gom nguồn và giới hạn.",
+        "Kỹ thuật ngữ cảnh — Chọn dữ liệu đủ dùng.",
+        "Cấp context cho bộ xử lý."
+      ],
+      "example": "Lấy đúng điều khoản và trạng thái R-204 nhưng bỏ lịch sử không liên quan.",
+      "sourcePages": [
+        6,
+        13,
+        27,
+        60,
+        64,
+        65
+      ]
+    },
+    {
+      "id": "chunking",
+      "label": "Chia đoạn tài liệu (chunking)",
+      "quickExplanation": "Tách tài liệu thành đơn vị để lập chỉ mục và truy xuất.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Truy xuất và kỹ thuật ngữ cảnh"
+      ],
+      "flowSteps": [
+        "Nhận văn bản và bố cục.",
+        "Chia đoạn tài liệu — Chia theo kích thước hoặc ranh giới ý.",
+        "Trả chunk có ID và nguồn."
+      ],
+      "example": "Giữ một điều khoản trong cùng đoạn.",
+      "sourcePages": [
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    {
+      "id": "overlap",
+      "label": "Phần chồng lấn (overlap)",
+      "quickExplanation": "Phần nội dung được lặp giữa các chunk sát nhau để giảm mất ý ở ranh giới.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Truy xuất và kỹ thuật ngữ cảnh"
+      ],
+      "flowSteps": [
+        "Nhận độ dài cửa sổ và mức lặp.",
+        "Phần chồng lấn — Dịch cửa sổ nhỏ hơn độ dài chunk.",
+        "Tạo các đoạn có phần giao."
+      ],
+      "example": "Lặp 20 token cuối sang đầu đoạn tiếp.",
+      "sourcePages": [
+        15,
+        16
+      ]
+    },
+    {
+      "id": "contextual-header",
+      "label": "Tiêu đề ngữ cảnh (contextual header)",
+      "quickExplanation": "Dòng bổ sung chỉ tài liệu, mục hoặc điều kiện để chunk đứng riêng vẫn hiểu được.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Truy xuất và kỹ thuật ngữ cảnh"
+      ],
+      "flowSteps": [
+        "Nhận đoạn và metadata nguồn.",
+        "Tiêu đề ngữ cảnh — Gắn nhãn có ý nghĩa nghiệp vụ.",
+        "Dùng trong index hoặc trước nội dung khi pack."
+      ],
+      "example": "Thêm ‘Chính sách hoàn phí v3, Điều 4.2’.",
+      "sourcePages": [
+        17,
+        27
+      ]
+    },
+    {
+      "id": "search-index",
+      "label": "Chỉ mục tìm kiếm (search index)",
+      "quickExplanation": "Cấu trúc tổ chức từ hoặc vector để tìm ứng viên nhanh.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Truy xuất và kỹ thuật ngữ cảnh"
+      ],
+      "flowSteps": [
+        "Nhận chunk và metadata.",
+        "Chỉ mục tìm kiếm — Lập cấu trúc tra cứu.",
+        "Trả ứng viên theo bộ lọc và kiểu tìm."
+      ],
+      "example": "Chỉ mục đảo lưu từ tới danh sách chunk.",
+      "sourcePages": [
+        13,
+        18,
+        23,
+        25
+      ]
+    },
+    {
+      "id": "bm25",
+      "label": "Xếp hạng từ khóa BM25 (BM25)",
+      "quickExplanation": "Công thức xếp hạng theo độ hiếm, tần suất từ và độ dài tài liệu.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Truy xuất và kỹ thuật ngữ cảnh"
+      ],
+      "flowSteps": [
+        "Nhận query và thống kê khối văn bản.",
+        "Xếp hạng từ khóa BM25 — Tính đóng góp theo từ rồi cộng.",
+        "Trả điểm để sắp đoạn."
+      ],
+      "example": "Ví dụ một từ có điểm 2,75 sau chuẩn hóa.",
+      "sourcePages": [
+        18,
+        19,
+        21,
+        32
+      ]
+    },
+    {
+      "id": "idf",
+      "label": "Nghịch đảo tần suất tài liệu (inverse document frequency, IDF)",
+      "quickExplanation": "Thành phần phản ánh từ phổ biến hoặc hiếm trong kho.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Truy xuất và kỹ thuật ngữ cảnh"
+      ],
+      "flowSteps": [
+        "Đếm số tài liệu chứa từ.",
+        "Nghịch đảo tần suất tài liệu — Quy đổi độ phổ biến thành trọng số.",
+        "Dùng trọng số trong điểm từ khóa."
+      ],
+      "example": "Mã điều khoản hiếm có thể nhận giá trị IDF cao.",
+      "sourcePages": [
+        18,
+        19
+      ]
+    },
+    {
+      "id": "embedding",
+      "label": "Vector biểu diễn (embedding)",
+      "quickExplanation": "Dãy số biểu diễn một đoạn hoặc truy vấn trong không gian dùng để so gần.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Truy xuất và kỹ thuật ngữ cảnh"
+      ],
+      "flowSteps": [
+        "Nhận văn bản.",
+        "Vector biểu diễn — Sinh vector bằng mô hình tương thích.",
+        "Dùng điểm gần để lấy ứng viên."
+      ],
+      "example": "Lấy lại tiền có thể gần với hoàn phí.",
+      "sourcePages": [
+        15,
+        18,
+        20,
+        21,
+        23
+      ]
+    },
+    {
+      "id": "cosine-similarity",
+      "label": "Độ tương đồng cosine (cosine similarity)",
+      "quickExplanation": "Tích vô hướng chia tích hai chuẩn, đo mức cùng hướng của hai vector khác không.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Truy xuất và kỹ thuật ngữ cảnh"
+      ],
+      "flowSteps": [
+        "Nhận hai vector tương thích.",
+        "Độ tương đồng cosine — Tính tích vô hướng và chuẩn.",
+        "Trả điểm tương đồng."
+      ],
+      "example": "[1,0] và [1,1] cho khoảng 0,7071.",
+      "sourcePages": [
+        20,
+        21
+      ]
+    },
+    {
+      "id": "rrf",
+      "label": "Hợp nhất thứ hạng nghịch đảo (reciprocal rank fusion, RRF)",
+      "quickExplanation": "Cộng điểm theo vị trí của một mục trong nhiều bảng thứ hạng.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Truy xuất và kỹ thuật ngữ cảnh"
+      ],
+      "flowSteps": [
+        "Nhận danh sách thứ hạng.",
+        "Hợp nhất thứ hạng nghịch đảo — Cộng 1/(k+hạng) cho mỗi danh sách có mục.",
+        "Sắp điểm giảm dần."
+      ],
+      "example": "Hai hạng 3 cho 2/63 khi k=60.",
+      "sourcePages": [
+        21,
+        22,
+        32,
+        68
+      ]
+    },
+    {
+      "id": "rerank",
+      "label": "Xếp hạng lại (rerank)",
+      "quickExplanation": "Chấm lại tập ứng viên đã tìm với tiêu chí hoặc mô hình chi tiết hơn.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Truy xuất và kỹ thuật ngữ cảnh"
+      ],
+      "flowSteps": [
+        "Nhận query và ứng viên.",
+        "Xếp hạng lại — Tính điểm mới cho từng ứng viên.",
+        "Trả thứ tự mới trong cùng tập."
+      ],
+      "example": "Đọc chung câu hỏi và Điều 4.2 để xếp đoạn lên cao.",
+      "sourcePages": [
+        13,
+        17,
+        23,
+        27,
+        31
+      ]
+    },
+    {
+      "id": "acl",
+      "label": "Danh sách kiểm soát truy cập (access control list, ACL)",
+      "quickExplanation": "Danh sách hoặc metadata thể hiện ai được đọc tài nguyên trong phạm vi nhất định.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Truy xuất và kỹ thuật ngữ cảnh"
+      ],
+      "flowSteps": [
+        "Xác thực tài khoản và lấy quyền.",
+        "Danh sách kiểm soát truy cập — Lọc theo quyền ở truy vấn và kiểm trước trả.",
+        "Cấp đúng đoạn được phép."
+      ],
+      "example": "Khách chỉ đọc nguồn công khai.",
+      "sourcePages": [
+        17,
+        24,
+        25,
+        42,
+        62
+      ]
+    },
+    {
+      "id": "context-packing",
+      "label": "Đóng gói ngữ cảnh (context packing)",
+      "quickExplanation": "Chọn đoạn đã xếp hạng, bỏ trùng, thêm nhãn nguồn và giữ trong ngân sách.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Truy xuất và kỹ thuật ngữ cảnh"
+      ],
+      "flowSteps": [
+        "Nhận ứng viên và giới hạn.",
+        "Đóng gói ngữ cảnh — Tính độ dài cả nhãn khi chọn.",
+        "Trả phần context thực gửi."
+      ],
+      "example": "A và B dùng 344/400 ký tự nên C không vừa.",
+      "sourcePages": [
+        13,
+        27,
+        28,
+        30,
+        31,
+        68
+      ]
+    },
+    {
+      "id": "hit-at-k",
+      "label": "Tỷ lệ trúng trong k kết quả (Hit@k)",
+      "quickExplanation": "Tỷ lệ câu hỏi có ít nhất một đoạn đúng trong k kết quả đầu.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Truy xuất và kỹ thuật ngữ cảnh"
+      ],
+      "flowSteps": [
+        "Nhận hạng đoạn đúng.",
+        "Tỷ lệ trúng trong k kết quả — Đánh dấu mỗi câu trúng hay không.",
+        "Chia số trúng cho tổng số câu."
+      ],
+      "example": "Bốn trên năm câu có đoạn đúng trong top 3.",
+      "sourcePages": [
+        7,
+        30,
+        32,
+        66
+      ]
+    },
+    {
+      "id": "mrr",
+      "label": "Trung bình nghịch đảo thứ hạng (mean reciprocal rank, MRR)",
+      "quickExplanation": "Trung bình 1 chia hạng đúng đầu tiên, dùng 0 khi không tìm thấy.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Truy xuất và kỹ thuật ngữ cảnh"
+      ],
+      "flowSteps": [
+        "Xác định hạng đúng đầu.",
+        "Trung bình nghịch đảo thứ hạng — Quy đổi từng câu sang nghịch đảo.",
+        "Lấy trung bình trên toàn bộ câu."
+      ],
+      "example": "Hạng 1,3,∅,2,1 cho khoảng 0,5667.",
+      "sourcePages": [
+        30
+      ]
+    },
+    {
+      "id": "evidence-hit",
+      "label": "Tỷ lệ giữ bằng chứng sau đóng gói (Context Evidence Hit@3)",
+      "quickExplanation": "Tỷ lệ câu còn đoạn đúng trong context sau khi đóng gói với cấu hình top 3.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Truy xuất và kỹ thuật ngữ cảnh"
+      ],
+      "flowSteps": [
+        "Nhận context thực gửi.",
+        "Tỷ lệ giữ bằng chứng sau đóng gói — Đối chiếu với đoạn chuẩn.",
+        "Đếm tỷ lệ câu vẫn có bằng chứng."
+      ],
+      "example": "C xuất hiện trong kết quả nhưng bị budget loại nên câu không trúng bằng chứng.",
+      "sourcePages": [
+        27,
+        28,
+        30,
+        66,
+        68
+      ]
+    },
+    {
+      "id": "faithfulness",
+      "label": "Mức bám căn cứ (faithfulness)",
+      "quickExplanation": "Mức từng khẳng định của câu trả lời được hỗ trợ bởi ngữ cảnh.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Truy xuất và kỹ thuật ngữ cảnh"
+      ],
+      "flowSteps": [
+        "Nhận phản hồi và nguồn.",
+        "Mức bám căn cứ — Đối chiếu từng khẳng định với đoạn.",
+        "Ghi phần được hỗ trợ và phần thiếu căn cứ."
+      ],
+      "example": "Gắn ID đúng nhưng nói hoàn toàn bộ vẫn sai với điều khoản.",
+      "sourcePages": [
+        29,
+        30,
+        31,
+        66
+      ]
+    },
+    {
+      "id": "mcp",
+      "label": "Giao thức ngữ cảnh mô hình (Model Context Protocol, MCP)",
+      "quickExplanation": "Giao thức kết nối ứng dụng AI với công cụ và dữ liệu qua client và server.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Truy xuất và kỹ thuật ngữ cảnh"
+      ],
+      "flowSteps": [
+        "Cấu hình kết nối và phiên đã xác thực.",
+        "Giao thức ngữ cảnh mô hình — Khám phá khả năng và chuyển yêu cầu.",
+        "Đưa dữ liệu công cụ trở lại ứng dụng."
+      ],
+      "example": "Ứng dụng đề xuất tra trạng thái đơn qua server nội bộ.",
+      "sourcePages": [
+        5,
+        6,
+        34,
+        35,
+        37,
+        38,
+        40
+      ]
+    },
+    {
+      "id": "mcp-host",
+      "label": "Ứng dụng chủ MCP (MCP host)",
+      "quickExplanation": "Ứng dụng người dùng làm việc cùng, quản lý client và chính sách sử dụng.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Truy xuất và kỹ thuật ngữ cảnh"
+      ],
+      "flowSteps": [
+        "Nhận ý định và trạng thái phiên.",
+        "Ứng dụng chủ MCP — Quản lý kết nối, xác nhận và phạm vi.",
+        "Đưa kết quả được phép vào ngữ cảnh."
+      ],
+      "example": "Host kiểm có được gọi công cụ tra đơn không.",
+      "sourcePages": [
+        37,
+        40,
+        42
+      ]
+    },
+    {
+      "id": "mcp-client",
+      "label": "Máy khách MCP (MCP client)",
+      "quickExplanation": "Thành phần trong host duy trì kết nối với MCP server.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Truy xuất và kỹ thuật ngữ cảnh"
+      ],
+      "flowSteps": [
+        "Nhận yêu cầu từ host.",
+        "Máy khách MCP — Trao đổi qua vận chuyển được cấu hình.",
+        "Trả phản hồi server cho host."
+      ],
+      "example": "Client gửi yêu cầu lấy trạng thái đã kiểm.",
+      "sourcePages": [
+        37,
+        39,
+        40,
+        42
+      ]
+    },
+    {
+      "id": "mcp-server",
+      "label": "Máy chủ MCP (MCP server)",
+      "quickExplanation": "Thành phần công bố khả năng và thực thi truy cập vào hệ thống nguồn.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Truy xuất và kỹ thuật ngữ cảnh"
+      ],
+      "flowSteps": [
+        "Nhận lời gọi có tham số.",
+        "Máy chủ MCP — Xác thực, kiểm quyền và thực thi.",
+        "Trả dữ liệu hoặc lỗi có nghĩa."
+      ],
+      "example": "Server đơn hàng chỉ trả trạng thái và thời điểm cần.",
+      "sourcePages": [
+        35,
+        36,
+        37,
+        38,
+        42
+      ]
+    },
+    {
+      "id": "tool-schema",
+      "label": "Lược đồ công cụ (tool schema)",
+      "quickExplanation": "Quy tắc đầu vào và dữ liệu trả về của công cụ.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Truy xuất và kỹ thuật ngữ cảnh"
+      ],
+      "flowSteps": [
+        "Xác định việc và trường cần.",
+        "Lược đồ công cụ — Khai báo, xác thực và kiểm phạm vi.",
+        "Thực thi chỉ khi điều kiện đủ."
+      ],
+      "example": "order_id bắt buộc, đầu ra giới hạn trạng thái và thời điểm.",
+      "sourcePages": [
+        39,
+        41,
+        42,
+        43
+      ]
+    },
+    {
+      "id": "least-privilege",
+      "label": "Quyền tối thiểu (least privilege)",
+      "quickExplanation": "Chỉ cấp quyền cần thiết để hoàn thành tác vụ đã định.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Truy xuất và kỹ thuật ngữ cảnh"
+      ],
+      "flowSteps": [
+        "Xác định người dùng và nhiệm vụ.",
+        "Quyền tối thiểu — Cho quyền nhỏ nhất phù hợp.",
+        "Từ chối thao tác ngoài quyền."
+      ],
+      "example": "Luồng tra đơn chỉ bật công cụ đọc.",
+      "sourcePages": [
+        24,
+        25,
+        42,
+        52,
+        62
+      ]
+    },
+    {
+      "id": "agent-skill",
+      "label": "Quy trình đóng gói (agent skill)",
+      "quickExplanation": "Thư mục hướng dẫn sử dụng lại, có thể kèm tài nguyên và script.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Truy xuất và kỹ thuật ngữ cảnh"
+      ],
+      "flowSteps": [
+        "Nhận yêu cầu và mô tả skill.",
+        "Quy trình đóng gói — Nạp hướng dẫn khi đúng phạm vi.",
+        "Dùng quy trình và tài nguyên cần thiết."
+      ],
+      "example": "Skill hoàn phí chỉ áp dụng cho đúng nhóm yêu cầu.",
+      "sourcePages": [
+        44,
+        45,
+        46,
+        47,
+        49,
+        51,
+        53
+      ]
+    },
+    {
+      "id": "progressive-disclosure",
+      "label": "Nạp theo mức (progressive disclosure)",
+      "quickExplanation": "Chỉ nạp mô tả, hướng dẫn hoặc tài nguyên ở thời điểm cần.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Truy xuất và kỹ thuật ngữ cảnh"
+      ],
+      "flowSteps": [
+        "Đọc tên và mô tả.",
+        "Nạp theo mức — Mở hướng dẫn khi chọn skill.",
+        "Nạp tệp bổ sung theo bước."
+      ],
+      "example": "Đọc mẫu đáp vào bước soạn cuối.",
+      "sourcePages": [
+        47,
+        48,
+        49
+      ]
+    },
+    {
+      "id": "memory",
+      "label": "Bộ nhớ (memory)",
+      "quickExplanation": "Dữ liệu do ứng dụng lưu và chọn đưa lại vào các lượt phù hợp.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Truy xuất và kỹ thuật ngữ cảnh"
+      ],
+      "flowSteps": [
+        "Nhận sự kiện mới.",
+        "Bộ nhớ — Kiểm nguồn và chính sách lưu rồi cập nhật.",
+        "Đọc phần có quyền và còn hiệu lực."
+      ],
+      "example": "Nhớ đơn R-204 đang xử lý tới đâu.",
+      "sourcePages": [
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        62
+      ]
+    },
+    {
+      "id": "short-term-memory",
+      "label": "Bộ nhớ ngắn hạn (short-term memory)",
+      "quickExplanation": "Trạng thái làm việc trong phiên hiện hành.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Truy xuất và kỹ thuật ngữ cảnh"
+      ],
+      "flowSteps": [
+        "Nhận tin hoặc quan sát mới.",
+        "Bộ nhớ ngắn hạn — Lưu phần phục vụ việc đang làm.",
+        "Đưa lại khi có lượt tiếp."
+      ],
+      "example": "Giữ lời gọi và kết quả tra trạng thái trong phiên.",
+      "sourcePages": [
+        55,
+        56,
+        57,
+        60
+      ]
+    },
+    {
+      "id": "long-term-memory",
+      "label": "Bộ nhớ dài hạn (long-term memory)",
+      "quickExplanation": "Dữ kiện lưu qua phiên, có nguồn, hạn và quyền riêng.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Truy xuất và kỹ thuật ngữ cảnh"
+      ],
+      "flowSteps": [
+        "Chọn dữ kiện được phép lưu.",
+        "Bộ nhớ dài hạn — Gắn người dùng, nguồn và thời hạn.",
+        "Đọc lại trong phạm vi đủ quyền."
+      ],
+      "example": "Sở thích nhận tiếng Việt hoặc lịch sử tóm tắt của một ca.",
+      "sourcePages": [
+        57,
+        58,
+        59,
+        61,
+        62
+      ]
+    },
+    {
+      "id": "compaction",
+      "label": "Nén lịch sử hội thoại (compaction)",
+      "quickExplanation": "Tóm lược lịch sử để giữ mục tiêu và dữ kiện quan trọng khi context dài.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Truy xuất và kỹ thuật ngữ cảnh"
+      ],
+      "flowSteps": [
+        "Nhận lịch sử gần hết ngân sách.",
+        "Nén lịch sử hội thoại — Rút thành trạng thái có thể tiếp tục.",
+        "Cấp lại bản tóm tắt ở lượt sau."
+      ],
+      "example": "Giữ mã đơn, nguồn và việc còn dở.",
+      "sourcePages": [
+        56,
+        60,
+        65
+      ]
+    },
+    {
+      "id": "trace",
+      "label": "Bản ghi thực thi (trace)",
+      "quickExplanation": "Chuỗi sự kiện quan sát được dùng để chẩn đoán lỗi.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Truy xuất và kỹ thuật ngữ cảnh"
+      ],
+      "flowSteps": [
+        "Theo dõi từng bước.",
+        "Bản ghi thực thi — Lưu nguồn, thời gian và trạng thái phù hợp.",
+        "Lần tìm bước đầu tiên sai."
+      ],
+      "example": "Ghi ID đoạn ở top 3 và phần thực gửi sau pack.",
+      "sourcePages": [
+        13,
+        30,
+        31,
+        64,
+        66,
+        68
+      ]
+    },
+    {
+      "id": "evaluation",
+      "label": "Đánh giá (evaluation, eval)",
+      "quickExplanation": "So hệ thống theo chỉ số tìm, giữ bằng chứng và đáp án trên bộ ca thống nhất.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Truy xuất và kỹ thuật ngữ cảnh"
+      ],
+      "flowSteps": [
+        "Nhận bộ câu hỏi và căn cứ chuẩn.",
+        "Đánh giá — Chạy và ghi đầu ra từng khâu.",
+        "Báo kết quả cùng tử số, mẫu số."
+      ],
+      "example": "Thử cấu hình trên dev rồi đo trên test đã giữ riêng.",
+      "sourcePages": [
+        7,
+        26,
+        30,
+        31,
+        32,
+        66,
+        68
+      ]
+    }
+  ]
+}

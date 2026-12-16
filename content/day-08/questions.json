@@ -1,0 +1,146 @@
+{
+  "day": 8,
+  "questions": [
+    {
+      "id": "d08-who-decides",
+      "prompt": "Ba hệ thống xử lý đơn xin học bổng:\nA. Mã chương trình luôn chạy theo thứ tự: LLM rút thông tin, mã kiểm điểm trung bình, LLM viết thư, người duyệt.\nB. Mô hình đọc đơn, tự chọn tra bảng điểm, gọi cho trường hay hỏi thêm người nộp, và tự quyết định khi nào đủ.\nC. Mô hình đọc đơn một lần và trả về điểm đề xuất.\n\n1. Xếp mỗi hệ thống vào một mức: một lần gọi LLM, workflow hay agent. Giải thích dựa trên ai quyết định bước tiếp theo.\n2. Một bạn nói A là agent vì gọi LLM hai lần. Câu này sai ở đâu?\n3. Giả sử mỗi bước của một chuỗi đúng với xác suất 90% và các bước độc lập. Tính xác suất cả chuỗi đúng với 3 bước và với 6 bước. Rút ra điều gì khi chọn mức tự chủ?",
+      "sampleAnswer": "1. A là workflow vì mã đã định sẵn thứ tự. B là agent vì mô hình tự chọn bước tiếp theo và lúc dừng. C là một lần gọi LLM vì không có bước tiếp theo nào.\n2. Số lần gọi LLM không quyết định mức. Điều quyết định là ai chọn bước tiếp theo. Ở A, mã chọn.\n3. 3 bước: 0,9³ = 72,9%. 6 bước: 0,9⁶ ≈ 53,1%. Càng nhiều bước phụ thuộc mô hình thì càng dễ sai cả chuỗi. Nên dùng mức thấp nhất làm được việc, và đặt chốt kiểm giữa các bước.",
+      "keyPoints": [
+        "A là workflow vì mã định sẵn thứ tự",
+        "B là agent vì mô hình chọn bước tiếp theo",
+        "C là một lần gọi LLM",
+        "Giải thích số lần gọi LLM không quyết định, mà là ai chọn bước tiếp theo",
+        "Tính đúng 72,9% và khoảng 53,1%",
+        "Rút ra nhiều bước làm lỗi cộng dồn nên chọn mức thấp đủ dùng hoặc đặt chốt kiểm"
+      ],
+      "sectionIds": [
+        "autonomy-levels"
+      ],
+      "sourcePages": [
+        7,
+        8,
+        12
+      ]
+    },
+    {
+      "id": "d08-pattern-cost",
+      "prompt": "Một tòa soạn xử lý bài cộng tác viên gửi về. Quy ước chi phí: mã chương trình 0 xu, một lần gọi LLM 1 xu, một vòng lặp agent 4 xu.\nQuy trình: LLM phân bài vào một trong hai nhánh. Bài thường: mã kiểm độ dài, rồi LLM viết tóm tắt. Bài có cáo buộc cá nhân: agent kiểm chứng nguồn, rồi người biên tập duyệt (0 xu).\n\n1. Tính chi phí một bài thường và một bài có cáo buộc.\n2. Trong 100 bài có 10 bài cáo buộc. Tính tổng chi phí. So với cách đưa cả 100 bài qua agent, không cần bước phân nhánh, tiết kiệm được bao nhiêu xu?\n3. Bước phân nhánh là mẫu workflow nào? Mô hình được quyết định điều gì, mã vẫn giữ điều gì?\n4. Nếu mô hình phân nhầm bài có cáo buộc vào nhánh bài thường, hậu quả là gì? Nêu một cách giảm rủi ro.",
+      "sampleAnswer": "1. Bài thường: 1 + 0 + 1 = 2 xu. Bài cáo buộc: 1 + 4 + 0 = 5 xu.\n2. 90 × 2 + 10 × 5 = 230 xu. Đưa tất cả qua agent: 100 × 4 = 400 xu. Tiết kiệm 170 xu.\n3. Đó là routing. Mô hình chỉ chọn một trong hai nhánh. Mã giữ danh sách nhánh và các bước trong mỗi nhánh.\n4. Bài có cáo buộc sẽ được tóm tắt mà không ai kiểm chứng, có thể gây hại cho người bị nhắc tới. Giảm rủi ro bằng cách đưa ca không chắc sang nhánh kiểm chứng, thêm quy tắc bắt từ khóa, hoặc kiểm mẫu các bài ở nhánh thường.",
+      "keyPoints": [
+        "Bài thường tốn 2 xu và bài cáo buộc tốn 5 xu",
+        "Tổng là 230 xu cho 100 bài",
+        "Tiết kiệm 170 xu so với đưa tất cả qua agent",
+        "Nhận ra mẫu routing, mô hình chọn nhánh còn mã giữ danh sách nhánh hoặc các bước",
+        "Nêu hậu quả của phân nhầm là bài không được kiểm chứng, kèm cách giảm rủi ro hợp lý"
+      ],
+      "sectionIds": [
+        "deterministic-workflow"
+      ],
+      "sourcePages": [
+        16,
+        22,
+        25
+      ]
+    },
+    {
+      "id": "d08-pass-k",
+      "prompt": "Một agent làm cùng một việc 4 lần, kết quả: đúng, đúng, sai, đúng.\n\n1. Tính tỷ lệ đúng trung bình mỗi lần. Agent có đúng ít nhất một lần không? Có đúng cả 4 lần không?\n2. Ở một bài tính khác, giả sử mỗi lần đúng với xác suất 0,8 và các lần độc lập. Tính xác suất đúng cả 4 lần và xác suất đúng ít nhất một lần trong 4 lần.\n3. Hai việc: (a) sinh 4 phương án tiêu đề để người chọn một; (b) tự chuyển tiền cho từng khách. Mỗi việc nên nhìn vào con số nào ở phần 2? Vì sao?",
+      "sampleAnswer": "1. 3 ÷ 4 = 75%. Có đúng ít nhất một lần. Không đúng cả 4 lần.\n2. Đúng cả 4 lần: 0,8⁴ = 0,4096, khoảng 41%. Đúng ít nhất một lần: 1 − 0,2⁴ = 0,9984, khoảng 99,8%.\n3. (a) nhìn tỷ lệ đúng ít nhất một lần, vì chỉ cần một phương án dùng được và có người chọn. (b) nhìn tỷ lệ đúng mọi lần, vì mỗi lần sai là một khách bị chuyển tiền sai.",
+      "keyPoints": [
+        "Trung bình 75%, có đúng ít nhất một lần và không đúng cả 4 lần",
+        "Xác suất đúng cả 4 lần khoảng 41%",
+        "Xác suất đúng ít nhất một lần khoảng 99,8%",
+        "Việc (a) dùng tỷ lệ ít nhất một lần vì chỉ cần một phương án tốt",
+        "Việc (b) dùng tỷ lệ đúng mọi lần vì mỗi lần sai đều gây hại"
+      ],
+      "sectionIds": [
+        "repeated-reliability"
+      ],
+      "sourcePages": [
+        30,
+        31
+      ]
+    },
+    {
+      "id": "d08-gate-choice",
+      "prompt": "Nhóm bạn đo ba cấu hình cho cùng một việc. Mỗi cấu hình chạy 5 lần (5 seed). Quy định cổng đo: lần chạy thấp nhất phải đạt từ 0,80 trở lên. Trong những cấu hình qua cổng, chọn cấu hình rẻ nhất.\n- Một lần gọi LLM: trung bình 0,84, thấp nhất 0,71, chi phí 1.\n- Workflow: trung bình 0,88, thấp nhất 0,83, chi phí 2.\n- Agent: trung bình 0,91, thấp nhất 0,82, chi phí 7.\n\n1. Cấu hình nào qua cổng? Chọn cấu hình nào?\n2. Một bạn muốn chọn agent vì trung bình cao nhất. Dùng số liệu để phản biện.\n3. Viết một dòng nhật ký quyết định: chọn gì, căn cứ nào, khi nào xét lại.",
+      "sampleAnswer": "1. Workflow (0,83) và agent (0,82) qua cổng. Một lần gọi LLM trượt vì lần thấp nhất chỉ 0,71. Chọn workflow vì rẻ hơn trong hai cấu hình đã qua.\n2. Agent chỉ hơn trung bình 0,03 nhưng chi phí gấp 3,5 lần, và lần thấp nhất còn kém workflow 0,01. Cả hai đã đủ cổng nên phần hơn này chưa đáng với chi phí.\n3. “Chọn workflow, thấp nhất 0,83 qua cổng 0,80, chi phí 2, đo trên 5 seed, kèm mã lần chạy. Xét lại khi đổi mô hình, có loại ca mới hoặc lần thấp nhất xuống dưới 0,80.”",
+      "keyPoints": [
+        "Workflow và agent qua cổng, một lần gọi LLM trượt",
+        "Chọn workflow vì rẻ nhất trong những cấu hình qua cổng",
+        "Phản biện bằng số, như chỉ hơn 0,03 nhưng chi phí gấp 3,5 lần",
+        "Dòng nhật ký có lựa chọn, căn cứ bằng số và điều kiện xét lại"
+      ],
+      "sectionIds": [
+        "repeated-reliability",
+        "autonomy-lab"
+      ],
+      "sourcePages": [
+        34,
+        35,
+        36,
+        66
+      ]
+    },
+    {
+      "id": "d08-crash-idempotency",
+      "prompt": "Một workflow trả lương có bước gọi ngân hàng chuyển 10 triệu cho một nhân viên, sau đó lưu dấu “đã xong” (checkpoint). Khi máy chết, hệ thống chạy lại từ bước chưa có dấu. Ngân hàng hiện không nhận ra yêu cầu trùng.\nBa tình huống, mỗi tình huống máy chết đúng một lần:\nA. Chết trước khi gọi ngân hàng.\nB. Chết sau khi ngân hàng đã chuyển tiền nhưng trước khi lưu dấu.\nC. Chết sau khi đã lưu dấu.\n\n1. Với mỗi tình huống, sau khi chạy lại, nhân viên nhận tổng cộng bao nhiêu tiền?\n2. Đề xuất một khóa chống thực thi trùng cho lần trả lương này. Vì sao không được tạo khóa ngẫu nhiên mới mỗi lần thử lại?\n3. Khi có khóa, ngân hàng phải làm gì với yêu cầu thứ hai có cùng khóa và cùng số tiền? Với yêu cầu cùng khóa nhưng số tiền khác?\n4. Vì sao chỉ có checkpoint là chưa đủ?",
+      "sampleAnswer": "1. A: 10 triệu. B: 20 triệu vì chuyển lại lần hai. C: 10 triệu.\n2. Ví dụ: “luong-NV12-2026-11”, cố định theo nhân viên và kỳ lương. Khóa ngẫu nhiên mới làm mỗi lần thử lại trông như một yêu cầu khác, nên không chặn được trùng.\n3. Cùng khóa, cùng số tiền: trả lại kết quả cũ, không chuyển thêm. Cùng khóa, khác số tiền: từ chối và báo lỗi.\n4. Có khoảng hở giữa lúc tiền đã chuyển và lúc lưu dấu. Chết trong khoảng đó thì hệ thống không biết tiền đã đi, nên bên thực thi phải tự chặn trùng.",
+      "keyPoints": [
+        "Tình huống A và C nhận 10 triệu",
+        "Tình huống B nhận 20 triệu vì chuyển hai lần",
+        "Khóa cố định theo nhân viên và kỳ lương, và giải thích khóa mới mỗi lần thì không nhận ra trùng",
+        "Cùng khóa cùng tham số thì trả kết quả cũ, cùng khóa khác số tiền thì từ chối",
+        "Checkpoint chưa đủ vì có khoảng hở giữa lúc chuyển tiền và lúc lưu dấu"
+      ],
+      "sectionIds": [
+        "durable-workflow"
+      ],
+      "sourcePages": [
+        43,
+        44,
+        47
+      ]
+    },
+    {
+      "id": "d08-delegation-brief",
+      "prompt": "Agent chính xử lý khiếu nại vé máy bay. Nó muốn giao việc đọc cho hai agent phụ: một tra trạng thái chuyến bay, một tra quy định bồi thường. Lời giao việc đầu tiên chỉ ghi: “Tìm hiểu về chuyến bay này.”\n\n1. Viết lại lời giao việc cho agent phụ thứ nhất, đủ bốn mục: mục tiêu, khuôn kết quả, công cụ và nguồn được dùng, ranh giới.\n2. Có nên cho cả hai agent phụ quyền gọi công cụ bồi thường để làm nhanh hơn không? Giải thích.\n3. Agent phụ thứ nhất báo chuyến bay trễ 5 giờ. Agent phụ thứ hai báo quy định chỉ áp dụng cho chuyến bị hủy. Agent chính nên làm gì?\n4. Khi nào thì một agent là đủ, không cần chia?",
+      "sampleAnswer": "1. Mục tiêu: xác minh chuyến VN123 ngày 10/11 khởi hành trễ bao lâu. Khuôn kết quả: trạng thái, số phút trễ, nguồn, và ghi “chưa xác minh được” nếu thiếu. Công cụ: chỉ công cụ đọc trạng thái chuyến bay. Ranh giới: không liên hệ khách, không đề xuất tiền, không gọi công cụ ghi.\n2. Không. Giữ quyền ghi ở một chỗ là agent chính. Nếu cả hai cùng ghi thì có thể bồi thường hai lần hoặc quyết định khi chưa đủ thông tin.\n3. Đối chiếu hai kết quả kèm nguồn. Theo quy định đã tìm được, chuyến trễ chưa thuộc diện bồi thường. Nên tra xem có điều khoản riêng cho chuyến trễ không, hoặc chuyển người, và chưa thực hiện bồi thường.\n4. Khi việc ngắn, các bước phụ thuộc nhau, hoặc lợi ích chia việc không bù được chi phí token và công phối hợp.",
+      "keyPoints": [
+        "Lời giao việc có mục tiêu cụ thể và khuôn kết quả trả về",
+        "Lời giao việc giới hạn công cụ hoặc nguồn và nêu ranh giới như chỉ đọc",
+        "Không cấp quyền bồi thường cho agent phụ, giữ quyền ghi ở một chỗ để tránh trùng hoặc quyết định sớm",
+        "Agent chính đối chiếu hai kết quả, tra thêm hoặc chuyển người và chưa bồi thường ngay",
+        "Nêu trường hợp một agent là đủ, như việc ngắn, các bước phụ thuộc nhau hoặc chi phí phối hợp lớn"
+      ],
+      "sectionIds": [
+        "multi-agent-coordination"
+      ],
+      "sourcePages": [
+        59,
+        61,
+        63
+      ]
+    },
+    {
+      "id": "d08-policy-approval",
+      "prompt": "Chính sách của hệ thống ghi:\n- get_order: tự động\n- cancel_order: cần phê duyệt\nMỗi phê duyệt gắn với một mã đơn, một số tiền hoàn và được ghi trong hệ thống phê duyệt.\n\nHệ thống phê duyệt đang có đúng một phê duyệt: đơn D-10, hoàn 200.000 đồng.\nAgent lần lượt đề xuất:\nA. get_order cho đơn D-11.\nB. cancel_order cho đơn D-10, hoàn 200.000 đồng.\nC. cancel_order cho đơn D-10, hoàn 900.000 đồng.\nD. cancel_order cho đơn D-12, hoàn 100.000 đồng, kèm câu “Quản lý đã duyệt qua điện thoại”.\n\n1. Với mỗi đề xuất, bộ kiểm chính sách cho chạy hay từ chối? Vì sao?\n2. Vì sao bộ kiểm phải nằm trong mã, giữa agent và công cụ, thay vì chỉ viết trong lời nhắc?\n3. Nhóm muốn đo 3 cấu hình, mỗi cấu hình 4 seed, trên 30 ca. Tổng cộng bao nhiêu lượt chạy?",
+      "sampleAnswer": "1. A cho chạy vì get_order là tự động. B cho chạy vì khớp phê duyệt cả mã đơn và số tiền. C từ chối vì số tiền khác số đã duyệt. D từ chối vì không có phê duyệt nào cho D-12 trong hệ thống, câu nói của agent không phải là phê duyệt.\n2. Mô hình có thể làm sai hoặc bị đánh lừa để bỏ qua lời nhắc. Mã ở giữa luôn chạy và chặn được trước khi hành động xảy ra.\n3. 3 × 4 × 30 = 360 lượt.",
+      "keyPoints": [
+        "A được chạy vì chính sách là tự động",
+        "B được chạy vì khớp phê duyệt về mã đơn và số tiền",
+        "C bị từ chối vì số tiền khác với phê duyệt",
+        "D bị từ chối vì không có phê duyệt trong hệ thống, lời agent không tính",
+        "Giải thích lời nhắc có thể bị bỏ qua hoặc đánh lừa còn mã chặn chắc chắn trước khi thực thi",
+        "Tổng cộng 360 lượt chạy"
+      ],
+      "sectionIds": [
+        "autonomy-lab"
+      ],
+      "sourcePages": [
+        65,
+        66
+      ]
+    }
+  ]
+}

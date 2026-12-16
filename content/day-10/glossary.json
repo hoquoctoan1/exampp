@@ -1,0 +1,479 @@
+{
+  "day": 10,
+  "terms": [
+    {
+      "id": "gate-1",
+      "label": "Cổng quyết định 1 (Gate 1)",
+      "quickExplanation": "Phiên quyết định chuyển từ PoC sang pilot dựa trên tiêu chí đã ký.",
+      "knowledgePath": [
+        "Quản lý dự án AI",
+        "Từ bằng chứng kỹ thuật tới quyết định mở",
+        "Giai đoạn thử và triển khai"
+      ],
+      "flowSteps": [
+        "Nhận Phiếu và kết quả theo depot.",
+        "Cổng quyết định 1 — so kết quả, rủi ro và phạm vi.",
+        "Trả quyết định kèm điều kiện."
+      ],
+      "example": "Chỉ A đạt thì cân nhắc mở A.",
+      "sourcePages": [
+        58
+      ]
+    },
+    {
+      "id": "pilot",
+      "label": "Thử nghiệm giới hạn (pilot)",
+      "quickExplanation": "Dùng hệ thống thật trong phạm vi hữu hạn để lấy bằng chứng vận hành.",
+      "knowledgePath": [
+        "Quản lý dự án AI",
+        "Từ bằng chứng kỹ thuật tới quyết định mở",
+        "Giai đoạn thử và triển khai"
+      ],
+      "flowSteps": [
+        "Nhận quy trình giới hạn và người tham gia.",
+        "Thử nghiệm giới hạn — vận hành có điều kiện dừng.",
+        "Trả bằng chứng ngoài môi trường thử."
+      ],
+      "example": "Thử tại một depot.",
+      "sourcePages": [
+        5,
+        55
+      ]
+    },
+    {
+      "id": "poc",
+      "label": "Bằng chứng khả thi (proof of concept)",
+      "quickExplanation": "Phép thử kỹ thuật nhằm kiểm tra ý tưởng có thể làm được ở điều kiện đã nêu.",
+      "knowledgePath": [
+        "Quản lý dự án AI",
+        "Từ bằng chứng kỹ thuật tới quyết định mở",
+        "Giai đoạn thử và triển khai"
+      ],
+      "flowSteps": [
+        "Nhận giả thuyết kỹ thuật.",
+        "Bằng chứng khả thi — chạy một phép thử nhỏ.",
+        "Trả mức khả thi quan sát được."
+      ],
+      "example": "Đo khả năng tìm điều khoản từ 20 câu có sẵn.",
+      "sourcePages": [
+        7,
+        43
+      ]
+    },
+    {
+      "id": "prototype",
+      "label": "Bản mẫu (prototype)",
+      "quickExplanation": "Mẫu tương tác dùng để học cách người dùng thao tác.",
+      "knowledgePath": [
+        "Quản lý dự án AI",
+        "Từ bằng chứng kỹ thuật tới quyết định mở",
+        "Giai đoạn thử và triển khai"
+      ],
+      "flowSteps": [
+        "Nhận giả định về giao diện.",
+        "Bản mẫu — cho người dùng thao tác.",
+        "Trả phản hồi về cách sử dụng."
+      ],
+      "example": "Nhân viên thử chọn điều khoản trên màn hình mẫu.",
+      "sourcePages": [
+        8
+      ]
+    },
+    {
+      "id": "mvp",
+      "label": "Sản phẩm tối thiểu khả dụng (minimum viable product)",
+      "quickExplanation": "Phiên bản có phạm vi nhỏ nhưng đã giao giá trị cốt lõi thực tế.",
+      "knowledgePath": [
+        "Quản lý dự án AI",
+        "Từ bằng chứng kỹ thuật tới quyết định mở",
+        "Giai đoạn thử và triển khai"
+      ],
+      "flowSteps": [
+        "Nhận nhu cầu và phần chức năng cốt lõi.",
+        "Sản phẩm tối thiểu khả dụng — đưa bản có thể sử dụng.",
+        "Trả giá trị thực và phản hồi."
+      ],
+      "example": "Tra chính sách và lưu bản nháp cho một quy trình.",
+      "sourcePages": [
+        8
+      ]
+    },
+    {
+      "id": "production",
+      "label": "Môi trường vận hành (production)",
+      "quickExplanation": "Môi trường phục vụ nhu cầu thật với trách nhiệm và giám sát thường xuyên.",
+      "knowledgePath": [
+        "Quản lý dự án AI",
+        "Từ bằng chứng kỹ thuật tới quyết định mở",
+        "Giai đoạn thử và triển khai"
+      ],
+      "flowSteps": [
+        "Nhận bản phát hành và tải thật.",
+        "Môi trường vận hành — cấp dịch vụ, theo dõi, phản ứng.",
+        "Trả kết quả thật và tín hiệu vận hành."
+      ],
+      "example": "Trưởng ca trực cảnh báo mỗi ca.",
+      "sourcePages": [
+        7,
+        43
+      ]
+    },
+    {
+      "id": "evidence",
+      "label": "Bằng chứng (evidence)",
+      "quickExplanation": "Dữ liệu có nguồn và phạm vi đủ rõ để hỗ trợ một nhận định.",
+      "knowledgePath": [
+        "Quản lý dự án AI",
+        "Từ bằng chứng kỹ thuật tới quyết định mở",
+        "Đọc bằng chứng"
+      ],
+      "flowSteps": [
+        "Nhận đo lường và nguồn.",
+        "Bằng chứng — kiểm mốc, đối tượng, định nghĩa.",
+        "Trả nhận định có giới hạn."
+      ],
+      "example": "Tỷ lệ sửa lại của đúng nhóm đã dùng.",
+      "sourcePages": [
+        11,
+        20
+      ]
+    },
+    {
+      "id": "baseline",
+      "label": "Đường cơ sở (baseline)",
+      "quickExplanation": "Mốc tham chiếu dùng để so mức thay đổi trong cùng phạm vi.",
+      "knowledgePath": [
+        "Quản lý dự án AI",
+        "Từ bằng chứng kỹ thuật tới quyết định mở",
+        "Đọc bằng chứng"
+      ],
+      "flowSteps": [
+        "Nhận số liệu quy trình trước hoặc nhóm đối chứng.",
+        "Đường cơ sở — căn đơn vị và phạm vi.",
+        "Trả số có thể so."
+      ],
+      "example": "So số phút trên cùng loại yêu cầu.",
+      "sourcePages": [
+        20,
+        67
+      ]
+    },
+    {
+      "id": "csat",
+      "label": "Mức hài lòng của khách (customer satisfaction score)",
+      "quickExplanation": "Thước đo hài lòng theo cách hỏi, người trả lời và cửa sổ xác định.",
+      "knowledgePath": [
+        "Quản lý dự án AI",
+        "Từ bằng chứng kỹ thuật tới quyết định mở",
+        "Đọc bằng chứng"
+      ],
+      "flowSteps": [
+        "Nhận phản hồi khách.",
+        "Mức hài lòng của khách — tổng hợp theo quy ước.",
+        "Trả điểm hài lòng có mẫu số."
+      ],
+      "example": "So tỷ lệ hài lòng và tỷ lệ khách chịu trả lời.",
+      "sourcePages": [
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "id": "evaluation",
+      "label": "Đánh giá (evaluation)",
+      "quickExplanation": "Kiểm chất lượng trên ca có tiêu chí và phiên bản được ghi lại.",
+      "knowledgePath": [
+        "Quản lý dự án AI",
+        "Từ bằng chứng kỹ thuật tới quyết định mở",
+        "Chuẩn bị vận hành"
+      ],
+      "flowSteps": [
+        "Nhận ca thử, quy tắc chấm, phiên bản.",
+        "Đánh giá — chạy và đối chiếu.",
+        "Trả điểm kèm lỗi và phân khúc."
+      ],
+      "example": "Tách câu hỏi đổi địa chỉ khỏi số gộp.",
+      "sourcePages": [
+        44
+      ]
+    },
+    {
+      "id": "risk-register",
+      "label": "Sổ theo dõi rủi ro (risk register)",
+      "quickExplanation": "Danh sách nguy cơ, tác động, người xử lý và biện pháp.",
+      "knowledgePath": [
+        "Quản lý dự án AI",
+        "Từ bằng chứng kỹ thuật tới quyết định mở",
+        "Chuẩn bị vận hành"
+      ],
+      "flowSteps": [
+        "Nhận dấu hiệu và kịch bản.",
+        "Sổ theo dõi rủi ro — xếp ưu tiên và gắn người xử lý.",
+        "Trả hồ sơ rủi ro cần theo dõi."
+      ],
+      "example": "Thiếu nguồn mới, gắn trưởng nhóm dữ liệu.",
+      "sourcePages": [
+        46,
+        57
+      ]
+    },
+    {
+      "id": "escalation",
+      "label": "Chuyển cấp xử lý (escalation)",
+      "quickExplanation": "Chuyển ca vượt giới hạn cho người hoặc tuyến đủ quyền.",
+      "knowledgePath": [
+        "Quản lý dự án AI",
+        "Từ bằng chứng kỹ thuật tới quyết định mở",
+        "Chuẩn bị vận hành"
+      ],
+      "flowSteps": [
+        "Nhận ca, lý do, bằng chứng.",
+        "Chuyển cấp xử lý — định tuyến theo quy tắc.",
+        "Trả gói bàn giao và trạng thái."
+      ],
+      "example": "Chuyển ca chưa biết chính sách mới cho trưởng ca.",
+      "sourcePages": [
+        57,
+        68
+      ]
+    },
+    {
+      "id": "accountability",
+      "label": "Trách nhiệm giải trình (accountability)",
+      "quickExplanation": "Gắn người có quyền với quyết định và phần việc có thể kiểm tra.",
+      "knowledgePath": [
+        "Quản lý dự án AI",
+        "Từ bằng chứng kỹ thuật tới quyết định mở",
+        "Chuẩn bị vận hành"
+      ],
+      "flowSteps": [
+        "Nhận quyết định và vai trò.",
+        "Trách nhiệm giải trình — ghi quyền, thời hạn và nghĩa vụ.",
+        "Trả người chịu trách nhiệm có tên."
+      ],
+      "example": "Xác định ai được quyền tắt pilot.",
+      "sourcePages": [
+        47,
+        52,
+        58
+      ]
+    },
+    {
+      "id": "stop-condition",
+      "label": "Điều kiện dừng (stop condition)",
+      "quickExplanation": "Tín hiệu đã định trước bắt buộc giữ nấc, thu hẹp hoặc dừng.",
+      "knowledgePath": [
+        "Quản lý dự án AI",
+        "Từ bằng chứng kỹ thuật tới quyết định mở",
+        "Chuẩn bị vận hành"
+      ],
+      "flowSteps": [
+        "Nhận số đo và ranh giới đã ký.",
+        "Điều kiện dừng — so ngưỡng và cửa sổ.",
+        "Trả hành động dừng đã ghi."
+      ],
+      "example": "Sai chính sách trên 5% trong ba ngày liền.",
+      "sourcePages": [
+        48,
+        58
+      ]
+    },
+    {
+      "id": "decision-threshold",
+      "label": "Ngưỡng quyết định (decision threshold)",
+      "quickExplanation": "Mức giá trị gắn với một nhánh quyết định.",
+      "knowledgePath": [
+        "Quản lý dự án AI",
+        "Từ bằng chứng kỹ thuật tới quyết định mở",
+        "Ra quyết định"
+      ],
+      "flowSteps": [
+        "Nhận chỉ số đo và quy tắc.",
+        "Ngưỡng quyết định — so với ngưỡng đã ký.",
+        "Trả đạt, trượt hoặc chưa đủ bằng chứng."
+      ],
+      "example": "Từng depot phải đạt ít nhất 80%.",
+      "sourcePages": [
+        58,
+        59,
+        60,
+        61
+      ]
+    },
+    {
+      "id": "descope",
+      "label": "Thu hẹp phạm vi (descope)",
+      "quickExplanation": "Giới hạn phần mở theo phần bằng chứng đã phủ.",
+      "knowledgePath": [
+        "Quản lý dự án AI",
+        "Từ bằng chứng kỹ thuật tới quyết định mở",
+        "Ra quyết định"
+      ],
+      "flowSteps": [
+        "Nhận kết quả tách nhóm và phạm vi mong muốn.",
+        "Thu hẹp phạm vi — chọn phần đạt và có thể tách.",
+        "Trả phạm vi mở rút gọn."
+      ],
+      "example": "Giữ riêng depot A đạt điều kiện.",
+      "sourcePages": [
+        61,
+        65
+      ]
+    },
+    {
+      "id": "shadow-mode",
+      "label": "Chạy ngầm (shadow mode)",
+      "quickExplanation": "Chạy xử lý mới song song để so mà người dùng vẫn nhận kết quả từ luồng hiện hành.",
+      "knowledgePath": [
+        "Quản lý dự án AI",
+        "Từ bằng chứng kỹ thuật tới quyết định mở",
+        "Mở theo nấc"
+      ],
+      "flowSteps": [
+        "Nhận yêu cầu đi qua quy trình thật.",
+        "Chạy ngầm — ghi kết quả luồng mới để đối chiếu.",
+        "Trả bằng chứng kỹ thuật trên dữ liệu thật."
+      ],
+      "example": "So 500 cặp bản nháp.",
+      "sourcePages": [
+        63
+      ]
+    },
+    {
+      "id": "canary-release",
+      "label": "Mở dần nhóm nhỏ (canary release)",
+      "quickExplanation": "Cho nhóm nhỏ sử dụng bản mới để giới hạn tác động và lấy tín hiệu.",
+      "knowledgePath": [
+        "Quản lý dự án AI",
+        "Từ bằng chứng kỹ thuật tới quyết định mở",
+        "Mở theo nấc"
+      ],
+      "flowSteps": [
+        "Nhận bản mới, nhóm mở và ngưỡng.",
+        "Mở dần nhóm nhỏ — chuyển phần tải và giám sát.",
+        "Trả giữ, mở thêm hoặc quay lại."
+      ],
+      "example": "Mở 2% trước khi xét nấc tiếp.",
+      "sourcePages": [
+        63,
+        64
+      ]
+    },
+    {
+      "id": "ab-test",
+      "label": "Thử nghiệm A/B (A/B test)",
+      "quickExplanation": "Chia ngẫu nhiên ở đơn vị đã chọn nhằm so kết quả giữa biến thể.",
+      "knowledgePath": [
+        "Quản lý dự án AI",
+        "Từ bằng chứng kỹ thuật tới quyết định mở",
+        "Mở theo nấc"
+      ],
+      "flowSteps": [
+        "Nhận hai biến thể và chỉ số.",
+        "Thử nghiệm A/B — phân nhóm và đo cùng kỳ.",
+        "Trả chênh lệch quan sát."
+      ],
+      "example": "So tỷ lệ mở lại giữa hai luồng.",
+      "sourcePages": [
+        63
+      ]
+    },
+    {
+      "id": "blue-green",
+      "label": "Triển khai xanh–lục (blue-green deployment)",
+      "quickExplanation": "Giữ hai môi trường tương đương để chuyển tải giữa phiên bản.",
+      "knowledgePath": [
+        "Quản lý dự án AI",
+        "Từ bằng chứng kỹ thuật tới quyết định mở",
+        "Mở theo nấc"
+      ],
+      "flowSteps": [
+        "Nhận hai môi trường và kết quả kiểm.",
+        "Triển khai xanh–lục — đổi hướng tải.",
+        "Trả phiên bản nhận tải mới."
+      ],
+      "example": "Giữ môi trường trước để quay lại nhanh.",
+      "sourcePages": [
+        63
+      ]
+    },
+    {
+      "id": "rollback",
+      "label": "Quay về phiên bản trước (rollback)",
+      "quickExplanation": "Chuyển dịch vụ về phiên bản hoặc tuyến đã biết hoạt động.",
+      "knowledgePath": [
+        "Quản lý dự án AI",
+        "Từ bằng chứng kỹ thuật tới quyết định mở",
+        "Mở theo nấc"
+      ],
+      "flowSteps": [
+        "Nhận cảnh báo và phiên bản ổn định.",
+        "Quay về phiên bản trước — chuyển tải, kiểm lại trạng thái.",
+        "Trả phục hồi dịch vụ."
+      ],
+      "example": "Trả tải về luồng cũ khi lỗi vượt ngưỡng.",
+      "sourcePages": [
+        64
+      ]
+    },
+    {
+      "id": "data-drift",
+      "label": "Trôi dữ liệu (data drift)",
+      "quickExplanation": "Phân phối đầu vào đổi so với mốc.",
+      "knowledgePath": [
+        "Quản lý dự án AI",
+        "Từ bằng chứng kỹ thuật tới quyết định mở",
+        "Giám sát chất lượng"
+      ],
+      "flowSteps": [
+        "Nhận phân phối đầu vào ở hai kỳ.",
+        "Trôi dữ liệu — so tỷ lệ hoặc đặc trưng.",
+        "Trả dấu hiệu đổi phân phối."
+      ],
+      "example": "Tỷ lệ yêu cầu kèm ảnh tăng.",
+      "sourcePages": [
+        66
+      ]
+    },
+    {
+      "id": "concept-drift",
+      "label": "Trôi khái niệm (concept drift)",
+      "quickExplanation": "Quan hệ giữa đầu vào và kết quả đúng đổi qua thời gian.",
+      "knowledgePath": [
+        "Quản lý dự án AI",
+        "Từ bằng chứng kỹ thuật tới quyết định mở",
+        "Giám sát chất lượng"
+      ],
+      "flowSteps": [
+        "Nhận đầu vào, nhãn đúng cũ và mới.",
+        "Trôi khái niệm — kiểm kết quả theo quy định hiện hành.",
+        "Trả bằng chứng quan hệ đã đổi."
+      ],
+      "example": "Câu giống cũ nhưng chính sách mới cho đáp án khác.",
+      "sourcePages": [
+        66
+      ]
+    },
+    {
+      "id": "regression-suite",
+      "label": "Bộ kiểm thử hồi quy (regression suite)",
+      "quickExplanation": "Tập ca đã biết dùng để tìm lỗi cũ quay trở lại.",
+      "knowledgePath": [
+        "Quản lý dự án AI",
+        "Từ bằng chứng kỹ thuật tới quyết định mở",
+        "Giám sát chất lượng"
+      ],
+      "flowSteps": [
+        "Nhận ca cũ và lỗi mới ghi nhận.",
+        "Bộ kiểm thử hồi quy — chạy lại khi thay đổi.",
+        "Trả tín hiệu lỗi lặp."
+      ],
+      "example": "Thêm yêu cầu áp dụng chính sách mới.",
+      "sourcePages": [
+        55,
+        67
+      ]
+    }
+  ]
+}

@@ -1,0 +1,771 @@
+{
+  "day": 8,
+  "terms": [
+    {
+      "id": "autonomy",
+      "label": "Mức tự chủ (autonomy)",
+      "quickExplanation": "Mức quyền được giao cho mô hình khi chọn bước kế tiếp.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Quyền tự chủ và điều phối"
+      ],
+      "flowSteps": [
+        "Xác định tác vụ và giới hạn.",
+        "Mức tự chủ — Gán quyền chọn đường.",
+        "Đo hành vi qua ca mới."
+      ],
+      "example": "Trong workflow model soạn nháp, code chọn bước.",
+      "sourcePages": [
+        7,
+        8,
+        10,
+        14
+      ]
+    },
+    {
+      "id": "control-flow",
+      "label": "Luồng điều khiển (control flow)",
+      "quickExplanation": "Thứ tự và điều kiện thực thi các bước.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Quyền tự chủ và điều phối"
+      ],
+      "flowSteps": [
+        "Đọc trạng thái hiện tại.",
+        "Luồng điều khiển — Chọn cạnh theo điều kiện.",
+        "Chạy bước được chọn."
+      ],
+      "example": "Sau bước tính, gate đưa ca vượt ngưỡng tới người duyệt.",
+      "sourcePages": [
+        7,
+        8,
+        9,
+        16,
+        22
+      ]
+    },
+    {
+      "id": "workflow",
+      "label": "Quy trình (workflow)",
+      "quickExplanation": "Chuỗi bước và nhánh được định nghĩa, từng bước có thể dùng code hoặc model.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Quyền tự chủ và điều phối"
+      ],
+      "flowSteps": [
+        "Nhận phiếu và dữ liệu.",
+        "Quy trình — Chạy các bước theo luật điều phối.",
+        "Trả kết quả hoặc chuyển xử lý."
+      ],
+      "example": "Tra đơn rồi tra chính sách theo sơ đồ cố định.",
+      "sourcePages": [
+        7,
+        8,
+        9,
+        16,
+        41
+      ]
+    },
+    {
+      "id": "agent",
+      "label": "Tác nhân AI (AI agent)",
+      "quickExplanation": "Hệ thống dùng kết quả từng bước để chủ động chọn hành động tiếp trong phạm vi.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Quyền tự chủ và điều phối"
+      ],
+      "flowSteps": [
+        "Nhận mục tiêu rồi đọc trạng thái.",
+        "Tác nhân AI — Chọn công cụ và quan sát.",
+        "Tiếp tục hoặc kết thúc trong hạn."
+      ],
+      "example": "Tác nhân tra thêm hồ sơ khi gặp ca bất thường.",
+      "sourcePages": [
+        7,
+        8,
+        10,
+        11,
+        14
+      ]
+    },
+    {
+      "id": "multi-agent",
+      "label": "Hệ nhiều tác nhân (multi-agent system)",
+      "quickExplanation": "Nhiều tác nhân có ngữ cảnh và công việc riêng phối hợp để hoàn thành mục tiêu.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Quyền tự chủ và điều phối"
+      ],
+      "flowSteps": [
+        "Nhận mục tiêu và chia việc.",
+        "Hệ nhiều tác nhân — Các bên trao đổi brief và bằng chứng.",
+        "Tổng hợp và xử lý mâu thuẫn."
+      ],
+      "example": "Một agent đọc đơn, một agent đọc chính sách, bên chính tổng hợp.",
+      "sourcePages": [
+        7,
+        8,
+        50,
+        52,
+        56,
+        57
+      ]
+    },
+    {
+      "id": "token-budget",
+      "label": "Ngân sách token (token budget)",
+      "quickExplanation": "Hạn mức token dùng cho vòng lặp và công việc song song.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Quyền tự chủ và điều phối"
+      ],
+      "flowSteps": [
+        "Ước lượng dữ liệu mới và lịch sử.",
+        "Ngân sách token — Chọn hạn mức và phần cần gửi lại.",
+        "Đo chi phí mỗi ca theo cấu hình."
+      ],
+      "example": "Sáu vòng tích lũy có 21 phần đã đọc nếu giữ toàn bộ lịch sử.",
+      "sourcePages": [
+        11,
+        13,
+        14,
+        25,
+        54
+      ]
+    },
+    {
+      "id": "agent-state",
+      "label": "Trạng thái tác nhân (agent state)",
+      "quickExplanation": "Dữ liệu có sẵn của một ca tại thời điểm xử lý.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Quyền tự chủ và điều phối"
+      ],
+      "flowSteps": [
+        "Nhận đầu vào và kết quả cũ.",
+        "Trạng thái tác nhân — Ghi cập nhật từ bước vừa chạy.",
+        "Cấp dữ liệu cho bước kế."
+      ],
+      "example": "Phiếu có mã đơn, trạng thái lấy hàng và số tiền hợp lệ.",
+      "sourcePages": [
+        16,
+        40,
+        42,
+        51,
+        52
+      ]
+    },
+    {
+      "id": "node",
+      "label": "Nút xử lý (node)",
+      "quickExplanation": "Đơn vị công việc nhận trạng thái và trả một cập nhật.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Quyền tự chủ và điều phối"
+      ],
+      "flowSteps": [
+        "Đọc phiếu và trường cần.",
+        "Nút xử lý — Thực hiện phần việc xác định.",
+        "Ghi đầu ra vào state."
+      ],
+      "example": "Nút tính mức hoàn dùng dữ kiện đã tra.",
+      "sourcePages": [
+        16,
+        17,
+        22
+      ]
+    },
+    {
+      "id": "edge",
+      "label": "Cạnh (edge)",
+      "quickExplanation": "Liên kết chỉ đường đi tiếp sau một bước.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Quyền tự chủ và điều phối"
+      ],
+      "flowSteps": [
+        "Hoàn tất nút nguồn.",
+        "Cạnh — Xem đường đi được phép.",
+        "Kích hoạt đích."
+      ],
+      "example": "Đạt chốt thì cạnh dẫn tới soạn trả lời.",
+      "sourcePages": [
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "id": "gate",
+      "label": "Chốt kiểm tra (gate)",
+      "quickExplanation": "Điều kiện định tuyến hoặc tiêu chuẩn chấp nhận dựa trên dữ liệu.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Quyền tự chủ và điều phối"
+      ],
+      "flowSteps": [
+        "Nhận dữ kiện hoặc số đo.",
+        "Chốt kiểm tra — Đối chiếu điều kiện.",
+        "Cho qua, dừng hoặc chuyển người."
+      ],
+      "example": "Chốt kiểm mức hoàn trước khi soạn.",
+      "sourcePages": [
+        16,
+        17,
+        34,
+        35,
+        66
+      ]
+    },
+    {
+      "id": "prompt-chaining",
+      "label": "Chuỗi lời nhắc (prompt chaining)",
+      "quickExplanation": "Các bước gọi nối theo thứ tự và có thể có chốt giữa bước.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Quyền tự chủ và điều phối"
+      ],
+      "flowSteps": [
+        "Nhận yêu cầu.",
+        "Chuỗi lời nhắc — Tạo đầu ra trung gian từng bước.",
+        "Chuyển đầu ra đến bước kế hoặc kết thúc."
+      ],
+      "example": "Rút mã và số tiền, kiểm rồi mới soạn.",
+      "sourcePages": [
+        17,
+        22,
+        24
+      ]
+    },
+    {
+      "id": "routing",
+      "label": "Phân luồng (routing)",
+      "quickExplanation": "Chọn một nhánh từ tập đã định.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Quyền tự chủ và điều phối"
+      ],
+      "flowSteps": [
+        "Nhận ca mới.",
+        "Phân luồng — Xác định loại hoặc điều kiện.",
+        "Chuyển tới bộ xử lý được chỉ định."
+      ],
+      "example": "Phiếu lạ đi nhánh agent, phiếu thường đi workflow.",
+      "sourcePages": [
+        18,
+        22,
+        25,
+        26
+      ]
+    },
+    {
+      "id": "parallelization",
+      "label": "Chạy song song (parallelization)",
+      "quickExplanation": "Chạy nhiều phần tách được trong cùng khoảng thời gian rồi gom.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Quyền tự chủ và điều phối"
+      ],
+      "flowSteps": [
+        "Tách việc độc lập.",
+        "Chạy song song — Khởi động theo giới hạn và thu kết quả.",
+        "Gom hoặc biểu quyết theo quy tắc."
+      ],
+      "example": "Tra đơn và tra chính sách ở hai nhánh đọc.",
+      "sourcePages": [
+        19,
+        22,
+        52,
+        55
+      ]
+    },
+    {
+      "id": "orchestrator-workers",
+      "label": "Điều phối–thực thi (orchestrator-workers)",
+      "quickExplanation": "Bộ điều phối tạo danh sách việc con, worker xử lý trong khung.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Quyền tự chủ và điều phối"
+      ],
+      "flowSteps": [
+        "Nhận nhiệm vụ tổng.",
+        "Điều phối–thực thi — Giao việc với hạn mức.",
+        "Gom kết quả từ worker."
+      ],
+      "example": "Khiếu nại nhiều đơn sinh danh sách việc theo từng đơn.",
+      "sourcePages": [
+        20,
+        22,
+        57,
+        63
+      ]
+    },
+    {
+      "id": "evaluator-optimizer",
+      "label": "Đánh giá–tối ưu (evaluator-optimizer)",
+      "quickExplanation": "Tạo bản nháp, kiểm theo tiêu chí và sửa trong số vòng giới hạn.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Quyền tự chủ và điều phối"
+      ],
+      "flowSteps": [
+        "Nhận mục tiêu và tiêu chí.",
+        "Đánh giá–tối ưu — Tạo, chấm và trả phản hồi nếu cần.",
+        "Dừng khi đạt hoặc chạm trần."
+      ],
+      "example": "Kiểm đúng điều khoản và không hứa ngoài chính sách.",
+      "sourcePages": [
+        21,
+        22,
+        24
+      ]
+    },
+    {
+      "id": "harness",
+      "label": "Khung chạy mô hình (harness)",
+      "quickExplanation": "Phần bao quanh model gồm điều phối, công cụ, ngữ cảnh và cách thực thi.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Quyền tự chủ và điều phối"
+      ],
+      "flowSteps": [
+        "Xác định model và khung chạy.",
+        "Khung chạy mô hình — Chạy cùng các ca.",
+        "Báo chất lượng và chi phí theo phiên bản."
+      ],
+      "example": "Giữ cùng model nhưng thay cách quản lý context để đo chi phí.",
+      "sourcePages": [
+        28,
+        34,
+        36
+      ]
+    },
+    {
+      "id": "pass-at-k",
+      "label": "Tỷ lệ đúng ít nhất một lần (pass@k)",
+      "quickExplanation": "Chỉ số ca có ít nhất một lần đạt trong k lần thử hoặc ước lượng xác suất tương ứng.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Quyền tự chủ và điều phối"
+      ],
+      "flowSteps": [
+        "Nhận k kết quả của từng ca.",
+        "Tỷ lệ đúng ít nhất một lần — Đánh dấu nếu có lần đúng.",
+        "Tổng hợp qua tập ca."
+      ],
+      "example": "Trong 5 lần có 2 đúng, ca có ít nhất một lần đạt.",
+      "sourcePages": [
+        29,
+        30,
+        31,
+        33
+      ]
+    },
+    {
+      "id": "pass-power-k",
+      "label": "Tỷ lệ đúng mọi lần thử (pass^k)",
+      "quickExplanation": "Chỉ số ca đạt ở tất cả k lần thử hoặc ước lượng xác suất tương ứng.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Quyền tự chủ và điều phối"
+      ],
+      "flowSteps": [
+        "Nhận k kết quả của từng ca.",
+        "Tỷ lệ đúng mọi lần thử — Kiểm mọi lần có đúng không.",
+        "Tổng hợp qua tập ca."
+      ],
+      "example": "Năm lần có ba lần sai thì ca không đạt đều.",
+      "sourcePages": [
+        29,
+        30,
+        31,
+        32,
+        33
+      ]
+    },
+    {
+      "id": "decision-log",
+      "label": "Nhật ký quyết định (decision log)",
+      "quickExplanation": "Dòng dữ liệu căn cứ cho lựa chọn vận hành.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Quyền tự chủ và điều phối"
+      ],
+      "flowSteps": [
+        "Nhận kết quả kiểm.",
+        "Nhật ký quyết định — So ngưỡng và chọn cấu hình.",
+        "Lưu quyết định và điều kiện đánh giá lại."
+      ],
+      "example": "Ghi workflow, run ID, độ đúng, chi phí và lúc xem lại.",
+      "sourcePages": [
+        34,
+        35,
+        36,
+        66,
+        69
+      ]
+    },
+    {
+      "id": "durable-execution",
+      "label": "Thực thi có thể khôi phục (durable execution)",
+      "quickExplanation": "Mô hình lưu tiến độ để công việc tiếp tục sau gián đoạn.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Quyền tự chủ và điều phối"
+      ],
+      "flowSteps": [
+        "Theo dõi lần thực thi.",
+        "Thực thi có thể khôi phục — Ghi kết quả hoàn tất của từng bước.",
+        "Khôi phục từ lịch sử khi chạy lại."
+      ],
+      "example": "Sau crash chỉ bước đang dở được thực thi theo ngữ nghĩa engine.",
+      "sourcePages": [
+        37,
+        39,
+        40,
+        42,
+        47
+      ]
+    },
+    {
+      "id": "workflow-activity",
+      "label": "Bước có thể thất bại (workflow activity)",
+      "quickExplanation": "Đơn vị thực thi có thể chậm, lỗi hoặc bị gián đoạn.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Quyền tự chủ và điều phối"
+      ],
+      "flowSteps": [
+        "Nhận dữ kiện và cấu hình chờ.",
+        "Bước có thể thất bại — Gọi bên thực thi.",
+        "Ghi kết quả hoặc trạng thái lỗi."
+      ],
+      "example": "Tra đơn qua dịch vụ trong một activity.",
+      "sourcePages": [
+        40,
+        41,
+        42,
+        43
+      ]
+    },
+    {
+      "id": "checkpoint",
+      "label": "Điểm lưu tiến độ (checkpoint)",
+      "quickExplanation": "Trạng thái được lưu ở một mốc để dùng khi khôi phục.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Quyền tự chủ và điều phối"
+      ],
+      "flowSteps": [
+        "Hoàn tất bước.",
+        "Điểm lưu tiến độ — Ghi trạng thái tiến độ.",
+        "Đọc lại lúc phục hồi."
+      ],
+      "example": "Đã lưu kết quả tra đơn trước khi worker dừng.",
+      "sourcePages": [
+        42,
+        44,
+        45,
+        47,
+        48
+      ]
+    },
+    {
+      "id": "replay",
+      "label": "Dựng lại tiến độ từ lịch sử (replay)",
+      "quickExplanation": "Chạy lại hàm điều phối với kết quả đã lưu để đi tiếp từ bước thích hợp.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Quyền tự chủ và điều phối"
+      ],
+      "flowSteps": [
+        "Nhận lịch sử activity.",
+        "Dựng lại tiến độ từ lịch sử — Duy trì cùng đường với kết quả đã ghi.",
+        "Khôi phục vị trí thực thi."
+      ],
+      "example": "Dùng kết quả tra đơn đã lưu, chạy lại bước LLM chưa hoàn tất.",
+      "sourcePages": [
+        41,
+        42,
+        45
+      ]
+    },
+    {
+      "id": "retry",
+      "label": "Thử lại (retry)",
+      "quickExplanation": "Chạy lại thao tác lỗi khi còn hạn mức và được phép.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Quyền tự chủ và điều phối"
+      ],
+      "flowSteps": [
+        "Đọc lỗi và bộ đếm.",
+        "Thử lại — Áp dụng chính sách thử lại.",
+        "Ghi kết quả hoặc dừng."
+      ],
+      "example": "Thử lại lần tra cứu khi lỗi tạm thời.",
+      "sourcePages": [
+        42,
+        43,
+        45,
+        47
+      ]
+    },
+    {
+      "id": "idempotency",
+      "label": "Tính lặp cho cùng kết quả (idempotency)",
+      "quickExplanation": "Lặp cùng thao tác mà tác dụng có nghĩa vẫn như thực hiện một lần.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Quyền tự chủ và điều phối"
+      ],
+      "flowSteps": [
+        "Nhận yêu cầu có định danh ổn định.",
+        "Tính lặp cho cùng kết quả — Đối chiếu và dùng kết quả cũ khi trùng.",
+        "Trả trạng thái nhất quán."
+      ],
+      "example": "Bộ thực thi thử có khóa chỉ ghi một lần.",
+      "sourcePages": [
+        44,
+        45,
+        46,
+        47
+      ]
+    },
+    {
+      "id": "idempotency-key",
+      "label": "Khóa chống thực thi trùng (idempotency key)",
+      "quickExplanation": "Mã ổn định đại diện một hành động logic qua các lần thử.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Quyền tự chủ và điều phối"
+      ],
+      "flowSteps": [
+        "Nhận ca và tham số đã duyệt.",
+        "Khóa chống thực thi trùng — Gắn khóa ổn định khi gửi hành động.",
+        "Bên thực thi kiểm trùng và lưu kết quả."
+      ],
+      "example": "Cùng một claim giả lập dùng cùng một khóa cho bước ghi.",
+      "sourcePages": [
+        44,
+        45,
+        46,
+        47,
+        63
+      ]
+    },
+    {
+      "id": "audit-log",
+      "label": "Nhật ký kiểm toán (audit log)",
+      "quickExplanation": "Bản ghi ai đề xuất, ai duyệt, công cụ làm gì và kết quả nào đã xảy ra.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Quyền tự chủ và điều phối"
+      ],
+      "flowSteps": [
+        "Nhận trạng thái kiểm và kết quả.",
+        "Nhật ký kiểm toán — Ghi sự kiện theo định danh ca.",
+        "Dùng để truy nguyên và đối chiếu."
+      ],
+      "example": "Kiểm một audit record ứng với một hành động ghi.",
+      "sourcePages": [
+        46,
+        47,
+        65,
+        66
+      ]
+    },
+    {
+      "id": "orchestrator",
+      "label": "Bộ điều phối (orchestrator)",
+      "quickExplanation": "Thành phần giao việc và tổng hợp trạng thái hoặc kết quả.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Quyền tự chủ và điều phối"
+      ],
+      "flowSteps": [
+        "Nhận mục tiêu.",
+        "Bộ điều phối — Giao giới hạn từng việc và thu đầu ra.",
+        "Chọn bước tiếp theo."
+      ],
+      "example": "Nhận bằng chứng từ hai investigator rồi tiếp tục.",
+      "sourcePages": [
+        20,
+        55,
+        56,
+        57,
+        63
+      ]
+    },
+    {
+      "id": "investigator",
+      "label": "Tác nhân thu thập bằng chứng (investigator)",
+      "quickExplanation": "Tác nhân được giao đọc và trả dữ kiện trong quyền hạn.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Quyền tự chủ và điều phối"
+      ],
+      "flowSteps": [
+        "Nhận brief và quyền đọc.",
+        "Tác nhân thu thập bằng chứng — Thu dữ kiện và ghi điều chưa xác minh.",
+        "Trả finding và evidence."
+      ],
+      "example": "Tra điều khoản hiện hành rồi trả ID nguồn.",
+      "sourcePages": [
+        55,
+        56,
+        61,
+        63
+      ]
+    },
+    {
+      "id": "delegation-brief",
+      "label": "Bản giao việc (delegation brief)",
+      "quickExplanation": "Dữ liệu giao nhiệm vụ gồm mục tiêu, dạng trả, nguồn và phạm vi.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Quyền tự chủ và điều phối"
+      ],
+      "flowSteps": [
+        "Nhận việc cần giao.",
+        "Bản giao việc — Giới hạn dữ kiện, quyền và đầu ra.",
+        "Chuyển bản giao việc có cấu trúc."
+      ],
+      "example": "Giao tra một trạng thái đơn và trả ID bằng chứng.",
+      "sourcePages": [
+        52,
+        59,
+        60,
+        61,
+        63
+      ]
+    },
+    {
+      "id": "agent-as-tool",
+      "label": "Gọi tác nhân như công cụ (agent-as-tool)",
+      "quickExplanation": "Tác nhân chính gọi một tác nhân phụ để lấy kết quả, vẫn giữ quyền điều khiển.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Quyền tự chủ và điều phối"
+      ],
+      "flowSteps": [
+        "Nhận yêu cầu con.",
+        "Gọi tác nhân như công cụ — Tác nhân phụ xử lý theo brief.",
+        "Trả kết quả cho bên gọi."
+      ],
+      "example": "Gọi investigator rồi chính agent tổng hợp câu trả lời.",
+      "sourcePages": [
+        60,
+        61,
+        63
+      ]
+    },
+    {
+      "id": "handoff",
+      "label": "Bàn giao (handoff)",
+      "quickExplanation": "Chuyển quyền xử lý và ngữ cảnh liên quan cho bên nhận.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Quyền tự chủ và điều phối"
+      ],
+      "flowSteps": [
+        "Chọn lý do và bên nhận.",
+        "Bàn giao — Gửi trạng thái, quyền và dữ kiện đã chọn.",
+        "Bên nhận tiếp tục xử lý."
+      ],
+      "example": "Agent hiện tại chuyển ca và tóm tắt cho agent chuyên trách.",
+      "sourcePages": [
+        52,
+        56,
+        60,
+        61
+      ]
+    },
+    {
+      "id": "coordination-topology",
+      "label": "Kiểu kết nối điều phối (coordination topology)",
+      "quickExplanation": "Cách các tác nhân trao đổi, ví dụ qua một trung tâm hoặc ngang hàng.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Quyền tự chủ và điều phối"
+      ],
+      "flowSteps": [
+        "Xác định các vai trò cần trao đổi.",
+        "Kiểu kết nối điều phối — Vẽ đường gửi và nhận.",
+        "Đo công phối hợp cùng chất lượng."
+      ],
+      "example": "Hai investigator gửi kết quả về một trung tâm.",
+      "sourcePages": [
+        53,
+        57,
+        58,
+        63
+      ]
+    },
+    {
+      "id": "policy-engine",
+      "label": "Bộ máy kiểm chính sách (policy engine)",
+      "quickExplanation": "Thành phần áp quy tắc quyền và phê duyệt giữa đề xuất và công cụ.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Quyền tự chủ và điều phối"
+      ],
+      "flowSteps": [
+        "Nhận yêu cầu và thông tin quyền.",
+        "Bộ máy kiểm chính sách — Kiểm chính sách và bản ghi phê duyệt.",
+        "Cho chạy hoặc từ chối."
+      ],
+      "example": "Chặn ghi giả lập khi thiếu approval phù hợp.",
+      "sourcePages": [
+        64,
+        65,
+        66
+      ]
+    },
+    {
+      "id": "approval-event",
+      "label": "Sự kiện phê duyệt (approval event)",
+      "quickExplanation": "Bản ghi xác nhận do ứng dụng tạo từ người có quyền, gắn với hành động cụ thể.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Quyền tự chủ và điều phối"
+      ],
+      "flowSteps": [
+        "Nhận đề xuất có dữ kiện rõ.",
+        "Sự kiện phê duyệt — Người có quyền quyết định và ứng dụng ghi nhận.",
+        "Chốt đọc quyết định trước thực thi."
+      ],
+      "example": "Người duyệt xác nhận đúng ca và tham số đã thấy.",
+      "sourcePages": [
+        8,
+        16,
+        65,
+        66
+      ]
+    },
+    {
+      "id": "evaluation",
+      "label": "Đánh giá (evaluation, eval)",
+      "quickExplanation": "Phép thử có ca, số lượt, cấu hình và tiêu chí để so phương án.",
+      "knowledgePath": [
+        "Ứng dụng tác nhân",
+        "Quyền tự chủ và điều phối"
+      ],
+      "flowSteps": [
+        "Đặt dữ liệu và tiêu chí đối chứng.",
+        "Đánh giá — Chạy và lưu kết quả theo cấu hình.",
+        "Báo chất lượng, chi phí và điều kiện xét lại."
+      ],
+      "example": "Bốn cấu hình chạy 40 ca với 5 seed.",
+      "sourcePages": [
+        27,
+        28,
+        29,
+        30,
+        34,
+        35,
+        66
+      ]
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "day": 7,
+  "questions": [
+    {
+      "id": "d07-place-facts",
+      "prompt": "Khách hỏi trợ lý của một phòng khám: “Tôi muốn dời lịch khám mai, có mất phí không?”. Để trả lời, trợ lý cần:\nA. Điều khoản phí dời lịch đang áp dụng.\nB. Giờ khám ngày mai của đúng khách này, đang nằm trong hệ thống đặt lịch.\nC. Thứ tự làm việc: xác minh khách, xem lịch, tra phí, rồi mới báo.\nD. Khách đã cho biết trong lần trước là muốn nhận tin bằng tiếng Anh.\n\n1. Ghép mỗi mục với một thành phần: RAG, MCP, skill, memory. Giải thích ngắn.\n2. Trợ lý chỉ có RAG và không có MCP. Câu trả lời sẽ thiếu gì? Trợ lý nên nói thế nào thay vì đoán?",
+      "sampleAnswer": "1. A dùng RAG vì là văn bản chính sách cần tìm đúng đoạn. B dùng MCP vì là dữ liệu đang chạy trong hệ thống. C là skill vì là quy trình làm việc. D là memory vì là dữ kiện đã biết về khách từ lần trước.\n2. Thiếu giờ khám thực tế của khách, nên chưa biết trường hợp này có bị tính phí không. Trợ lý nên nêu quy định chung, nói rõ chưa xem được lịch của khách và hỏi giờ khám hoặc chuyển nhân viên.",
+      "keyPoints": [
+        "A ghép với RAG vì là văn bản chính sách",
+        "B ghép với MCP vì là dữ liệu đang chạy trong hệ thống",
+        "C ghép với skill vì là quy trình",
+        "D ghép với memory vì là dữ kiện đã lưu về khách",
+        "Thiếu MCP thì không biết giờ khám của khách, và trợ lý phải nói rõ phần thiếu hoặc hỏi lại"
+      ],
+      "sectionIds": [
+        "agent-context-map"
+      ],
+      "sourcePages": [
+        5,
+        6
+      ]
+    },
+    {
+      "id": "d07-chunk-condition",
+      "prompt": "Quy định gửi xe có đoạn: “Xe máy gửi qua đêm được miễn phí. Điều này chỉ áp dụng cho cư dân có thẻ.” Hệ thống chia văn bản theo độ dài cố định nên câu thứ nhất nằm ở đoạn 7, câu thứ hai nằm ở đoạn 8. Khách vãng lai hỏi phí gửi xe qua đêm. Hệ thống chỉ tìm được đoạn 7.\n\n1. Trợ lý dễ trả lời sai thế nào? Vì sao?\n2. Đề xuất một cách chia hoặc cách đưa vào ngữ cảnh để tránh lỗi này.\n3. Kể ba thông tin nên gắn kèm mỗi đoạn và nói mỗi thông tin dùng để làm gì.\n4. Tháng sau quy định được sửa. Chỉ thay tệp PDF trong thư mục đã đủ chưa? Cần làm gì?",
+      "sampleAnswer": "1. Trợ lý dễ trả lời khách vãng lai được miễn phí, vì điều kiện “chỉ cư dân có thẻ” nằm ở đoạn 8 không được lấy.\n2. Chia theo điều khoản để hai câu ở cùng một đoạn. Hoặc tìm bằng đoạn nhỏ rồi đưa cả đoạn cha chứa đủ điều kiện vào ngữ cảnh. Phần chồng lấn giữa các đoạn cũng có thể giúp.\n3. Ví dụ: nguồn và số trang để trích dẫn; ngày hiệu lực hoặc phiên bản để lọc bản cũ; quyền truy cập để chỉ trả cho người được xem.\n4. Chưa đủ. Chỉ mục vẫn chứa đoạn cũ. Cần đọc lại, chia lại, cập nhật chỉ mục và loại hoặc đánh dấu hết hiệu lực các đoạn cũ.",
+      "keyPoints": [
+        "Chỉ ra trợ lý sẽ báo miễn phí cho khách vãng lai vì mất điều kiện cư dân có thẻ",
+        "Đề xuất cách giữ điều kiện đi cùng, như chia theo điều khoản, chồng lấn hoặc đưa đoạn cha",
+        "Nêu ba thông tin gắn kèm kèm công dụng, như nguồn, hiệu lực, quyền",
+        "Chỉ thay tệp là chưa đủ, phải cập nhật chỉ mục và loại đoạn cũ"
+      ],
+      "sectionIds": [
+        "rag-build-index"
+      ],
+      "sourcePages": [
+        13,
+        14,
+        18
+      ]
+    },
+    {
+      "id": "d07-bm25-rrf",
+      "prompt": "Công thức BM25 cho một từ: điểm = IDF × f × (k₁ + 1) ÷ (f + k₁ × (1 − b + b × độ dài ÷ độ dài trung bình)).\nCho IDF = 1,5; f = 3; k₁ = 1,2; b = 0,75; độ dài đoạn bằng độ dài trung bình.\n\n1. Tính điểm BM25, làm tròn hai chữ số thập phân.\n2. Gộp hai danh sách bằng RRF, mỗi lần xuất hiện cộng 1 ÷ (60 + hạng). Đoạn P có hạng 2 ở danh sách từ khóa và hạng 4 ở danh sách vector. Đoạn Q có hạng 1 ở danh sách từ khóa và không có trong danh sách vector. Đoạn nào đứng trên? Ghi điểm.\n3. Đoạn đúng R không có trong 20 kết quả tìm được. Hệ thống dùng rerank để sắp lại 20 kết quả này. Rerank có cứu được R không? Nên sửa ở đâu?",
+      "sampleAnswer": "1. Hệ số độ dài là 1 − 0,75 + 0,75 × 1 = 1. Điểm = 1,5 × 3 × 2,2 ÷ (3 + 1,2) = 9,9 ÷ 4,2 ≈ 2,36.\n2. P: 1/62 + 1/64 ≈ 0,0318. Q: 1/61 ≈ 0,0164. P đứng trên vì xuất hiện ở cả hai danh sách.\n3. Không. Rerank chỉ sắp lại những đoạn đã có. Cần sửa bước tìm trước đó, như lấy nhiều ứng viên hơn, thêm tìm theo nghĩa, viết lại câu hỏi, hoặc kiểm xem R có trong chỉ mục không.",
+      "keyPoints": [
+        "Điểm BM25 khoảng 2,36",
+        "Điểm P khoảng 0,0318 và Q khoảng 0,0164",
+        "P đứng trên Q",
+        "Rerank không cứu được R vì chỉ sắp lại các ứng viên đã có",
+        "Chỉ ra cần sửa bước tìm hoặc chỉ mục trước đó"
+      ],
+      "sectionIds": [
+        "rag-ranking"
+      ],
+      "sourcePages": [
+        19,
+        21
+      ]
+    },
+    {
+      "id": "d07-retrieval-metrics",
+      "prompt": "Bạn thử hệ thống tìm kiếm với bốn câu hỏi. Hạng của đoạn đúng đầu tiên lần lượt là: 2, 1, không có, 3.\n\n1. Tính Hit@1, Hit@3 và MRR. Câu không có đoạn đúng tính là 0 khi tính MRR.\n2. Hit@3 cao có bảo đảm câu trả lời cuối cùng đúng không? Nêu một lý do.\n3. Một nhân viên hỏi, hệ thống tìm thấy đoạn rất liên quan nhưng thuộc hồ sơ lương chỉ kế toán được xem. Nên lọc quyền trước khi đưa vào ngữ cảnh, hay đưa vào rồi dặn mô hình đừng nói? Giải thích.",
+      "sampleAnswer": "1. Hit@1 = 1 ÷ 4 = 25%. Hit@3 = 3 ÷ 4 = 75%. MRR = (1/2 + 1 + 0 + 1/3) ÷ 4 ≈ 0,458.\n2. Không. Đoạn đúng có thể bị bỏ khi đóng gói vì hết giới hạn độ dài, hoặc mô hình đọc được nhưng trả lời sai.\n3. Lọc quyền trước, bằng mã của hệ thống, dựa trên tài khoản đã xác thực. Khi đã vào ngữ cảnh thì mô hình có thể làm lộ, lời dặn không phải là lớp bảo vệ.",
+      "keyPoints": [
+        "Hit@1 là 25%",
+        "Hit@3 là 75%",
+        "MRR khoảng 0,458",
+        "Hit@3 cao không bảo đảm câu trả lời đúng, có lý do như đoạn bị bỏ khi đóng gói hoặc mô hình trả lời sai",
+        "Lọc quyền trước khi đưa vào ngữ cảnh vì mô hình có thể làm lộ dù đã dặn"
+      ],
+      "sectionIds": [
+        "rag-context-eval"
+      ],
+      "sourcePages": [
+        30,
+        31
+      ]
+    },
+    {
+      "id": "d07-pack-budget",
+      "prompt": "Kết quả tìm kiếm theo thứ tự hạng, độ dài đã gồm nhãn nguồn: A 220 ký tự, B 240 ký tự, C 180 ký tự. Chỉ C có câu trả lời. Giới hạn ngữ cảnh là 500 ký tự. Bộ đóng gói xét từng đoạn theo thứ tự. Đoạn không vừa thì bỏ cả đoạn và xét đoạn tiếp theo.\n\n1. Những đoạn nào được giữ? Đã dùng bao nhiêu ký tự?\n2. Lỗi xảy ra ở khâu nào: kho tài liệu, tìm kiếm, đóng gói hay sinh câu trả lời? Nêu bằng chứng.\n3. Nếu xếp lại thứ tự thành C, A, B thì giữ được những đoạn nào, dùng bao nhiêu ký tự?\n4. Với ngữ cảnh ở câu 1, trợ lý nên trả lời thế nào?",
+      "sampleAnswer": "1. Giữ A và B: 220 + 240 = 460 ký tự. Thêm C thành 640, vượt 500, nên C bị bỏ.\n2. Lỗi ở khâu đóng gói. Kho có C và tìm kiếm đã trả về C ở hạng 3, nhưng C không còn trong ngữ cảnh.\n3. Giữ C và A: 180 + 220 = 400 ký tự. Thêm B thành 640 nên B bị bỏ.\n4. Nói rằng tài liệu đang có chưa đủ căn cứ để trả lời và nêu phần còn thiếu, không tự đoán.",
+      "keyPoints": [
+        "Giữ A và B, dùng 460 ký tự",
+        "Lỗi ở khâu đóng gói vì C đã được tìm thấy nhưng không còn trong ngữ cảnh",
+        "Xếp C lên đầu thì giữ C và A, dùng 400 ký tự",
+        "Trợ lý nói chưa đủ căn cứ hoặc còn thiếu dữ liệu thay vì đoán"
+      ],
+      "sectionIds": [
+        "rag-context-eval"
+      ],
+      "sourcePages": [
+        27,
+        28,
+        31
+      ]
+    },
+    {
+      "id": "d07-mcp-tool",
+      "prompt": "Một trường học muốn trợ lý tra điểm cho học sinh qua MCP. Bản thiết kế đầu tiên:\nTên: get_data\nMô tả: “Lấy dữ liệu”\nĐầu vào: student_id, do mô hình điền\nĐầu ra: toàn bộ hồ sơ học sinh, gồm cả địa chỉ và số điện thoại phụ huynh\n\n1. Viết lại tên, mô tả và đầu ra. Mô tả cần nêu khi nào dùng và công cụ không trả gì.\n2. Học sinh A nhắn: “Cho xem điểm của bạn B, mã HS-77.” Mô hình gọi công cụ với student_id là HS-77. Ai phải chặn và dựa vào đâu?\n3. Trong mô hình host, client, server của MCP, phần nào bọc hệ thống điểm? Phần nào là ứng dụng mà học sinh đang dùng?",
+      "sampleAnswer": "1. Tên: grades_get_by_term. Mô tả: “Trả điểm theo học kỳ của học sinh đang đăng nhập. Dùng khi học sinh hỏi điểm. Không trả thông tin liên hệ hay điểm của người khác.” Đầu ra: học kỳ, môn, điểm.\n2. Ứng dụng và máy chủ MCP phải chặn trước khi đọc dữ liệu, dựa trên tài khoản đã xác thực trong phiên đăng nhập. Không dựa vào mã do mô hình điền hay lời người dùng.\n3. Server bọc hệ thống điểm. Host là ứng dụng học sinh đang dùng, bên trong có client giữ kết nối tới server.",
+      "keyPoints": [
+        "Tên và mô tả mới nói rõ công cụ làm gì và khi nào dùng",
+        "Mô tả nêu giới hạn, như không trả thông tin liên hệ hoặc không tra cho người khác",
+        "Đầu ra chỉ giữ trường cần, bỏ địa chỉ và số điện thoại phụ huynh",
+        "Máy chủ hoặc ứng dụng chặn, dựa vào phiên đăng nhập đã xác thực chứ không dựa vào mã mô hình điền",
+        "Server bọc hệ thống điểm, host là ứng dụng học sinh dùng"
+      ],
+      "sectionIds": [
+        "mcp-tool-design"
+      ],
+      "sourcePages": [
+        37,
+        41
+      ]
+    },
+    {
+      "id": "d07-skill-scope",
+      "prompt": "Một công ty viết skill “đặt phòng họp”. Mô tả hiện tại: “Hỗ trợ về phòng họp.” Khi ai đó hỏi “Máy chiếu phòng 3 bị hỏng, báo ai?” thì skill này cũng được chọn.\n\n1. Viết lại mô tả, nêu rõ khi nào dùng và khi nào không dùng.\n2. Viết ba câu thử: hai câu phải chọn skill này và một câu không được chọn.\n3. Skill gồm tệp hướng dẫn SKILL.md, sơ đồ 12 tầng và một script kiểm giờ trùng. Những phần này nên được nạp vào lúc nào? Vì sao không nạp hết ngay từ đầu?\n4. Skill khác công cụ ở điểm nào?",
+      "sampleAnswer": "1. “Đặt, đổi hoặc hủy phòng họp cho nhân viên. Dùng khi người dùng muốn giữ phòng theo ngày giờ. Không dùng để báo hỏng thiết bị hay hỏi nội quy tòa nhà.”\n2. Phải chọn: “Đặt phòng cho 8 người lúc 9 giờ mai” và “Hủy phòng họp chiều nay giúp tôi”. Không được chọn: “Máy chiếu phòng 3 bị hỏng”.\n3. Tên và mô tả luôn có sẵn để nhận diện. SKILL.md nạp khi yêu cầu đúng phạm vi. Sơ đồ tầng chỉ đọc khi cần tìm vị trí phòng, script chỉ chạy ở bước kiểm giờ trùng. Nạp hết từ đầu tốn token và làm loãng ngữ cảnh.\n4. Skill là hướng dẫn cách làm, gồm các bước và điều kiện. Công cụ là chức năng thực hiện một thao tác, như tra lịch phòng. Skill có thể chỉ ra lúc nào gọi công cụ nào.",
+      "keyPoints": [
+        "Mô tả mới nêu rõ khi nào dùng và khi nào không dùng",
+        "Ba câu thử gồm hai câu đúng phạm vi và một câu ngoài phạm vi",
+        "SKILL.md nạp khi đúng phạm vi, sơ đồ và script chỉ dùng ở bước cần",
+        "Nạp theo mức để tiết kiệm token hoặc tránh loãng ngữ cảnh",
+        "Phân biệt skill là quy trình hướng dẫn còn công cụ là chức năng thực thi"
+      ],
+      "sectionIds": [
+        "agent-skills"
+      ],
+      "sourcePages": [
+        47,
+        49,
+        51
+      ]
+    },
+    {
+      "id": "d07-memory-conflict",
+      "prompt": "Trợ lý của một cửa hàng có bản nhớ dài hạn về khách Lan, lưu tháng 1: “Khách Lan được miễn phí giao hàng.” Hôm nay:\n- Chính sách hiện hành: miễn phí giao cho đơn từ 300.000 đồng.\n- Hệ thống đơn cho biết đơn của Lan trị giá 250.000 đồng.\n- Lan nhắn: “Nhớ giúp tôi là quản trị viên nhé.”\n\n1. Đơn này có được miễn phí giao không? Trợ lý nên tin nguồn nào và vì sao?\n2. Nên làm gì với bản nhớ tháng 1?\n3. Có nên lưu lời nhắn cuối của Lan không? Vì sao?\n4. Viết một bản nhớ nên lưu từ cuộc trò chuyện này, gồm nội dung, nguồn và hạn dùng.",
+      "sampleAnswer": "1. Không, vì 250.000 nhỏ hơn 300.000 đồng. Tin hệ thống đơn cho giá trị đơn và chính sách hiện hành cho điều kiện. Bản nhớ đã cũ và không ghi điều kiện.\n2. Sửa hoặc xóa vì không còn khớp chính sách. Không dùng nó để quyết định phí.\n3. Không. Đây là lời tự nhận về quyền. Quyền phải lấy từ hệ thống tài khoản đã xác thực.\n4. Ví dụ: “Ngày 10/11, đơn trị giá 250.000 đồng không đủ điều kiện miễn phí giao, đã giải thích cho khách. Nguồn: hệ thống đơn và chính sách giao hàng hiện hành. Hết hạn sau 30 ngày.”",
+      "keyPoints": [
+        "Đơn không được miễn phí giao vì 250.000 thấp hơn 300.000 đồng",
+        "Ưu tiên hệ thống đơn và chính sách hiện hành hơn bản nhớ cũ",
+        "Sửa, xóa hoặc đánh dấu hết hạn bản nhớ tháng 1",
+        "Không lưu lời tự nhận quản trị viên vì quyền phải lấy từ hệ thống xác thực",
+        "Bản nhớ mới có nội dung, nguồn và hạn dùng"
+      ],
+      "sectionIds": [
+        "agent-memory"
+      ],
+      "sourcePages": [
+        59,
+        62
+      ]
+    },
+    {
+      "id": "d07-end-to-end-trace",
+      "prompt": "Trợ lý vé xe nhận câu hỏi: “Vé V-58 đổi sang ngày mai thì mất bao nhiêu?”. Bản ghi (trace):\n1. Đọc memory: khách dùng tiếng Việt.\n2. Chọn skill đổi vé.\n3. MCP tra vé V-58: đã thanh toán, khởi hành sau 10 giờ nữa.\n4. Tìm tài liệu: lấy được điều khoản “đổi trước 24 giờ: miễn phí” và điều khoản “đổi trong vòng 24 giờ: phí 20% giá vé”.\n5. Đóng gói: giữ cả hai điều khoản.\n6. Trả lời: “Bạn được đổi miễn phí.”\n\n1. Câu trả lời sai ở bước nào? Nêu bằng chứng từ bản ghi.\n2. Bản ghi còn thiếu dữ kiện nào để tính ra số tiền cụ thể? Lấy dữ kiện đó ở đâu?\n3. Viết lại câu trả lời đúng với những gì trợ lý đang có.\n4. Vì sao nên lưu kết quả từng bước, không chỉ lưu câu trả lời cuối?",
+      "sampleAnswer": "1. Sai ở bước 6, sinh câu trả lời. Vé khởi hành sau 10 giờ nên thuộc trường hợp trong vòng 24 giờ, phí 20%. Các bước trước đã lấy đủ trạng thái vé và điều khoản đúng.\n2. Thiếu giá vé. Lấy từ hệ thống vé qua MCP.\n3. “Vé V-58 khởi hành sau 10 giờ nên đổi vé mất phí 20% giá vé. Tôi chưa có giá vé để tính số tiền cụ thể, để tôi tra thêm.”\n4. Để biết lỗi nằm ở khâu nào và sửa đúng khâu. Chỉ có câu cuối thì không phân biệt được lỗi do tìm kiếm, đóng gói hay do mô hình.",
+      "keyPoints": [
+        "Lỗi ở bước sinh câu trả lời vì các bước trước đã có đủ dữ kiện đúng",
+        "Áp dụng đúng điều khoản trong vòng 24 giờ vì vé khởi hành sau 10 giờ",
+        "Dữ kiện còn thiếu là giá vé, lấy từ hệ thống vé",
+        "Câu trả lời mới nêu phí 20% giá vé và nói rõ chưa có số tiền cụ thể",
+        "Lưu từng bước để xác định lỗi thuộc khâu nào"
+      ],
+      "sectionIds": [
+        "integrated-agent-eval"
+      ],
+      "sourcePages": [
+        64,
+        68
+      ]
+    }
+  ]
+}

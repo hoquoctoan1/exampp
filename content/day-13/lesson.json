@@ -1,0 +1,315 @@
+{
+  "day": 13,
+  "title": "Kinh tế triển khai và thiết kế pilot",
+  "sourcePdf": "materials/phase1-k5-day13-slides.pdf",
+  "overview": "Bảng tháng 10 của LogiX-VN có chi phí mô hình, công cụ, các lần chạy thêm, người xem lại và làm lại. Định nghĩa thành công ở trang 11 là vé đã đóng, không được mở lại trong bảy ngày và không hoàn sai. Tăng từ 60% lên 64% trong phép so trước–sau gợi ý nên kiểm tiếp. Pilot có đối chứng giúp xem tác động so với quy trình cũ trong cùng thời gian.",
+  "objectives": [
+    "Tính chi phí trên mỗi việc thành công từ nhật ký.",
+    "So chi phí retry đồng đều và phân khúc khó.",
+    "So tổng chi phí với cách cũ và cách tính phí của nhà cung cấp.",
+    "Lập bảng ba tầng và đặt chỉ số an toàn.",
+    "Phân loại lỗi và chỉ định cách khắc phục.",
+    "Viết phiếu pilot có đối chứng, thời hạn và điều kiện dừng."
+  ],
+  "sections": [
+    {
+      "id": "cost-per-success",
+      "title": "Tính giá của một việc đã hoàn tất đúng",
+      "sourcePages": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        24,
+        61
+      ],
+      "termIds": [
+        "cost-per-success",
+        "trace",
+        "outcome",
+        "rework"
+      ],
+      "blocks": [
+        {
+          "id": "cost-per-success-situation",
+          "type": "paragraph",
+          "text": "Bảng tháng 10 của LogiX-VN có chi phí mô hình, công cụ, các lần chạy thêm, người xem lại và làm lại. Định nghĩa thành công ở trang 11 là vé đã đóng, không được mở lại trong bảy ngày và không hoàn sai."
+        },
+        {
+          "id": "cost-per-success-flow",
+          "type": "flow",
+          "text": "Đầu vào là chi phí theo mọi lần thử và kết quả từng việc. Đầu ra là chi phí trên một việc thành công.",
+          "steps": [
+            "Gộp token và công cụ của mọi lần chạy. Nếu tổng theo lần chạy đã có retry thì giữ retry là nhãn phân tích, tránh đếm hai lần.",
+            "Cộng chi phí xem và làm lại. Dùng định nghĩa đạt đã chốt và đếm việc đạt theo ID, sau cửa sổ quan sát.",
+            "Chia tổng tiền cho số việc đạt. Nếu số đạt bằng 0, báo chi phí và 0 việc đạt, tỷ số không xác định."
+          ]
+        },
+        {
+          "id": "cost-per-success-example",
+          "type": "workedExample",
+          "text": "Tính lại ví dụ gốc ở trang 12.",
+          "steps": [
+            "45.000 × 1,2 × 300 = 16,2 triệu đồng. Xem lại 15% × 45.000 × 5 × 2.000 = 67,5 triệu. Làm lại 3% × 45.000 × 15 × 2.000 = 40,5 triệu.",
+            "Tổng 124,2 triệu. 70% × 45.000 = 31.500 việc đạt. 124.200.000 ÷ 31.500 ≈ 3.943 đồng, slide làm tròn khoảng 3.940 đồng.",
+            "Hơn 85% là phần xem và làm lại. Tách rõ đơn vị đồng trên mọi yêu cầu với đồng trên việc đạt."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "retry-economics",
+      "title": "Chi phí chạy lại phụ thuộc ca nào còn sai",
+      "sourcePages": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        61,
+        62
+      ],
+      "termIds": [
+        "retry",
+        "pass-at-k",
+        "pass-power-k",
+        "routing",
+        "sensitivity-analysis"
+      ],
+      "blocks": [
+        {
+          "id": "retry-economics-situation",
+          "type": "paragraph",
+          "text": "Nếu mọi ca có xác suất đúng 80% mỗi lần và các lần thử độc lập, thử lại tăng số việc thành công. Với nhiều phân khúc, các ca còn lại sau vòng đầu thường tập trung ở nhóm khó."
+        },
+        {
+          "id": "retry-economics-flow",
+          "type": "flow",
+          "text": "Đầu vào là số ca từng nhóm, xác suất mỗi lượt, số lượt tối đa và chi phí mỗi lượt. Đầu ra là kỳ vọng số lượt, số việc đúng và tỷ số.",
+          "steps": [
+            "Từng nhóm n và p có n ca ở vòng 1, n(1−p) ở vòng 2, n(1−p)² ở vòng 3. Từng vòng nhân số ca còn lại với p để tính số đúng thêm.",
+            "Cộng số lượt và số đúng của các nhóm rồi chia. Với các lần độc lập cùng xác suất, xác suất có ít nhất một lần đúng là 1−(1−p)^k, xác suất đúng cả k lần là p^k.",
+            "Kiểm giả định trên trace thật; nếu thiếu căn cứ, dùng bảng độ nhạy hoặc thử định tuyến ca khó cho người."
+          ]
+        },
+        {
+          "id": "retry-economics-example",
+          "type": "workedExample",
+          "text": "Tính lại trang 14–15.",
+          "steps": [
+            "Đồng đều 100 ca thì có 100 + 20 + 4 = 124 lượt. Đúng kỳ vọng 80 + 16 + 3,2 = 99,2, tỷ số 1,25 lượt/việc đạt.",
+            "Với 85 ca có p=0,92 và 15 ca có p=0,12, tính từ hàng số gốc được khoảng 132,16 lượt và 89,73 việc đúng, xấp xỉ 1,47 lượt/việc đạt.",
+            "Số việc phân số là kỳ vọng. So hai tỷ số và giải thích vì sao định tuyến từ đầu có thể giảm làm lại."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "business-case",
+      "title": "So tổng chi phí với cách đang làm",
+      "sourcePages": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        59,
+        65
+      ],
+      "termIds": [
+        "baseline",
+        "build-vs-buy",
+        "pricing-model",
+        "sensitivity-analysis"
+      ],
+      "blocks": [
+        {
+          "id": "business-case-situation",
+          "type": "paragraph",
+          "text": "Giá hóa đơn token là một phần của phương án có trợ lý. Khi mua dịch vụ theo kết quả, điều khoản tính phí cần có cùng định nghĩa hoàn tất mà bạn dùng để theo dõi giá trị."
+        },
+        {
+          "id": "business-case-flow",
+          "type": "flow",
+          "text": "Đầu vào là cùng khối lượng công việc, đường cơ sở, chi phí trả cho trợ lý, phần người làm và vận hành cố định. Đầu ra là chênh chi phí và giả định quan trọng.",
+          "steps": [
+            "So cùng 45.000 yêu cầu và cùng thước đo chất lượng.",
+            "Thêm chi phí xử lý phần trợ lý không hoàn tất và chi phí vận hành. Khi phân tích độ nhạy, đổi từng giả định và giữ các số còn lại.",
+            "Khi so tự làm với mua, xét khả năng tích hợp, dữ liệu, hỗ trợ, điều kiện chuyển nhà cung cấp và cách tính theo ghế, lượng dùng hoặc kết quả."
+          ]
+        },
+        {
+          "id": "business-case-example",
+          "type": "workedExample",
+          "text": "Tính lại trang 24 rồi làm ví dụ bổ sung từ trang 26–29.",
+          "steps": [
+            "Cách cũ là 45.000 × 12.000 = 540 triệu đồng. Cách dùng trợ lý là 124,2 + 162 + 40 = 326,2 triệu. Chênh 213,8 triệu, khoảng 39,6%.",
+            "Nếu chi phí xem lại tăng thêm 10 triệu và mọi thứ khác giữ nguyên, chênh còn 203,8 triệu.",
+            "Ghi cách xử lý một vé nhà cung cấp tính đã giải quyết nhưng khách mở lại sau ba ngày."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "success-metrics",
+      "title": "Đo dùng thật, kết quả công việc và giá trị",
+      "sourcePages": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "termIds": [
+        "adoption",
+        "primary-metric",
+        "safety-metric",
+        "baseline"
+      ],
+      "blocks": [
+        {
+          "id": "success-metrics-situation",
+          "type": "paragraph",
+          "text": "Trang 31 đi từ nhân viên dùng → kết quả công việc → lợi ích tổ chức. Ba tầng liên quan nhưng trả lời khác nhau. Dữ liệu an toàn đi cùng cả ba tầng."
+        },
+        {
+          "id": "success-metrics-flow",
+          "type": "flow",
+          "text": "Đầu vào là nhật ký sử dụng, dữ liệu ticket, chi phí và mẫu kiểm. Đầu ra là bảng chỉ số có nguồn, mẫu số, yêu cầu an toàn và mốc.",
+          "steps": [
+            "Đo người còn dùng và tỷ lệ chấp nhận gợi ý. Đo thời gian và tỷ lệ xử lý đạt bằng nhật ký ticket.",
+            "Đo chi phí trên yêu cầu và khiếu nại. Gắn hoàn tiền sai với dữ liệu mẫu được kiểm.",
+            "Chọn trước một chỉ số chính cho pilot để kết quả ra quyết định có thể đối chiếu."
+          ]
+        },
+        {
+          "id": "success-metrics-example",
+          "type": "workedExample",
+          "text": "Tính lại trang 38–39.",
+          "steps": [
+            "Chỉ số chính tăng 60% lên 64%, tức 4 điểm phần trăm, còn thấp hơn mục tiêu 65% một điểm.",
+            "Mức dùng 68% chưa đạt ≥70%, nhưng giữ nguyên gợi ý 62% đạt ≥60%.",
+            "Hoàn tiền sai 0,6% trong bảng dưới ngưỡng 1%. Xem riêng từng tầng và dùng đối chứng trước khi quy phần tăng cho công cụ."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "error-operations",
+      "title": "Gắn nhãn lỗi để sửa đúng chỗ",
+      "sourcePages": [
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "termIds": [
+        "failure-taxonomy",
+        "silent-error",
+        "inter-annotator-agreement",
+        "trace"
+      ],
+      "blocks": [
+        {
+          "id": "error-operations-situation",
+          "type": "paragraph",
+          "text": "Trang 44 phân biệt sai đầu vào từ người dùng, hệ thống làm sai, chênh ngữ cảnh, giới hạn phạm vi và lỗi ngầm. Mỗi nhãn cần hướng phát hiện, sửa và chủ sở hữu."
+        },
+        {
+          "id": "error-operations-flow",
+          "type": "flow",
+          "text": "Đầu vào là trace và quy tắc phân loại. Đầu ra là nhãn, tác vụ xử lý và số đồng thuận.",
+          "steps": [
+            "Hai người gắn nhãn độc lập. So theo ID và xác định ca bất đồng.",
+            "Tỷ lệ trùng thô bằng số ca cùng nhãn chia số ca cùng gắn. Ngưỡng 80% là quy ước bài. Xem ca hiếm và so định nghĩa nhãn.",
+            "Nối nhãn với cách sửa. Dùng lấy mẫu để lộ lỗi ngầm khi cả hệ thống lẫn khách chưa báo."
+          ]
+        },
+        {
+          "id": "error-operations-example",
+          "type": "workedExample",
+          "text": "Ví dụ bổ sung từ trang 44–46.",
+          "steps": [
+            "Hai người thống nhất 8/10 trace, đạt 80% theo quy ước. Một ca khách chưa phát hiện hoàn thiếu cần được kiểm tra nhãn lỗi ngầm.",
+            "Ghi nhóm kiểm soát chất lượng là người mở kiểm mẫu, và trưởng ca tiếp nhận xử lý nếu đã tác động tới khách."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pilot-plan",
+      "title": "Thiết kế phép thử trước khi mở rộng",
+      "sourcePages": [
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        62,
+        63,
+        64,
+        65
+      ],
+      "termIds": [
+        "pilot",
+        "control-group",
+        "randomization",
+        "sample-size",
+        "stop-condition"
+      ],
+      "blocks": [
+        {
+          "id": "pilot-plan-situation",
+          "type": "paragraph",
+          "text": "Tăng từ 60% lên 64% trong phép so trước–sau gợi ý nên kiểm tiếp. Pilot có đối chứng giúp xem tác động so với quy trình cũ trong cùng thời gian."
+        },
+        {
+          "id": "pilot-plan-flow",
+          "type": "flow",
+          "text": "Đầu vào là phạm vi đủ điều kiện, chỉ số chính, mức chênh muốn đo, cỡ mẫu, ngưỡng dừng. Đầu ra là phiếu pilot có quy tắc phân nhóm và thời hạn.",
+          "steps": [
+            "Trang 52 chia ngẫu nhiên đơn hoàn phí dưới 2 triệu ở sáu depot cho trợ lý và cách cũ. Chốt đơn vị chia, tránh để một yêu cầu đổi nhóm giữa quá trình.",
+            "Trang 54 nêu khoảng 1.500 yêu cầu/nhóm cho ví dụ tăng 60% lên 65%. Cỡ mẫu cụ thể phụ thuộc giả định thống kê và cách chia. Đợi đủ cửa sổ bảy ngày để quan sát mở lại.",
+            "Trang 55 mở 10% → 25% → 50% theo các nấc an toàn, mỗi nấc có kiểm. Trước khi chạy, ghi giai đoạn nào đưa vào phân tích chính và người quyết vào ngày đã định."
+          ]
+        },
+        {
+          "id": "pilot-plan-example",
+          "type": "workedExample",
+          "text": "Ví dụ bổ sung từ trang 52–57.",
+          "steps": [
+            "Phân tích giả lập cùng thời gian với 1.500 việc từng nhóm. Cách cũ có 900 đạt, trợ lý 975 đạt. Chênh 975/1.500 − 900/1.500 = 5 điểm phần trăm.",
+            "Ghi rõ đây là chênh lệch quan sát, cần xét độ bất định và ngưỡng đã ký trước khi mở rộng.",
+            "Nếu tỷ lệ hoàn sai vượt 1% hai ngày liên tiếp, quyền dừng thuộc trưởng ca. Báo tại mốc quyết định cùng kết quả an toàn và điều kiện đo."
+          ]
+        }
+      ]
+    }
+  ]
+}

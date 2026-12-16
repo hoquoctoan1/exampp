@@ -1,0 +1,21 @@
+# Ngày 5 — Thiết kế sản phẩm AI cho sự không chắc chắn
+
+- **Nguồn** · `day05-lecture-slides-batch03.pdf`, 39 trang, dẫn theo trình đọc PDF. Trang bìa xác nhận Day 05 và ghi Batch 02. Tên tệp có hậu tố batch03.
+- **Vấn đề trung tâm** · Một demo trả lời đúng một lần. Làm sao quyết định ai cần sản phẩm, việc nào giao AI, và người dùng xử lý ra sao khi AI sai?
+- **Tiên quyết** · Đã vẽ workflow, so Rule với Agent và đọc kết quả đánh giá (eval) ở Ngày 2–4. Chẩn đoán · Nếu bộ lọc thư báo rất ít lỗi nhưng đẩy một thư quan trọng vào spam, bạn muốn đo và cho người dùng sửa gì?
+- **Thứ tự** · Nhận diện bất định → phân quyền theo tác vụ → định nghĩa lỗi và phép đo → thiết kế đường phục hồi và đưa vào đặc tả → thu bằng chứng rồi chọn phần tối thiểu cần dựng.
+
+| ID mục | Trang PDF | Sau mục này Toản tự làm được gì? | Điểm dễ mắc | Cách dạy và minh họa | Bằng chứng đã hiểu |
+| --- | --- | --- | --- | --- | --- |
+| `product-uncertainty` | 2–11 | Nhận diện ba lớp bất định và vẽ đường xử lý lỗi. | Coi một demo thành công là đủ hoặc quy mọi thay đổi hành vi cho mã ứng dụng. | Theo mũi tên trang 2, 9 và 11. **Minh họa bổ sung** · Dùng phiếu hỏi deadline với chính sách cũ để thử phát hiện, chuyển tuyến, phục hồi và ghi tín hiệu. | Xác định dữ kiện nào thay đổi, luồng nào xử lý lỗi, sự kiện nào cần lưu. |
+| `automation-and-human` | 12–16 | Chia workflow và đặt quyền quyết định, trách nhiệm người duyệt. | Gán cùng mức tự động hóa cho cả sản phẩm hoặc coi các mốc trang 15 là chuẩn chung. | Tách FAQ, gỡ lỗi, chấm theo rubric và phân luồng. Đọc thang quyền ở trang 15; gắn vai trò reviewer, decider, trainer, rescuer ở trang 16. | Nêu một bước được làm tự động, một bước chỉ gợi ý và đầu ra của bước duyệt. |
+| `product-requirement-eval` | 17–25 | Viết yêu cầu có ngưỡng và tính precision/recall với một lớp dương rõ. | Nhầm mẫu số, nhầm accuracy với độ tin cậy từng dự đoán, hoặc đổi nghĩa lớp dương khi so lỗi. | So ba trụ ở trang 18. Tính lại mẫu 1.000 giao dịch trang 23. **Minh họa bổ sung** · Viết ca phiếu cần chuyển người. | Tính TP, FP, FN và TN; giải thích ưu tiên theo cái giá của từng lỗi. |
+| `ux-failure-to-spec` | 26–31 | Chuyển lỗi quan sát thành yêu cầu, nhánh phục hồi và phép kiểm. | Chỉ hiện cảnh báo chung hoặc coi chỉ báo tiến độ là bằng chứng mô hình đúng. | Đọc bốn khung giao diện trang 28 và bảng phân loại trang 29–31. **Minh họa bổ sung** · Khi phiếu mơ hồ hoặc quá chờ, hiện hỏi lại, sửa, hủy hoặc chuyển người. | Viết trigger, failure, impact, layer, quyết định và cách kiểm. |
+| `research-build-slice` | 32–39 | Chuyển bằng chứng thành AI Product Canvas và đặc tả bốn nhánh. | Xem một lời phàn nàn là mẫu chung hoặc coi sửa nhãn là tự động huấn luyện lại. | Theo Evidence → Insight → Opportunity → Build Slice; chọn một tác vụ hỗ trợ. Nối Canvas với bốn nhánh và correction log. | Đưa ra một lát cắt có đối chứng, cách sửa và cách kiểm giá trị của tín hiệu thu được. |
+
+## Thuật ngữ và phạm vi
+
+- **Thuật ngữ** · Bất định (uncertainty), dịch chuyển hành vi (drift), định tuyến lỗi (error routing), tự động hóa (automation), tăng cường (augmentation), quyền quyết định, trách nhiệm giải trình (accountability), yêu cầu (requirement), đánh giá (evaluation), báo nhầm (false positive), bỏ sót (false negative), precision, recall, trải nghiệm người dùng (UX), khôi phục khi lỗi, phân loại lỗi, bằng chứng, insight, cơ hội, build slice, AI Product Canvas, tín hiệu học và nhật ký chỉnh sửa.
+- **Phải học** · 7–16 và 18–38. **Nên biết** · Mạch câu chuyện và tổng kết ở 2–5 và 39. Trang 1, 6, 12, 17, 32 là trang giới thiệu hoặc chuyển phần. Đọc thêm các ca sản phẩm và lĩnh vực ở trang 4, 25 như ví dụ trong slide, không dùng làm kết luận thực chứng.
+- **Đối chiếu** · Hình trang 15 có các mốc 60%, 95%, 99,5% để minh họa mức quyền tăng dần. Trang 26 nói về bốn câu hỏi trải nghiệm, trong đó mất niềm tin cần cách phục hồi. Trang 37 dùng bốn nhánh đặc tả Happy, Low-confidence, Failure và Correction. Trang 28 có hình Prompt → Editable Plan → Showing Work → Follow-up. Dạy thông tin quan sát được như tiến độ và nguồn.
+- **Ví dụ đã tính** · Mẫu trang 23 có TP 30, FP 10, FN 20, TN 940, precision 75%, recall 60%. Các ngưỡng và dữ liệu bổ sung là minh họa. Chưa xác minh kết quả trên người dùng thật hoặc các câu chuyện sản phẩm ngoài PDF.

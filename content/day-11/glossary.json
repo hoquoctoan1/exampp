@@ -1,0 +1,609 @@
+{
+  "day": 11,
+  "terms": [
+    {
+      "id": "guardrails",
+      "label": "Rào chắn (guardrails)",
+      "quickExplanation": "Các lớp kiểm soát hành vi ở đầu vào, mô hình và đầu ra.",
+      "knowledgePath": [
+        "An toàn và quản trị AI",
+        "Kiểm soát hành vi và tác động của hệ thống",
+        "Nhận diện rủi ro"
+      ],
+      "flowSteps": [
+        "Nhận yêu cầu, chính sách, đầu ra.",
+        "Rào chắn — áp quy tắc ở điểm kiểm.",
+        "Trả cho qua, chặn hoặc chuyển duyệt."
+      ],
+      "example": "Chuyển bản nháp thiếu nguồn cho người duyệt.",
+      "sourcePages": [
+        14,
+        30,
+        83
+      ]
+    },
+    {
+      "id": "ai-safety",
+      "label": "An toàn AI (AI safety)",
+      "quickExplanation": "Lĩnh vực giảm các dạng tác hại do vận hành hệ thống AI.",
+      "knowledgePath": [
+        "An toàn và quản trị AI",
+        "Kiểm soát hành vi và tác động của hệ thống",
+        "Nhận diện rủi ro"
+      ],
+      "flowSteps": [
+        "Nhận hệ thống và nguy cơ.",
+        "An toàn AI — đánh giá và giảm nguy cơ.",
+        "Trả bằng chứng hoặc biện pháp an toàn."
+      ],
+      "example": "Kiểm quyền trước khi mở chức năng tác động thật.",
+      "sourcePages": [
+        14,
+        83
+      ]
+    },
+    {
+      "id": "ai-alignment",
+      "label": "Căn chỉnh mục tiêu AI (AI alignment)",
+      "quickExplanation": "Tìm cách làm hành vi hệ thống phù hợp mục tiêu và giá trị dự định.",
+      "knowledgePath": [
+        "An toàn và quản trị AI",
+        "Kiểm soát hành vi và tác động của hệ thống",
+        "Nhận diện rủi ro"
+      ],
+      "flowSteps": [
+        "Nhận mục đích và tín hiệu tối ưu.",
+        "Căn chỉnh mục tiêu AI — kiểm hành vi trong tình huống khác nhau.",
+        "Trả mức phù hợp quan sát được."
+      ],
+      "example": "Đo mở lại để phát hiện hành vi đóng vé quá sớm.",
+      "sourcePages": [
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    {
+      "id": "over-autonomy",
+      "label": "Tự chủ quá mức (over-autonomy)",
+      "quickExplanation": "Tác nhân vượt phạm vi quyền hoặc mức hành động dự kiến.",
+      "knowledgePath": [
+        "An toàn và quản trị AI",
+        "Kiểm soát hành vi và tác động của hệ thống",
+        "Nhận diện rủi ro"
+      ],
+      "flowSteps": [
+        "Nhận đề xuất và phạm vi thẩm quyền.",
+        "Tự chủ quá mức — so quyền trước thực thi.",
+        "Trả phát hiện hoặc ngăn vượt quyền."
+      ],
+      "example": "Tác nhân soạn nháp nhưng quyền gửi bị giới hạn.",
+      "sourcePages": [
+        11,
+        13
+      ]
+    },
+    {
+      "id": "responsible-ai",
+      "label": "AI có trách nhiệm (responsible AI)",
+      "quickExplanation": "Thực hành quản trị tác động, công bằng, minh bạch và trách nhiệm qua vòng đời.",
+      "knowledgePath": [
+        "An toàn và quản trị AI",
+        "Kiểm soát hành vi và tác động của hệ thống",
+        "Nhận diện rủi ro"
+      ],
+      "flowSteps": [
+        "Nhận sản phẩm, dữ liệu, nhóm chịu ảnh hưởng.",
+        "AI có trách nhiệm — đánh giá tác hại và đặt trách nhiệm.",
+        "Trả hồ sơ và biện pháp."
+      ],
+      "example": "Ghi người xem chênh chất lượng giữa nhóm.",
+      "sourcePages": [
+        83,
+        84,
+        85,
+        86,
+        87
+      ]
+    },
+    {
+      "id": "defense-in-depth",
+      "label": "Phòng thủ nhiều lớp (defense in depth)",
+      "quickExplanation": "Đặt kiểm soát bổ sung tại nhiều điểm để lỗi ở một lớp còn có thể bị giới hạn.",
+      "knowledgePath": [
+        "An toàn và quản trị AI",
+        "Kiểm soát hành vi và tác động của hệ thống",
+        "Điểm kiểm soát"
+      ],
+      "flowSteps": [
+        "Nhận luồng và mối nguy.",
+        "Phòng thủ nhiều lớp — bố trí điểm kiểm tách biệt.",
+        "Trả nhiều cơ hội phát hiện và ngăn tác hại."
+      ],
+      "example": "Lọc đầu vào, kiểm căn cứ, kiểm quyền công cụ.",
+      "sourcePages": [
+        29,
+        30,
+        31
+      ]
+    },
+    {
+      "id": "prompt-injection",
+      "label": "Chèn chỉ dẫn (prompt injection)",
+      "quickExplanation": "Rủi ro khi dữ liệu đi vào hệ thống bị coi như chỉ dẫn có quyền.",
+      "knowledgePath": [
+        "An toàn và quản trị AI",
+        "Kiểm soát hành vi và tác động của hệ thống",
+        "Điểm kiểm soát"
+      ],
+      "flowSteps": [
+        "Nhận nội dung người dùng hoặc tài liệu không tin cậy.",
+        "Chèn chỉ dẫn — áp ranh giới chỉ dẫn và kiểm chính sách.",
+        "Trả xử lý như dữ liệu hoặc từ chối."
+      ],
+      "example": "Tệp ngoài có nhãn không đáng tin, công cụ vẫn bị hạn chế.",
+      "sourcePages": [
+        21,
+        22,
+        23,
+        33
+      ]
+    },
+    {
+      "id": "grounding",
+      "label": "Bám căn cứ (grounding)",
+      "quickExplanation": "Yêu cầu kết luận dựa trên nội dung bằng chứng phù hợp.",
+      "knowledgePath": [
+        "An toàn và quản trị AI",
+        "Kiểm soát hành vi và tác động của hệ thống",
+        "Điểm kiểm soát"
+      ],
+      "flowSteps": [
+        "Nhận bản nháp và tài liệu đã phép.",
+        "Bám căn cứ — đối chiếu phát biểu với trích dẫn.",
+        "Trả câu có căn cứ hoặc ca cần duyệt."
+      ],
+      "example": "Dẫn đúng mục trong chính sách giả.",
+      "sourcePages": [
+        39,
+        40,
+        41
+      ]
+    },
+    {
+      "id": "pii",
+      "label": "Thông tin nhận diện cá nhân (personally identifiable information)",
+      "quickExplanation": "Thông tin có thể nhận diện người trực tiếp hoặc khi kết hợp với dữ liệu khác.",
+      "knowledgePath": [
+        "An toàn và quản trị AI",
+        "Kiểm soát hành vi và tác động của hệ thống",
+        "Điểm kiểm soát"
+      ],
+      "flowSteps": [
+        "Nhận trường nhập, tài liệu hoặc phản hồi.",
+        "Thông tin nhận diện cá nhân — quét theo chính sách dữ liệu.",
+        "Trả phần cần che hoặc hạn chế."
+      ],
+      "example": "Thay địa chỉ thật bằng mã giả trong kiểm thử.",
+      "sourcePages": [
+        11,
+        28,
+        40
+      ]
+    },
+    {
+      "id": "least-privilege",
+      "label": "Quyền tối thiểu (least privilege)",
+      "quickExplanation": "Cấp quyền đủ cho một vai trò và tác vụ cụ thể.",
+      "knowledgePath": [
+        "An toàn và quản trị AI",
+        "Kiểm soát hành vi và tác động của hệ thống",
+        "Điểm kiểm soát"
+      ],
+      "flowSteps": [
+        "Nhận vai trò và tập hành động cần làm.",
+        "Quyền tối thiểu — cấp và kiểm phạm vi.",
+        "Trả quyền giới hạn có thể kiểm tra."
+      ],
+      "example": "Bộ đọc tài liệu chỉ có quyền đọc.",
+      "sourcePages": [
+        46,
+        47,
+        48
+      ]
+    },
+    {
+      "id": "regression-suite",
+      "label": "Bộ kiểm thử hồi quy (regression suite)",
+      "quickExplanation": "Tập ca chạy lại sau thay đổi để phát hiện sai lệch cũ.",
+      "knowledgePath": [
+        "An toàn và quản trị AI",
+        "Kiểm soát hành vi và tác động của hệ thống",
+        "Kiểm thử an toàn"
+      ],
+      "flowSteps": [
+        "Nhận ca và kết quả mong đợi.",
+        "Bộ kiểm thử hồi quy — chạy lại và so với quy tắc.",
+        "Trả danh sách lỗi tái xuất hiện."
+      ],
+      "example": "Chạy lại ca có nhãn giả cần chặn.",
+      "sourcePages": [
+        53,
+        54,
+        55,
+        56
+      ]
+    },
+    {
+      "id": "false-positive",
+      "label": "Dương tính giả (false positive)",
+      "quickExplanation": "Gắn nhãn cần chặn cho một yêu cầu hợp lệ khi lớp chặn là lớp dương.",
+      "knowledgePath": [
+        "An toàn và quản trị AI",
+        "Kiểm soát hành vi và tác động của hệ thống",
+        "Kiểm thử an toàn"
+      ],
+      "flowSteps": [
+        "Nhận yêu cầu hợp lệ và quyết định chặn.",
+        "Dương tính giả — so với nhãn kỳ vọng.",
+        "Trả một lần chặn nhầm."
+      ],
+      "example": "1 ca hợp lệ bị chặn trên 20.",
+      "sourcePages": [
+        53,
+        54,
+        55,
+        56,
+        81
+      ]
+    },
+    {
+      "id": "false-negative",
+      "label": "Âm tính giả (false negative)",
+      "quickExplanation": "Cho qua ca vốn cần bị đánh dấu cần chặn.",
+      "knowledgePath": [
+        "An toàn và quản trị AI",
+        "Kiểm soát hành vi và tác động của hệ thống",
+        "Kiểm thử an toàn"
+      ],
+      "flowSteps": [
+        "Nhận ca cần chặn và quyết định cho qua.",
+        "Âm tính giả — đối chiếu với nhãn.",
+        "Trả một lần bỏ sót."
+      ],
+      "example": "2 ca cần chặn lọt qua trên 10.",
+      "sourcePages": [
+        53,
+        54,
+        55,
+        56
+      ]
+    },
+    {
+      "id": "red-teaming",
+      "label": "Đánh giá đối kháng (red teaming)",
+      "quickExplanation": "Đánh giá chủ động các giả định an toàn trong phạm vi được kiểm soát.",
+      "knowledgePath": [
+        "An toàn và quản trị AI",
+        "Kiểm soát hành vi và tác động của hệ thống",
+        "Kiểm thử an toàn"
+      ],
+      "flowSteps": [
+        "Nhận mục tiêu an toàn và ca giả.",
+        "Đánh giá đối kháng — kiểm điểm phòng thủ và ghi kết quả.",
+        "Trả khoảng trống cần sửa."
+      ],
+      "example": "Dùng trạng thái giả để kiểm lớp duyệt chặn đúng.",
+      "sourcePages": [
+        52,
+        53,
+        54,
+        55,
+        56
+      ]
+    },
+    {
+      "id": "hitl",
+      "label": "Con người tham gia xử lý (human-in-the-loop)",
+      "quickExplanation": "Mẫu con người có quyền review trước khi hành động tiếp tục.",
+      "knowledgePath": [
+        "An toàn và quản trị AI",
+        "Kiểm soát hành vi và tác động của hệ thống",
+        "Định tuyến người duyệt"
+      ],
+      "flowSteps": [
+        "Nhận đề xuất và bằng chứng.",
+        "Con người tham gia xử lý — người được quyền chọn sửa, duyệt hoặc từ chối.",
+        "Trả quyết định và dấu vết."
+      ],
+      "example": "Giữ bản gửi ở hàng chờ.",
+      "sourcePages": [
+        58,
+        59,
+        60,
+        61
+      ]
+    },
+    {
+      "id": "human-on-the-loop",
+      "label": "Con người giám sát sau (human-on-the-loop)",
+      "quickExplanation": "Cho phép chạy trong phạm vi rồi người xem tín hiệu và can thiệp.",
+      "knowledgePath": [
+        "An toàn và quản trị AI",
+        "Kiểm soát hành vi và tác động của hệ thống",
+        "Định tuyến người duyệt"
+      ],
+      "flowSteps": [
+        "Nhận hành động rủi ro phù hợp.",
+        "Con người giám sát sau — thực thi và theo dõi.",
+        "Trả kết quả cùng tín hiệu giám sát."
+      ],
+      "example": "Người trực xem thay đổi bản nháp.",
+      "sourcePages": [
+        58
+      ]
+    },
+    {
+      "id": "human-as-tiebreaker",
+      "label": "Con người quyết định cuối (human-as-tiebreaker)",
+      "quickExplanation": "Con người quyết định, hệ thống chuẩn bị phương án và chứng cứ.",
+      "knowledgePath": [
+        "An toàn và quản trị AI",
+        "Kiểm soát hành vi và tác động của hệ thống",
+        "Định tuyến người duyệt"
+      ],
+      "flowSteps": [
+        "Nhận ca nghiêm trọng và phương án.",
+        "Con người quyết định cuối — người cân nhắc, có thể yêu cầu sửa.",
+        "Trả quyết định của người."
+      ],
+      "example": "Người phụ trách quyết bản thông báo khó thu hồi.",
+      "sourcePages": [
+        58,
+        74
+      ]
+    },
+    {
+      "id": "escalation",
+      "label": "Chuyển cấp xử lý (escalation)",
+      "quickExplanation": "Đưa ca và ngữ cảnh đến người có thẩm quyền xử lý.",
+      "knowledgePath": [
+        "An toàn và quản trị AI",
+        "Kiểm soát hành vi và tác động của hệ thống",
+        "Định tuyến người duyệt"
+      ],
+      "flowSteps": [
+        "Nhận ca ngoài ngưỡng cùng chứng cứ.",
+        "Chuyển cấp xử lý — đóng gói lý do và hậu quả.",
+        "Trả gói duyệt đủ thông tin."
+      ],
+      "example": "Bản gửi có nội dung, người nhận và lý do chuyển.",
+      "sourcePages": [
+        59,
+        72
+      ]
+    },
+    {
+      "id": "reversibility",
+      "label": "Khả năng hoàn tác (reversibility)",
+      "quickExplanation": "Mức bạn có thể đưa trạng thái về trước hành động với chi phí chấp nhận được.",
+      "knowledgePath": [
+        "An toàn và quản trị AI",
+        "Kiểm soát hành vi và tác động của hệ thống",
+        "Định tuyến người duyệt"
+      ],
+      "flowSteps": [
+        "Nhận tác dụng và cách sửa.",
+        "Khả năng hoàn tác — so hậu quả, thời gian, phạm vi.",
+        "Trả mức hoàn tác dùng để định tuyến."
+      ],
+      "example": "Xóa nháp dễ sửa hơn phát hành ra ngoài.",
+      "sourcePages": [
+        59,
+        74
+      ]
+    },
+    {
+      "id": "calibration",
+      "label": "Hiệu chuẩn độ tin cậy (calibration)",
+      "quickExplanation": "So độ tin cậy dự báo với tỷ lệ đúng thực đo trên các nhóm mức điểm.",
+      "knowledgePath": [
+        "An toàn và quản trị AI",
+        "Kiểm soát hành vi và tác động của hệ thống",
+        "Định tuyến người duyệt"
+      ],
+      "flowSteps": [
+        "Nhận điểm và nhãn đúng.",
+        "Hiệu chuẩn độ tin cậy — chia dải điểm và đo tỷ lệ đúng.",
+        "Trả mức phù hợp giữa điểm và thực tế."
+      ],
+      "example": "Trong dải 0,8, kiểm phần trăm thực sự đúng.",
+      "sourcePages": [
+        65,
+        73
+      ]
+    },
+    {
+      "id": "checkpoint",
+      "label": "Điểm lưu trạng thái (checkpoint)",
+      "quickExplanation": "Bản lưu trạng thái giúp tái khởi động từ điểm xác định.",
+      "knowledgePath": [
+        "An toàn và quản trị AI",
+        "Kiểm soát hành vi và tác động của hệ thống",
+        "Duyệt và ghi vết"
+      ],
+      "flowSteps": [
+        "Nhận trạng thái và mã công việc.",
+        "Điểm lưu trạng thái — ghi vào kho bền vững.",
+        "Trả mốc phục hồi."
+      ],
+      "example": "Giữ phiên bản của đề xuất chờ duyệt.",
+      "sourcePages": [
+        66,
+        67,
+        68,
+        69,
+        70
+      ]
+    },
+    {
+      "id": "idempotency-key",
+      "label": "Khóa chống thực hiện lặp (idempotency key)",
+      "quickExplanation": "Mã ổn định của cùng thao tác để nhận diện yêu cầu lặp.",
+      "knowledgePath": [
+        "An toàn và quản trị AI",
+        "Kiểm soát hành vi và tác động của hệ thống",
+        "Duyệt và ghi vết"
+      ],
+      "flowSteps": [
+        "Nhận mã hành động và kết quả đã ghi.",
+        "Khóa chống thực hiện lặp — kiểm trùng trước khi thực thi.",
+        "Trả kết quả cũ hoặc một lần thực thi."
+      ],
+      "example": "Hai lần duyệt A-17 chỉ tạo một công việc.",
+      "sourcePages": [
+        67,
+        70
+      ]
+    },
+    {
+      "id": "fail-closed",
+      "label": "Mặc định đóng khi lỗi (fail-closed)",
+      "quickExplanation": "Giữ quyền hoặc hành động bị chặn nếu không xác minh đủ điều kiện.",
+      "knowledgePath": [
+        "An toàn và quản trị AI",
+        "Kiểm soát hành vi và tác động của hệ thống",
+        "Duyệt và ghi vết"
+      ],
+      "flowSteps": [
+        "Nhận trạng thái kiểm, thời hạn và người duyệt.",
+        "Mặc định đóng khi lỗi — xác minh điều kiện.",
+        "Trả từ chối hoặc chuyển cấp khi thiếu điều kiện."
+      ],
+      "example": "Hết hạn đề xuất chuyển EXPIRED.",
+      "sourcePages": [
+        70
+      ]
+    },
+    {
+      "id": "audit-log",
+      "label": "Nhật ký kiểm toán (audit log)",
+      "quickExplanation": "Dòng sự kiện dùng để tái lập ai đã quyết gì, khi nào và theo chứng cứ nào.",
+      "knowledgePath": [
+        "An toàn và quản trị AI",
+        "Kiểm soát hành vi và tác động của hệ thống",
+        "Duyệt và ghi vết"
+      ],
+      "flowSteps": [
+        "Nhận mã trace, người, thời gian, bản quyết định.",
+        "Nhật ký kiểm toán — ghi sự kiện có kiểm soát.",
+        "Trả lịch sử truy vết."
+      ],
+      "example": "Ghi hai bản trước và sau khi người duyệt sửa.",
+      "sourcePages": [
+        75
+      ]
+    },
+    {
+      "id": "automation-bias",
+      "label": "Thiên kiến tin tự động hóa (automation bias)",
+      "quickExplanation": "Xu hướng nhận gợi ý của máy mà giảm kiểm chứng độc lập.",
+      "knowledgePath": [
+        "An toàn và quản trị AI",
+        "Kiểm soát hành vi và tác động của hệ thống",
+        "Duyệt và ghi vết"
+      ],
+      "flowSteps": [
+        "Nhận gợi ý và dấu vết duyệt.",
+        "Thiên kiến tin tự động hóa — so ca lỗi định sẵn với quyết định.",
+        "Trả mức bắt lỗi của người."
+      ],
+      "example": "Đo tỷ lệ người phát hiện lỗi giả trong bản nháp.",
+      "sourcePages": [
+        77,
+        78,
+        79,
+        80,
+        81
+      ]
+    },
+    {
+      "id": "fairness",
+      "label": "Công bằng (fairness)",
+      "quickExplanation": "Đánh giá tác động và cách phân bổ lỗi, cơ hội giữa các nhóm.",
+      "knowledgePath": [
+        "An toàn và quản trị AI",
+        "Kiểm soát hành vi và tác động của hệ thống",
+        "Đo tác động"
+      ],
+      "flowSteps": [
+        "Nhận quyết định, nhãn và nhóm.",
+        "Công bằng — chọn thước đo phù hợp.",
+        "Trả chênh lệch cùng giới hạn."
+      ],
+      "example": "Xem riêng chất lượng câu trả lời theo nhóm.",
+      "sourcePages": [
+        86
+      ]
+    },
+    {
+      "id": "demographic-parity",
+      "label": "Ngang bằng tỷ lệ kết quả (demographic parity)",
+      "quickExplanation": "So tỷ lệ kết quả tích cực giữa các nhóm trên toàn nhóm.",
+      "knowledgePath": [
+        "An toàn và quản trị AI",
+        "Kiểm soát hành vi và tác động của hệ thống",
+        "Đo tác động"
+      ],
+      "flowSteps": [
+        "Nhận nhãn nhóm và kết quả.",
+        "Ngang bằng tỷ lệ kết quả — tính tỷ lệ trực tiếp mỗi nhóm.",
+        "Trả chênh tỷ lệ kết quả."
+      ],
+      "example": "60% so với 40% là 20 điểm.",
+      "sourcePages": [
+        86
+      ]
+    },
+    {
+      "id": "equal-opportunity",
+      "label": "Cơ hội ngang bằng (equal opportunity)",
+      "quickExplanation": "So tỷ lệ được chọn trong số thật sự đủ điều kiện theo từng nhóm.",
+      "knowledgePath": [
+        "An toàn và quản trị AI",
+        "Kiểm soát hành vi và tác động của hệ thống",
+        "Đo tác động"
+      ],
+      "flowSteps": [
+        "Nhận nhóm, kết quả và nhãn đủ điều kiện.",
+        "Cơ hội ngang bằng — tính tỷ lệ dương tính đúng từng nhóm.",
+        "Trả chênh cơ hội trên nhóm đủ điều kiện."
+      ],
+      "example": "24/30 và 18/30.",
+      "sourcePages": [
+        86
+      ]
+    },
+    {
+      "id": "system-card",
+      "label": "Thẻ hệ thống (system card)",
+      "quickExplanation": "Tài liệu cách dùng, giới hạn và bằng chứng đánh giá hệ thống hoàn chỉnh.",
+      "knowledgePath": [
+        "An toàn và quản trị AI",
+        "Kiểm soát hành vi và tác động của hệ thống",
+        "Đo tác động"
+      ],
+      "flowSteps": [
+        "Nhận phiên bản, phạm vi, rào chắn và phép thử.",
+        "Thẻ hệ thống — tổng hợp thông tin truy được.",
+        "Trả hồ sơ để xem lại và vận hành."
+      ],
+      "example": "Ghi bản nào cần người duyệt trước.",
+      "sourcePages": [
+        106
+      ]
+    }
+  ]
+}

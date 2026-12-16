@@ -1,0 +1,516 @@
+{
+  "day": 1,
+  "title": "Nền tảng AI và mô hình ngôn ngữ lớn",
+  "sourcePdf": "materials/1-AICB_Ngày_1.pdf",
+  "overview": "Theo dõi một câu hỏi của khách từ văn bản đến token, qua Transformer và vòng sinh tự hồi quy, rồi trở lại ứng dụng dưới dạng câu trả lời. Các phép tính nhỏ giúp bạn tự kiểm attention, ước tính phí và đọc phản hồi API trước khi thực hành với chatbot.",
+  "objectives": [
+    "Vẽ luồng giữa ứng dụng, mô hình ngôn ngữ và công cụ khi chatbot tra một đơn hàng.",
+    "Tách văn bản theo một bộ từ vựng ví dụ và tính vector đưa vào Transformer khi có thông tin vị trí.",
+    "Tính một hàng trọng số và vector đầu ra của self-attention, rồi giải thích tác dụng của mặt nạ nhân quả.",
+    "Mô phỏng hai bước sinh token và phân biệt suy diễn, huấn luyện cùng ba giới hạn của LLM.",
+    "Tính phí đầu vào và đầu ra theo đơn giá riêng, đọc dữ liệu một lượt gọi và ghép phản hồi streaming từ các chunk."
+  ],
+  "sections": [
+    {
+      "id": "ai-landscape",
+      "title": "Từ chatbot đến tác nhân AI",
+      "blocks": [
+        {
+          "id": "ai-order-situation",
+          "type": "paragraph",
+          "text": "Khách hỏi “Đơn số 123 đã giao chưa?”. Một mô hình có thể soạn câu trả lời, còn trạng thái đơn đến từ hệ thống bán hàng. Trước khi đọc tiếp, hãy nghĩ xem dữ liệu nào ứng dụng phải gửi nếu muốn mô hình trả lời theo trạng thái thật."
+        },
+        {
+          "id": "ai-task-types",
+          "type": "flow",
+          "text": "Trang 6 định vị AI, học máy, học sâu và LLM bằng các vòng lồng. Trang 7 phân biệt ba kiểu tác vụ bằng dữ liệu đi vào và kết quả đi ra. Minh họa bổ sung với cùng một phiếu hỗ trợ.",
+          "steps": [
+            "AI phân biệt (discriminative AI) nhận phiếu và gán nhãn “tra đơn” để chuyển đúng nhóm.",
+            "AI tạo sinh (generative AI) nhận câu hỏi và thông tin đã được cung cấp, rồi viết câu trả lời.",
+            "Tác nhân AI (AI agent) nhận mục tiêu, chọn công cụ tra đơn, đọc kết quả rồi dùng kết quả để trả lời hoặc thực hiện bước tiếp theo."
+          ]
+        },
+        {
+          "id": "ai-order-agent",
+          "type": "flow",
+          "text": "Theo các thành phần ở trang 12, hãy lần theo nơi dữ liệu đi và về.",
+          "steps": [
+            "Ứng dụng đưa mục tiêu tra đơn và mã 123 vào ngữ cảnh của mô hình ngôn ngữ lớn (LLM).",
+            "Mô hình suy ra cần tra trạng thái và đề xuất gọi công cụ tra đơn với mã 123.",
+            "Ứng dụng thực thi lời gọi. Công cụ trả về trạng thái “đang giao”.",
+            "Ứng dụng có thể lưu trạng thái xử lý trong bộ nhớ (memory), rồi đưa kết quả công cụ trở lại ngữ cảnh để mô hình viết câu trả lời."
+          ]
+        },
+        {
+          "id": "ai-levels",
+          "type": "paragraph",
+          "text": "Trang 10 đi từ LLM dùng ngữ cảnh sẵn có, sang hệ thống nối công cụ, rồi tác nhân lập kế hoạch nhiều bước và nhiều tác nhân phối hợp. Khi đọc một sơ đồ, hãy chỉ ra mũi tên nào thật sự truy cập hệ thống bên ngoài. Bước tiếp theo phóng to phần LLM nhận câu chữ."
+        }
+      ],
+      "sourcePages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        12,
+        15
+      ],
+      "termIds": [
+        "ai",
+        "ml",
+        "dl",
+        "discriminative-ai",
+        "generative-ai",
+        "foundation-model",
+        "llm",
+        "agent",
+        "tools",
+        "memory"
+      ]
+    },
+    {
+      "id": "tokenization",
+      "title": "Từ văn bản đến mã token",
+      "blocks": [
+        {
+          "id": "token-input",
+          "type": "paragraph",
+          "text": "Bạn gõ “Xin chào”. Trước khi Transformer làm việc với câu này, bộ tách token (tokenizer) phải biểu diễn nó bằng các mục trong từ vựng của mô hình. Một token có thể là một từ, một phần từ, dấu câu hoặc một mảnh chứa dấu cách. Số token của câu tiếng Việt và mã nguồn phụ thuộc bộ tách đang dùng."
+        },
+        {
+          "id": "token-pieces",
+          "type": "workedExample",
+          "text": "Minh họa bổ sung cho trang 37 và 42–43. Dùng từ vựng đồ chơi để tự làm lại quá trình ánh xạ. Các mảnh và mã dưới đây được đặt riêng cho ví dụ.",
+          "steps": [
+            "Giả sử từ vựng có “Xin” mã 10, “ chào” mã 21 và “!” mã 5.",
+            "Tách “Xin chào” thành “Xin” và “ chào”. Giữ dấu cách ở đầu mảnh thứ hai.",
+            "Tra từng mảnh để được [10, 21], tức hai token theo từ vựng giả định.",
+            "Thêm dấu chấm than. Theo giả định trên, đầu ra là [10, 21, 5]. Thử đối chiếu hai chuỗi bằng cùng một tokenizer thực tế và ghi tên tokenizer cùng số token quan sát được."
+          ]
+        },
+        {
+          "id": "token-to-embedding",
+          "type": "paragraph",
+          "text": "Mã token xác định mục cần tra trong bảng vector. Câu tiếp theo dùng mã đó để lấy biểu diễn số và mang thông tin vị trí vào Transformer."
+        }
+      ],
+      "sourcePages": [
+        37,
+        42,
+        43
+      ],
+      "termIds": [
+        "token",
+        "tokenizer",
+        "tokenization",
+        "token-id"
+      ]
+    },
+    {
+      "id": "transformer-input",
+      "title": "Transformer nhận biểu diễn nào?",
+      "blocks": [
+        {
+          "id": "transformer-order",
+          "type": "paragraph",
+          "text": "Đọc “Con mèo ngồi trên bàn”, rồi đổi vị trí các từ như hình trang 18. Vector tra bảng cho cùng token “mèo” giữ nguyên trong ví dụ. Thông tin vị trí giúp mô hình phân biệt nơi token xuất hiện trong chuỗi."
+        },
+        {
+          "id": "transformer-overview",
+          "type": "flow",
+          "text": "Sơ đồ trang 16 đi từ dưới lên.",
+          "steps": [
+            "Mã token chọn vector biểu diễn (embedding) trong bảng học được. Mô hình đưa thêm thông tin về vị trí.",
+            "Biểu diễn tại các vị trí đi vào cơ chế tự chú ý (self-attention) để kết hợp thông tin theo ngữ cảnh.",
+            "Mạng truyền thẳng (feed-forward network) biến đổi biểu diễn tại từng vị trí. Các khối được lặp theo tầng.",
+            "Biểu diễn cuối đi vào bước dự đoán, tạo điểm cho các token ứng viên."
+          ]
+        },
+        {
+          "id": "transformer-position-example",
+          "type": "workedExample",
+          "text": "Minh họa bổ sung dựa trên vector “mèo” ở trang 19 và cách cộng tại trang 20.",
+          "steps": [
+            "Dùng cùng E = [0,9; 0,1] cho token “mèo”.",
+            "Giả sử vector vị trí thứ nhất P₁ = [0,1; 0,2]. Cộng theo từng tọa độ để được X₁ = [1,0; 0,3].",
+            "Giả sử vector ở vị trí thứ hai P₂ = [0,0; 0,4]. Kết quả là X₂ = [0,9; 0,5]. Chỉ ra E giữ nguyên và P làm X thay đổi."
+          ]
+        },
+        {
+          "id": "transformer-architectures",
+          "type": "paragraph",
+          "text": "Ở hình trái trang 17, mũi tên từ đầu ra bộ mã hóa (encoder) đi sang lớp chú ý chéo (cross-attention) trong bộ giải mã (decoder). T5 thuộc kiểu encoder–decoder, còn BERT là encoder-only. Theo hình GPT‑1 bên phải, kiến trúc chỉ dùng bộ giải mã (decoder-only) nhận chuỗi hiện có rồi hướng lên bước dự đoán, với mặt nạ ngăn đọc vị trí tương lai. Phép cộng E + P ở đây là cách biểu diễn vị trí trong sơ đồ nguồn."
+        }
+      ],
+      "sourcePages": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        35
+      ],
+      "termIds": [
+        "transformer",
+        "embedding",
+        "positional-encoding",
+        "encoder",
+        "decoder",
+        "decoder-only",
+        "ffn"
+      ]
+    },
+    {
+      "id": "self-attention",
+      "title": "Tính cơ chế tự chú ý một đầu",
+      "blocks": [
+        {
+          "id": "attention-reference",
+          "type": "paragraph",
+          "text": "Trong “Con mèo ngồi trên bàn. Nó rất đáng yêu”, khi đang đọc “Nó”, hãy dự đoán nó liên hệ mạnh hơn với “mèo” hay “bàn”. Ở trang 21, các mũi tên đi từ vị trí đang xét “Nó” đến hai vị trí được tham chiếu. Các số ở đây minh họa mức liên hệ. Trang 29–34 cung cấp ma trận đủ để tính trọng số."
+        },
+        {
+          "id": "attention-mechanism",
+          "type": "flow",
+          "text": "Đầu vào của một đầu attention là các biểu diễn X trong một tầng. Đầu ra là một vector theo ngữ cảnh cho mỗi vị trí truy vấn.",
+          "steps": [
+            "Chiếu X qua ba ma trận đã học để tạo truy vấn Q (query), khóa K (key) và giá trị V (value). Cả ba lấy từ cùng chuỗi.",
+            "Nhân Q với K chuyển vị. Mỗi hàng ứng với một vị trí đang hỏi, mỗi cột ứng với một vị trí được xét.",
+            "Chia mỗi điểm cho căn bậc hai của số chiều khóa. Nếu có mặt nạ, áp dụng ở đây trước softmax.",
+            "Dùng softmax theo từng hàng để đổi điểm thành trọng số có tổng bằng 1. Trên hình trang 23, nhánh V đi thẳng vào phép nhân cuối.",
+            "Nhân ma trận trọng số A với V. Mỗi hàng kết quả là tổng có trọng số của các vector V."
+          ]
+        },
+        {
+          "id": "attention-source-example",
+          "type": "workedExample",
+          "text": "Ví dụ nguồn trang 29–34. Tính một hàng để biết chính xác dữ liệu thay đổi ở mỗi bước.",
+          "steps": [
+            "Chuỗi là [Tôi], [yêu], [AI]. Giả sử Q = K = V với các hàng [1, 0], [1, 1], [0, 1] và số chiều khóa bằng 2.",
+            "Lấy truy vấn của “Tôi” là [1, 0]. Nhân vô hướng lần lượt với ba khóa, được [1, 1, 0].",
+            "Chia cho căn bậc hai của 2, được xấp xỉ [0,7071; 0,7071; 0]. Lấy hàm mũ từng điểm, được gần [2,0281; 2,0281; 1].",
+            "Chia từng số mũ cho tổng xấp xỉ 5,0562. Hàng trọng số A của “Tôi” là [0,4011; 0,4011; 0,1978].",
+            "Trộn V theo A. Tọa độ đầu là 0,4011 + 0,4011 ≈ 0,8022. Tọa độ hai là 0,4011 + 0,1978 ≈ 0,5989. Vector đầu ra xấp xỉ [0,8022; 0,5989].",
+            "Đối chiếu hai hàng kia ở trang 34, xấp xỉ [0,7517; 0,7517] và [0,5989; 0,8022]. Hãy giải thích phần tử thứ ba của hàng trọng số “Tôi” thuộc về vị trí nào."
+          ]
+        }
+      ],
+      "sourcePages": [
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "termIds": [
+        "self-attention",
+        "query",
+        "key",
+        "value",
+        "attention-score",
+        "scaled-dot-product",
+        "softmax"
+      ]
+    },
+    {
+      "id": "causal-multi-head",
+      "title": "Chặn vị trí tương lai và kết hợp nhiều đầu",
+      "blocks": [
+        {
+          "id": "causal-why",
+          "type": "paragraph",
+          "text": "Ví dụ trước tính theo cả chuỗi. Khi huấn luyện mô hình sinh từ trái sang phải trên chuỗi đã biết, vị trí đang học dự đoán token sau cần chỉ thấy bản thân và những vị trí đứng trước. Mặt nạ nhân quả (causal mask) chặn phần thông tin ở bên phải trước khi đổi điểm thành trọng số."
+        },
+        {
+          "id": "causal-source-example",
+          "type": "workedExample",
+          "text": "Ví dụ nguồn trang 35. Đầu vào là hàng điểm đã có và mặt nạ. Đầu ra ở bước này là hàng trọng số hợp lệ.",
+          "steps": [
+            "Với [Tôi], [yêu], [AI], hàng điểm của “yêu” là [1, 2, 4]. Cột “AI” ở tương lai.",
+            "Cộng hàng mặt nạ [0, 0, −∞]. Hàng mới là [1, 2, −∞].",
+            "Lấy hàm mũ được xấp xỉ [2,7183; 7,3891; 0]. Chia cho tổng xấp xỉ 10,1073 để có [0,2689; 0,7311; 0].",
+            "Chỉ hai vector V đầu có thể đóng góp vào vector của “yêu”. Dự đoán hàng “Tôi” còn giữ cột nào rồi đối chiếu trang 35."
+          ]
+        },
+        {
+          "id": "attention-heads",
+          "type": "flow",
+          "text": "Theo trang 36 từ trái sang phải. Các đầu trong hình là minh họa cho những kiểu quan hệ có thể học.",
+          "steps": [
+            "Cùng biểu diễn chuỗi rẽ sang nhiều đầu attention. Mỗi đầu có phép chiếu Q, K và V riêng.",
+            "Các đầu chạy song song. Mỗi đầu tạo một vector đầu ra cho cùng vị trí.",
+            "Nối các vector theo chiều đặc trưng, rồi áp dụng phép chiếu tuyến tính (linear projection) để trộn chúng thành biểu diễn chung."
+          ]
+        }
+      ],
+      "sourcePages": [
+        17,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        35,
+        36
+      ],
+      "termIds": [
+        "causal-mask",
+        "multi-head",
+        "linear-projection"
+      ]
+    },
+    {
+      "id": "generation-training",
+      "title": "Sinh token, huấn luyện và giới hạn",
+      "blocks": [
+        {
+          "id": "generation-setup",
+          "type": "paragraph",
+          "text": "Khi có ngữ cảnh “Hà Nội là thủ đô của”, mô hình cho điểm các token ứng viên trong từ vựng ở bước kế tiếp. Giá trị trên hình trang 38 dùng để minh họa. Tùy cách tách token, một cụm như “Việt Nam” có thể được sinh qua nhiều vòng."
+        },
+        {
+          "id": "generation-two-rounds",
+          "type": "workedExample",
+          "text": "Minh họa bổ sung cho trang 38. Giả sử bộ tách token và các phân phối dưới đây chỉ dùng để làm tay.",
+          "steps": [
+            "Từ ngữ cảnh ban đầu, mô hình tạo điểm đầu ra (logits). Giả sử sau softmax ba ứng viên “ Việt”, “ một”, “ các” có xác suất 0,70, 0,20 và 0,10.",
+            "Dùng quy tắc chọn xác suất cao nhất, lấy “ Việt”, rồi nối vào ngữ cảnh để có “Hà Nội là thủ đô của Việt”.",
+            "Chạy vòng hai trên ngữ cảnh mới. Giả sử “ Nam” có xác suất 0,90 và “ Bắc” có 0,10. Chọn “ Nam” và nối tiếp. Đây là sinh tự hồi quy (autoregressive generation).",
+            "Đầu ra hai vòng là chuỗi token đã chọn. Thử dự đoán đầu vào vòng hai nếu vòng một chọn “ một”."
+          ]
+        },
+        {
+          "id": "generation-top-p",
+          "type": "workedExample",
+          "text": "Trang 57–58 đặt nhiệt độ và lấy mẫu hạt nhân (nucleus sampling) ở bước chọn token. Ví dụ này dùng phân phối ở biểu đồ trang 58 và ngưỡng minh họa 0,8.",
+          "steps": [
+            "Sắp ứng viên theo xác suất giảm dần, được 0,60, 0,20, 0,13 và 0,07.",
+            "Cộng từ đầu cho tới khi đạt ngưỡng top-p 0,8, giữ hai ứng viên đầu.",
+            "Chia hai xác suất cho 0,8 để lấy mẫu từ phân phối mới 0,75 và 0,25. Nhiệt độ điều chỉnh độ tập trung của phân phối, còn top-p xác định nhóm ứng viên theo tổng xác suất."
+          ]
+        },
+        {
+          "id": "generation-training-phases",
+          "type": "flow",
+          "text": "Trang 39 trình bày ba giai đoạn tạo mô hình theo chiều từ trái qua phải.",
+          "steps": [
+            "Tiền huấn luyện (pre-training) dùng kho dữ liệu lớn để học các mẫu ngôn ngữ, tạo trọng số nền.",
+            "Tinh chỉnh có giám sát (SFT) dùng ví dụ yêu cầu và phản hồi mong muốn để điều chỉnh cách trả lời.",
+            "Căn chỉnh theo sở thích có thể dùng RLHF hoặc DPO. Khi dùng mô hình để sinh phản hồi, các trọng số đã học được dùng để tính điểm ứng viên."
+          ]
+        },
+        {
+          "id": "generation-limits",
+          "type": "paragraph",
+          "text": "Trang 40 nêu ba giới hạn. Chuyện mới hơn mốc kiến thức (knowledge cutoff) có thể cần dữ liệu cập nhật từ ngữ cảnh hoặc công cụ. Một câu trả lời nghe hợp lý vẫn có thể bịa thông tin (hallucination), nên đối chiếu với tài liệu khi tính đúng sai quan trọng. Cửa sổ ngữ cảnh (context window) giới hạn lượng token xử lý trong một lần. Hãy xác định giới hạn nào liên quan nếu chatbot viện dẫn một chính sách đổi hàng chưa từng được cung cấp."
+        }
+      ],
+      "sourcePages": [
+        15,
+        16,
+        17,
+        38,
+        39,
+        40,
+        57,
+        58
+      ],
+      "termIds": [
+        "logits",
+        "next-token",
+        "autoregressive",
+        "sampling",
+        "temperature",
+        "top-p",
+        "pretraining",
+        "sft",
+        "rlhf",
+        "dpo",
+        "cutoff",
+        "hallucination",
+        "context-window"
+      ]
+    },
+    {
+      "id": "token-economy",
+      "title": "Tính chi phí và chọn mô hình",
+      "blocks": [
+        {
+          "id": "cost-components",
+          "type": "paragraph",
+          "text": "Một lượt hỏi có thể gửi lời nhắc hệ thống (system prompt), câu hỏi, lịch sử và đoạn tài liệu tra được. Ví dụ trang 45 cho 50 + 300 + 800 = 1.150 token đầu vào. Cộng 200 token đầu ra thành 1.350 token để hình dung dung lượng. Khi tính tiền, nhân mỗi nhóm với đơn giá tương ứng trước khi cộng."
+        },
+        {
+          "id": "cost-source-example",
+          "type": "workedExample",
+          "text": "Ví dụ nguồn trang 51. Dùng đơn giá ghi trong PDF để luyện tính, với tháng giả định 30 ngày.",
+          "steps": [
+            "1.000 lượt mỗi ngày × 500 token vào và 200 token ra mỗi lượt, tương ứng 500.000 token vào và 200.000 token ra mỗi ngày.",
+            "Sonnet theo giá ví dụ. Chi phí vào là 500.000 ÷ 1.000.000 × 3 = 1,50 USD. Chi phí ra là 200.000 ÷ 1.000.000 × 15 = 3,00 USD.",
+            "Cộng thành 4,50 USD/ngày và nhân 30 được 135 USD/tháng.",
+            "Haiku theo giá ví dụ. Chi phí vào là 0,40 USD, chi phí ra là 0,80 USD, tổng 1,20 USD/ngày và 36 USD/tháng.",
+            "Nếu chỉ giảm một nửa số token đầu ra trong ví dụ Sonnet, hãy tính lại. Phần vào giữ 1,50 USD và phần ra còn 1,50 USD, tổng 3,00 USD/ngày."
+          ]
+        },
+        {
+          "id": "cost-context-choice",
+          "type": "paragraph",
+          "text": "Minh họa bổ sung cho trang 46, 48 và 50. Giả sử mô hình có cửa sổ 1.000 token và bạn muốn dự trù 200 token trả lời. Ngân sách đầu vào còn 800 token trong phép dự trù đơn giản này. Nếu câu hỏi và lịch sử đang chiếm 820 token, bạn cần rút ít nhất 20 token để giữ dự trù. Khi chọn mô hình cho FAQ và phân tích nhiều bước, thử cùng các ví dụ đại diện rồi xem chất lượng, độ trễ (latency) và chi phí. Bảng trang 47 ghi giá tham khảo tháng 3/2026."
+        }
+      ],
+      "sourcePages": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51
+      ],
+      "termIds": [
+        "input-token",
+        "output-token",
+        "context-window",
+        "token-usage",
+        "latency"
+      ]
+    },
+    {
+      "id": "api-call",
+      "title": "Đọc một lượt gọi API",
+      "blocks": [
+        {
+          "id": "api-client-model",
+          "type": "flow",
+          "text": "Dùng ví dụ trang 53–56 và 61 để truy vết một yêu cầu từ ứng dụng đến mô hình.",
+          "steps": [
+            "Ứng dụng chuẩn bị tên mô hình và danh sách messages. Mỗi tin chứa vai trò (role) và nội dung. Tin hệ thống có thể định hướng cách trả lời, tin người dùng chứa câu hỏi và tin assistant có thể mang câu trả lời trước đó.",
+            "Máy khách (client) dùng cấu hình dịch vụ và khóa API (API key) để gửi yêu cầu. Ví dụ trang 55 lấy khóa từ biến môi trường OPENAI_API_KEY.",
+            "Trong phản hồi nguyên khối của ví dụ OpenAI, đọc văn bản ở choices[0].message.content. Đọc số lượng token ở usage và lý do kết thúc ở choices[0].finish_reason.",
+            "Khi bật streaming ở mục tiếp theo, ứng dụng ghép phần văn bản đến dần. Cách nhận trường phụ thuộc API và chế độ gọi."
+          ]
+        },
+        {
+          "id": "api-fake-response",
+          "type": "workedExample",
+          "text": "Minh họa bổ sung cho trang 56 và 61. Giả sử gửi câu “Đơn số 123 đã giao chưa?” cùng dữ liệu tra cứu. Đọc phản hồi mô phỏng theo từng trường.",
+          "steps": [
+            "choices[0].message.content là “Đơn 123 đang giao”, dùng để hiện câu trả lời.",
+            "usage.prompt_tokens là 50 và usage.completion_tokens là 10, nên usage.total_tokens là 60. Dùng 50 và 10 với hai đơn giá nếu cần ước tính tiền.",
+            "choices[0].finish_reason là stop trong dữ liệu giả lập. Nếu trường là length, kiểm giới hạn sinh trong yêu cầu vì câu có thể bị cắt.",
+            "Ở lượt “Khi nào đến?”, thử viết danh sách messages cần gửi để tham chiếu đúng đơn 123. Ví dụ vòng lặp trang 62 chỉ gửi câu mới ở mỗi lượt."
+          ]
+        },
+        {
+          "id": "api-provider-local",
+          "type": "paragraph",
+          "text": "Trang 59 cho thấy Anthropic và OpenAI có trường lấy nội dung khác nhau. Trang 60 bọc lời gọi thành hàm nhận lời nhắc rồi trả về văn bản. Trang 63 chạy mô hình cục bộ (local inference) trực tiếp theo luồng văn bản → tokenizer → mã đầu vào → model.generate → mã đầu ra → giải mã. Để dùng mô hình cục bộ qua mạng, cần thêm lớp phục vụ điểm cuối API. Các ví dụ cú pháp trong PDF gắn với API và phiên bản nêu trong nguồn."
+        }
+      ],
+      "sourcePages": [
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63
+      ],
+      "termIds": [
+        "api-call",
+        "api-key",
+        "request",
+        "response",
+        "system-prompt",
+        "chat-history",
+        "token-usage",
+        "finish-reason",
+        "self-hosting"
+      ]
+    },
+    {
+      "id": "vibe-coding-lab",
+      "title": "Thực hành chatbot truyền phản hồi từng phần",
+      "blocks": [
+        {
+          "id": "lab-vibe-flow",
+          "type": "flow",
+          "text": "Trang 68 mô tả luồng Vibe Coding từ trái sang phải. Minh họa bổ sung bằng chatbot hỏi trạng thái đơn.",
+          "steps": [
+            "Nêu mục tiêu và cung cấp ngữ cảnh. Mô tả chatbot dòng lệnh cần giữ lịch sử, hiện chữ dần và thoát khi nhập quit.",
+            "Đọc mã AI sinh ra và xác định nơi chuẩn bị messages, nơi nhận chunk và nơi lưu thông điệp hoàn chỉnh.",
+            "Thử gửi câu hỏi tiếp nối để kiểm lịch sử. Thử chunk rỗng và thoát bằng quit. Nếu quan sát sai, bổ sung ví dụ lỗi hoặc tiêu chí rồi chỉnh tiếp.",
+            "Rà soát của con người (human review) chốt theo hành vi quan sát được và xác nhận dữ liệu gửi đúng lượt."
+          ]
+        },
+        {
+          "id": "lab-stream-assembly",
+          "type": "workedExample",
+          "text": "Minh họa bổ sung cho trang 62 và 64. Đầu vào là các chunk giả lập. Đầu ra là văn bản đã hiện trong CLI và tin nhắn hoàn chỉnh để dùng ở lượt sau.",
+          "steps": [
+            "Chuẩn bị bốn chunk mang các phần văn bản lần lượt là “Đơn”, rỗng, “ 123”, “ đang giao”. Bắt đầu với bộ đệm văn bản rỗng.",
+            "Nhận “Đơn”, in ra và lưu vào bộ đệm. Chunk rỗng giữ nguyên bộ đệm.",
+            "Nối “ 123” rồi “ đang giao”. Sau mỗi chunk có chữ, cập nhật phần đã hiện. Kết quả hoàn chỉnh là “Đơn 123 đang giao”.",
+            "Thêm đúng một thông điệp assistant chứa câu hoàn chỉnh vào lịch sử. Nếu người dùng nhập quit ở lượt mới, kết thúc vòng lặp trước bước gọi mô hình.",
+            "Tự đổi vị trí chunk rỗng rồi chạy lại phép ghép. Giữ nguyên thứ tự các phần có chữ để câu cuối giữ nguyên."
+          ]
+        },
+        {
+          "id": "lab-compare",
+          "type": "paragraph",
+          "text": "Lab trang 73 yêu cầu script Python, chatbot có streaming và bảng so sánh GPT‑4o với GPT‑4o‑mini về độ trễ, chi phí và chất lượng. Khi thực hành bằng API thật, dùng cùng bộ câu hỏi và tiêu chí như trả đúng trạng thái đơn, giữ đúng mã đơn qua lượt sau và nói rõ khi thiếu dữ kiện. Ghi thời gian đến phần chữ đầu, tổng thời gian, hai số lượng token và chi phí. Có thể luyện lần đầu bằng chunk giả lập để kiểm logic ghép trước khi gọi dịch vụ."
+        }
+      ],
+      "sourcePages": [
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76
+      ],
+      "termIds": [
+        "cli",
+        "streaming",
+        "chunk",
+        "vibe-coding",
+        "human-review",
+        "latency",
+        "chat-history"
+      ]
+    }
+  ]
+}

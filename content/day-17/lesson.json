@@ -1,0 +1,249 @@
+{
+  "day": 17,
+  "title": "Bộ nhớ cho tác nhân AI",
+  "sourcePdf": "materials/K5 - Day18 - Track 3 - Memory-systems-for-agents.pdf",
+  "overview": "Thiết kế dữ kiện được nhớ trong và qua phiên. Thực hành phân loại, ghi, truy xuất với đúng phạm vi, nén ngữ cảnh và đo chất lượng nhớ.",
+  "objectives": [
+    "Phân biệt dữ liệu giữ trong phiên, hồ sơ bền vững, kinh nghiệm, tri thức.",
+    "Viết luồng nhớ qua phiên có ghi, đọc, cập nhật và xóa.",
+    "Cấp ngân sách cho ngữ cảnh và giữ thứ cần nhớ khi nén.",
+    "Chọn việc nền có phạm vi và khi nào cần kho tri thức biên soạn.",
+    "So cấu hình không nhớ và có nhớ bằng ca qua phiên."
+  ],
+  "sections": [
+    {
+      "id": "memory-boundary",
+      "title": "Gắn mỗi dữ kiện vào loại bộ nhớ phù hợp",
+      "sourcePages": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        19
+      ],
+      "termIds": [
+        "memory",
+        "short-term-memory",
+        "long-term-memory",
+        "episodic-memory",
+        "semantic-memory"
+      ],
+      "blocks": [
+        {
+          "id": "memory-boundary-situation",
+          "type": "paragraph",
+          "text": "Tác nhân nhớ yêu cầu ở lượt trước vì yêu cầu còn trong ngữ cảnh. Để một tiến trình mới biết sở thích đã lưu, hệ thống phải đọc nó từ nơi bền vững."
+        },
+        {
+          "id": "memory-boundary-flow",
+          "type": "flow",
+          "text": "Đầu vào là dữ kiện đang dùng hoặc cần nhớ. Đầu ra là loại bộ nhớ, phạm vi và đường lấy lại.",
+          "steps": [
+            "Bộ nhớ ngắn hạn giữ lượt gần đây và trạng thái đang làm. Bộ nhớ dài hạn giữ hồ sơ có phạm vi qua phiên.",
+            "Bộ nhớ tình huống lưu nhiệm vụ, chuỗi hành động, kết quả và phản hồi. Bộ nhớ tri thức chứa tài liệu hay dữ kiện miền có thể truy hồi.",
+            "Trang 14 đi buffer → tóm tắt → trích → lưu, rẽ tới kho hồ sơ và kho vector. Trang 19 đi từ bốn kho vào retrieve(query), rồi xuống ngữ cảnh hợp nhất đưa cho LLM."
+          ]
+        },
+        {
+          "id": "memory-boundary-example",
+          "type": "workedExample",
+          "text": "Ví dụ bổ sung từ trang 11–19.",
+          "steps": [
+            "Mã vé của cuộc chat mở lưu ngắn hạn. Người dùng muốn xem ví dụ Python qua phiên thì hỏi quyền lưu sở thích ở hồ sơ dài hạn.",
+            "Một lần giải được lỗi từ trace giữ như tình huống. Bài chính sách còn hiệu lực đi vào kho tri thức theo phiên bản."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "memory-read-write",
+      "title": "Ghi và đọc qua phiên với đúng người và vòng đời",
+      "sourcePages": [
+        14,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        25,
+        26,
+        36
+      ],
+      "termIds": [
+        "memory-router",
+        "namespace",
+        "provenance",
+        "ttl",
+        "consent"
+      ],
+      "blocks": [
+        {
+          "id": "memory-read-write-situation",
+          "type": "paragraph",
+          "text": "Ở trang 26, ba thread đi tới hồ sơ người, việc còn mở và kinh nghiệm, rồi liên kết lớp tri thức. Mỗi đường cần giới hạn người và tổ chức được phép đọc hoặc ghi."
+        },
+        {
+          "id": "memory-read-write-flow",
+          "type": "flow",
+          "text": "Đầu vào là định danh đã xác thực, phạm vi, dữ kiện ứng viên, loại dữ kiện và thời điểm. Đầu ra là bản cập nhật được duyệt, bản ghi tìm lại được hoặc trạng thái không có dữ kiện.",
+          "steps": [
+            "Router chọn loại kho theo câu hỏi. Kiểm namespace, quyền, mục đích, nguồn và thời hạn trước khi đọc.",
+            "Khi ghi, phân biệt người dùng nói rõ với suy luận của tác nhân. Lưu ID bản ghi, nguồn hoặc dấu mốc, thời điểm, phiên bản và TTL theo chính sách.",
+            "Nếu thông tin mới xung đột thì ưu tiên tuyên bố trực tiếp đủ quyền và phiên bản mới phù hợp. Ghi lý do và bỏ bản cũ khỏi truy xuất hiện hành. Khi xóa, kiểm mọi bản sao phục vụ: cache, chỉ mục, kho đọc."
+          ]
+        },
+        {
+          "id": "memory-read-write-example",
+          "type": "workedExample",
+          "text": "Ví dụ bổ sung từ trang 22, 26 và 36.",
+          "steps": [
+            "A phiên 1 cho phép lưu ngôn ngữ ví dụ Python, bản ghi v1 tại org1/A. Phiên 2 của A hỏi lời giải, router đọc v1. Phiên 2 của B ở cùng org truy xuất sở thích của B và không có v1.",
+            "Phiên 3 A đổi thành TypeScript, ghi v2 có nguồn và đánh dấu v1 hết hiệu lực. Khi A yêu cầu bỏ nhớ, chạy xóa và kiểm truy xuất không còn trả v1 hay v2."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "budgeted-memory-context",
+      "title": "Cấp ngân sách và nén khi cần",
+      "sourcePages": [
+        8,
+        9,
+        27,
+        28,
+        29,
+        30
+      ],
+      "termIds": [
+        "token-budget",
+        "context-engineering",
+        "compaction",
+        "eviction",
+        "policy-context"
+      ],
+      "blocks": [
+        {
+          "id": "budgeted-memory-context-situation",
+          "type": "paragraph",
+          "text": "Trang 8 đặt bảy lớp ngữ cảnh gồm hệ thống, tác vụ, người dùng, bộ nhớ, truy xuất, công cụ và chính sách. Hình đặt chính sách ở đáy nhưng chú thích yêu cầu giữ đến cuối. Hãy dựa trên quy tắc quyền và mức cần thiết, thay vì cắt theo vị trí."
+        },
+        {
+          "id": "budgeted-memory-context-flow",
+          "type": "flow",
+          "text": "Đầu vào là lịch sử, trạng thái đã xác minh, các lớp dữ liệu và ngân sách. Đầu ra là context mới có đường tìm lại nguồn.",
+          "steps": [
+            "Giữ chính sách, ràng buộc và trạng thái quyết định. Dành dung lượng cho đầu ra trước khi xếp các phần bổ sung.",
+            "Trang 28 đi trái sang phải: phát hiện áp lực → tóm tắt quyết định, điểm vướng và bước kế → trích ghi chú → dựng ngữ cảnh từ bản tóm tắt và lượt gần.",
+            "Tệp chỉ dẫn được xác thực ở lớp điều khiển. Bộ nhớ truy xuất được so độ liên quan và giữ tư cách dữ liệu có nguồn."
+          ]
+        },
+        {
+          "id": "budgeted-memory-context-example",
+          "type": "workedExample",
+          "text": "Ví dụ bổ sung từ trang 9 và 27–30.",
+          "steps": [
+            "Dùng ngân sách minh họa 10.000 token của một tác vụ tự chọn. Theo tỷ lệ slide, bộ nhớ ngắn hạn 1.000, dữ kiện dài hạn 400, tình huống 300 và tri thức 300, tổng 2.000.",
+            "Bốn phần này để lại 8.000 cho chính sách, tác vụ, công cụ, đầu ra và thành phần còn lại.",
+            "Nếu ngắn hạn phình 1.600, rút 600 bằng cách nén và giữ mã việc, ràng buộc chưa giải quyết và ID nguồn. Tỷ lệ 20% là cấu hình minh họa để đo trên tải của bạn."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "background-and-compiled-knowledge",
+      "title": "Duy trì việc nền và kho tri thức có nguồn",
+      "sourcePages": [
+        31,
+        32,
+        33,
+        34
+      ],
+      "termIds": [
+        "heartbeat",
+        "compiled-kb",
+        "memory-poisoning"
+      ],
+      "blocks": [
+        {
+          "id": "background-and-compiled-knowledge-situation",
+          "type": "paragraph",
+          "text": "Một lần đánh thức theo lịch có thể đánh dấu việc cũ hết hạn hoặc chuẩn bị bản tổng hợp. Quyền của tiến trình nền đi theo thiết kế đã phê duyệt."
+        },
+        {
+          "id": "background-and-compiled-knowledge-flow",
+          "type": "flow",
+          "text": "Đầu vào là tín hiệu lịch, tập ghi chú có quyền đọc và quy tắc biên tập. Đầu ra là bản nháp hoặc kho dữ liệu cập nhật kèm nguồn.",
+          "steps": [
+            "Trang 31 đi từ phiên đến tín hiệu đánh thức và rẽ tới nén lịch sử, làm mới danh sách việc và ghi tóm tắt. Cổng quyền kiểm từng lần ghi.",
+            "Tách dữ kiện, yêu cầu và suy luận. Giới hạn loại được ghi và hoãn thay đổi quan trọng tới bước duyệt.",
+            "Trang 33 đưa tài liệu thô xuống wiki theo đường nhập dữ liệu; quy tắc biên tập ở dưới đi lên điều khiển wiki. Giữ phiên bản, mâu thuẫn và nguồn gốc."
+          ]
+        },
+        {
+          "id": "background-and-compiled-knowledge-example",
+          "type": "workedExample",
+          "text": "Ví dụ bổ sung từ trang 31–34.",
+          "steps": [
+            "Một lượt lịch thấy hai ghi chú giống nhau. Công cụ giả tạo đề xuất gộp, không phát sinh hành động ngoài phạm vi.",
+            "Wiki lưu điều khoản v2 với liên kết A trang 2 và ghi v1 đã thay thế. Nếu A đổi, đánh dấu trang biên soạn cần xác minh lại trước khi dùng."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "memory-evaluation",
+      "title": "Đo nhớ đúng, đúng phạm vi và đúng thời điểm",
+      "sourcePages": [
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42
+      ],
+      "termIds": [
+        "memory-hit-rate",
+        "memory-router",
+        "benchmark"
+      ],
+      "blocks": [
+        {
+          "id": "memory-evaluation-situation",
+          "type": "paragraph",
+          "text": "Một demo nhớ Python qua phiên mới là một ca. Kiểm thực dụng còn cần ca thay sở thích, không cho lưu, người khác và xóa sau khi đã lưu."
+        },
+        {
+          "id": "memory-evaluation-flow",
+          "type": "flow",
+          "text": "Đầu vào là hai cấu hình, tập phiên có kỳ vọng, giới hạn token và nhật ký truy xuất. Đầu ra là tỷ lệ nhớ đúng, lỗi phạm vi và chênh chi phí.",
+          "steps": [
+            "Chạy lại cùng kịch bản cho cấu hình đối chứng và cấu hình có nhớ. Khởi tạo trạng thái rõ ở đầu mỗi ca.",
+            "Đếm ca có bản ghi hợp lệ cần truy xuất, rồi chia số ca lấy đúng. Tính riêng ca trả nhầm người, ca dùng bản hết hạn và ca cập nhật đúng.",
+            "So độ liên quan, tỷ lệ trả đúng và số token ngữ cảnh. Với ca lỗi, truy dấu router, quyền, thứ tự phiên bản, thời hạn và lựa chọn tóm tắt."
+          ]
+        },
+        {
+          "id": "memory-evaluation-example",
+          "type": "workedExample",
+          "text": "Ví dụ bổ sung từ trang 35–39.",
+          "steps": [
+            "Một bộ mô phỏng có 8 ca cần đọc hợp lệ, tìm đúng 6, hit rate 75%. Thêm hai ca cô lập phải trả rỗng. Nếu hai ca đều rỗng, lỗi phạm vi quan sát bằng 0/2.",
+            "Ghi mẫu số riêng của lỗi phạm vi và số ca xóa thành công. Lần lại ca sai qua ID dữ kiện thay vì dùng thông tin cá nhân thật."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1297 @@
+{
+  "day": 1,
+  "terms": [
+    {
+      "id": "ai",
+      "label": "Trí tuệ nhân tạo (artificial intelligence, AI)",
+      "quickExplanation": "Lĩnh vực xây dựng hệ thống thực hiện các tác vụ như phân loại, tạo nội dung và hỗ trợ ra quyết định.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Các nhóm phương pháp và tác vụ"
+      ],
+      "flowSteps": [
+        "Nhận dữ liệu hoặc mục tiêu.",
+        "Hệ thống trí tuệ nhân tạo xử lý theo phương pháp phù hợp.",
+        "Trả nhãn, nội dung hoặc kết quả hành động."
+      ],
+      "example": "Hệ thống hỗ trợ khách phân loại phiếu, viết câu trả lời hoặc tra trạng thái đơn.",
+      "sourcePages": [
+        6,
+        7
+      ]
+    },
+    {
+      "id": "ml",
+      "label": "Học máy (machine learning, ML)",
+      "quickExplanation": "Phương pháp học quy luật từ dữ liệu để đưa ra dự đoán trên trường hợp mới.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Các nhóm phương pháp và tác vụ"
+      ],
+      "flowSteps": [
+        "Cung cấp dữ liệu ví dụ.",
+        "Học máy ước lượng quy luật hay tham số.",
+        "Dùng mô hình đã học để dự đoán trên dữ liệu mới."
+      ],
+      "example": "Học từ email đã gắn nhãn để phân loại thư đến.",
+      "sourcePages": [
+        6,
+        7
+      ]
+    },
+    {
+      "id": "dl",
+      "label": "Học sâu (deep learning, DL)",
+      "quickExplanation": "Nhánh học máy dùng mạng nơ-ron nhiều tầng để học các biểu diễn và dự đoán.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Các nhóm phương pháp và tác vụ"
+      ],
+      "flowSteps": [
+        "Đưa dữ liệu vào mạng.",
+        "Các tầng học sâu biến đổi biểu diễn.",
+        "Tầng đầu ra tạo điểm dự đoán."
+      ],
+      "example": "Transformer biến đổi biểu diễn của token qua nhiều khối trước khi dự đoán.",
+      "sourcePages": [
+        6,
+        16
+      ]
+    },
+    {
+      "id": "discriminative-ai",
+      "label": "AI phân biệt (discriminative AI)",
+      "quickExplanation": "Nhóm tác vụ dùng dữ liệu đầu vào để dự đoán nhãn hoặc phân biệt giữa các lựa chọn.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Các nhóm phương pháp và tác vụ"
+      ],
+      "flowSteps": [
+        "Nhận email.",
+        "AI phân biệt tính điểm theo các nhãn.",
+        "Ứng dụng dùng nhãn đã chọn để xử lý thư."
+      ],
+      "example": "Một bộ lọc nhận email và dự đoán nhãn spam.",
+      "sourcePages": [
+        7
+      ]
+    },
+    {
+      "id": "generative-ai",
+      "label": "AI tạo sinh (generative AI)",
+      "quickExplanation": "Nhóm hệ thống tạo nội dung dựa trên thông tin được cung cấp.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Các nhóm phương pháp và tác vụ"
+      ],
+      "flowSteps": [
+        "Nhận lời nhắc và ngữ cảnh.",
+        "AI tạo sinh tạo nội dung phù hợp.",
+        "Trả văn bản, hình ảnh hoặc nội dung thuộc kiểu mô hình hỗ trợ."
+      ],
+      "example": "Chatbot nhận mô tả chính sách rồi soạn một lời giải thích ngắn.",
+      "sourcePages": [
+        6,
+        7
+      ]
+    },
+    {
+      "id": "foundation-model",
+      "label": "Mô hình nền tảng (foundation model)",
+      "quickExplanation": "Mô hình được huấn luyện để tái sử dụng cho nhiều tác vụ, có thể qua điều chỉnh hoặc tích hợp vào ứng dụng.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Các nhóm phương pháp và tác vụ"
+      ],
+      "flowSteps": [
+        "Thu thập dữ liệu huấn luyện.",
+        "Huấn luyện mô hình nền tảng.",
+        "Dùng hoặc điều chỉnh mô hình cho tác vụ."
+      ],
+      "example": "Một mô hình ngôn ngữ đã huấn luyện có thể hỗ trợ cả tóm tắt tài liệu và trả lời hỏi đáp.",
+      "sourcePages": [
+        6,
+        15,
+        39
+      ]
+    },
+    {
+      "id": "llm",
+      "label": "Mô hình ngôn ngữ lớn (large language model, LLM)",
+      "quickExplanation": "Mô hình học từ lượng dữ liệu lớn để xử lý ngôn ngữ. Trong luồng sinh của bài, nó nhận chuỗi token và tính điểm cho token kế tiếp.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Các nhóm phương pháp và tác vụ"
+      ],
+      "flowSteps": [
+        "Ứng dụng chuẩn bị ngữ cảnh đã tách token.",
+        "Mô hình ngôn ngữ lớn tạo điểm cho các token ứng viên.",
+        "Bước sinh chọn token và lặp."
+      ],
+      "example": "Dựa vào câu hỏi và phần chính sách đưa vào, LLM sinh câu giải thích đổi hàng.",
+      "sourcePages": [
+        6,
+        15,
+        16,
+        38
+      ]
+    },
+    {
+      "id": "agent",
+      "label": "Tác nhân AI (AI agent)",
+      "quickExplanation": "Hệ thống theo đuổi mục tiêu bằng cách chọn bước xử lý và có thể gọi công cụ hoặc tiếp tục dựa trên kết quả.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Hệ thống tác nhân"
+      ],
+      "flowSteps": [
+        "Nhận mục tiêu và ngữ cảnh.",
+        "Tác nhân AI chọn bước hoặc công cụ.",
+        "Đọc kết quả thực thi và quyết định trả lời hay làm bước kế tiếp."
+      ],
+      "example": "Tác nhân nhận mục tiêu tra đơn, gọi công cụ theo mã đơn, đọc trạng thái rồi trả lời.",
+      "sourcePages": [
+        7,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "id": "tools",
+      "label": "Công cụ (tools)",
+      "quickExplanation": "Chức năng bên ngoài mô hình mà ứng dụng cho phép gọi để tra dữ liệu hoặc thực thi một hành động.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Hệ thống tác nhân"
+      ],
+      "flowSteps": [
+        "Mô hình đề xuất tên thao tác và tham số.",
+        "Ứng dụng gọi công cụ.",
+        "Đưa kết quả về cho tác nhân xử lý tiếp."
+      ],
+      "example": "Công cụ tra đơn nhận mã 123 và trả “đang giao”.",
+      "sourcePages": [
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "id": "memory",
+      "label": "Bộ nhớ (memory)",
+      "quickExplanation": "Dữ liệu hệ thống lưu về trạng thái hoặc lịch sử để có thể sử dụng lại ở các bước hay lượt sau.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Hệ thống tác nhân"
+      ],
+      "flowSteps": [
+        "Lưu dữ liệu đã xảy ra vào bộ nhớ.",
+        "Chọn thông tin liên quan khi có lượt mới.",
+        "Cấp thông tin đó cho bước xử lý tiếp theo."
+      ],
+      "example": "Ứng dụng lưu mã đơn 123 rồi đưa lại vào ngữ cảnh khi khách hỏi “Khi nào tới?”.",
+      "sourcePages": [
+        12,
+        62,
+        71
+      ]
+    },
+    {
+      "id": "token",
+      "label": "Token",
+      "quickExplanation": "Đơn vị mà bộ tách dùng để biểu diễn văn bản, chẳng hạn một từ, một phần từ hoặc dấu câu.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Xử lý ngôn ngữ tự nhiên",
+        "Biểu diễn văn bản"
+      ],
+      "flowSteps": [
+        "Nhận văn bản.",
+        "Tách văn bản thành các token theo từ vựng.",
+        "Đổi mỗi token sang mã để mô hình xử lý."
+      ],
+      "example": "Trong một từ vựng giả định, “Xin chào” gồm token “Xin” và token “ chào”.",
+      "sourcePages": [
+        37,
+        42,
+        43
+      ]
+    },
+    {
+      "id": "tokenizer",
+      "label": "Bộ tách token (tokenizer)",
+      "quickExplanation": "Thành phần đổi văn bản thành chuỗi mã token và có thể giải mã chuỗi mã về văn bản.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Xử lý ngôn ngữ tự nhiên",
+        "Biểu diễn văn bản"
+      ],
+      "flowSteps": [
+        "Cấp văn bản và cấu hình bộ tách token.",
+        "Bộ tách token tìm cách biểu diễn theo từ vựng.",
+        "Trả chuỗi mã token theo thứ tự."
+      ],
+      "example": "Trong từ vựng giả định, tokenizer mã hóa “Xin chào” thành [10, 21].",
+      "sourcePages": [
+        37,
+        42,
+        63
+      ]
+    },
+    {
+      "id": "tokenization",
+      "label": "Tách token (tokenization)",
+      "quickExplanation": "Bước chuyển văn bản thành chuỗi đơn vị theo quy tắc của tokenizer trước khi vào mô hình.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Xử lý ngôn ngữ tự nhiên",
+        "Biểu diễn văn bản"
+      ],
+      "flowSteps": [
+        "Nhận chuỗi ký tự.",
+        "Tách token theo từ vựng và quy tắc đang dùng.",
+        "Trả các mã ứng với các mảnh đã nhận diện."
+      ],
+      "example": "Ở ví dụ giả định, thêm “!” đổi [10, 21] thành [10, 21, 5].",
+      "sourcePages": [
+        37,
+        42,
+        43
+      ]
+    },
+    {
+      "id": "token-id",
+      "label": "Mã token (token ID)",
+      "quickExplanation": "Chỉ số của một token trong từ vựng, dùng để tra biểu diễn hoặc giải mã.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Xử lý ngôn ngữ tự nhiên",
+        "Biểu diễn văn bản"
+      ],
+      "flowSteps": [
+        "Bộ tách ánh xạ một mảnh vào mã token.",
+        "Tra hàng tương ứng trong bảng embedding.",
+        "Đưa vector kết quả vào bước kế tiếp."
+      ],
+      "example": "Mã giả định 21 chọn hàng vector ứng với token “ chào”.",
+      "sourcePages": [
+        18,
+        19,
+        37,
+        63
+      ]
+    },
+    {
+      "id": "transformer",
+      "label": "Transformer",
+      "quickExplanation": "Kiến trúc mạng dùng attention và các lớp biến đổi để xử lý biểu diễn theo ngữ cảnh.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Học sâu",
+        "Kiến trúc Transformer"
+      ],
+      "flowSteps": [
+        "Tạo biểu diễn token mang thông tin vị trí.",
+        "Các khối Transformer kết hợp và biến đổi biểu diễn.",
+        "Chuyển biểu diễn cuối sang đầu ra của tác vụ."
+      ],
+      "example": "Trong mô hình sinh, chuỗi mã token qua các khối Transformer trước khi có điểm cho token mới.",
+      "sourcePages": [
+        16,
+        17,
+        20
+      ]
+    },
+    {
+      "id": "embedding",
+      "label": "Vector biểu diễn (embedding)",
+      "quickExplanation": "Dãy số học được để biểu diễn token, tra cứu theo mã token.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Học sâu",
+        "Kiến trúc Transformer"
+      ],
+      "flowSteps": [
+        "Nhận mã token.",
+        "Tra vector biểu diễn trong bảng.",
+        "Chuyển vector cùng thông tin vị trí sang lớp tiếp theo."
+      ],
+      "example": "PDF dùng vector [0,9; 0,1] minh họa embedding của “mèo”.",
+      "sourcePages": [
+        18,
+        19,
+        20
+      ]
+    },
+    {
+      "id": "positional-encoding",
+      "label": "Mã hóa vị trí (positional encoding)",
+      "quickExplanation": "Cách đưa thông tin thứ tự vào biểu diễn. Trong hình nguồn, mô hình cộng vector vị trí vào embedding.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Học sâu",
+        "Kiến trúc Transformer"
+      ],
+      "flowSteps": [
+        "Xác định thứ tự của token.",
+        "Tạo mã hóa vị trí theo cơ chế ở trang 20.",
+        "Cộng E và P để có X đưa vào self-attention."
+      ],
+      "example": "Cùng E = [0,9; 0,1], cộng P = [0,1; 0,2] cho X = [1,0; 0,3].",
+      "sourcePages": [
+        18,
+        19,
+        20
+      ]
+    },
+    {
+      "id": "encoder",
+      "label": "Bộ mã hóa (encoder)",
+      "quickExplanation": "Phần biến chuỗi đầu vào thành các biểu diễn theo ngữ cảnh.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Học sâu",
+        "Kiến trúc Transformer"
+      ],
+      "flowSteps": [
+        "Nhận biểu diễn các token đầu vào.",
+        "Bộ mã hóa kết hợp thông tin theo ngữ cảnh.",
+        "Trả dãy biểu diễn cho tác vụ hoặc cho decoder."
+      ],
+      "example": "Ở hình encoder–decoder, biểu diễn từ câu nguồn đi sang lớp chú ý chéo của decoder.",
+      "sourcePages": [
+        16,
+        17
+      ]
+    },
+    {
+      "id": "decoder",
+      "label": "Bộ giải mã (decoder)",
+      "quickExplanation": "Phần tạo các biểu diễn cho chuỗi đầu ra. Trong mô hình encoder–decoder, nó còn có thể dùng biểu diễn từ encoder.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Học sâu",
+        "Kiến trúc Transformer"
+      ],
+      "flowSteps": [
+        "Nhận biểu diễn chuỗi đã có ở phía đầu ra.",
+        "Bộ giải mã dùng attention với mặt nạ và có thể dùng đầu ra encoder qua chú ý chéo.",
+        "Tạo biểu diễn dẫn đến phân phối token tiếp."
+      ],
+      "example": "Khi dịch, decoder dùng các token đích đã có và thông tin câu nguồn để tạo điểm cho token kế tiếp.",
+      "sourcePages": [
+        16,
+        17,
+        35
+      ]
+    },
+    {
+      "id": "decoder-only",
+      "label": "Kiến trúc chỉ dùng bộ giải mã (decoder-only)",
+      "quickExplanation": "Kiến trúc sinh văn bản từ chuỗi hiện có bằng các khối decoder với mặt nạ nhân quả.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Học sâu",
+        "Kiến trúc Transformer"
+      ],
+      "flowSteps": [
+        "Nhận token ngữ cảnh.",
+        "Kiến trúc chỉ dùng bộ giải mã chỉ cho mỗi vị trí dùng token hiện tại và các token đứng trước.",
+        "Dựa vào biểu diễn cuối để dự đoán token tiếp."
+      ],
+      "example": "GPT‑1 ở hình phải trang 17 đưa embedding văn bản và vị trí lên các khối decoder rồi dự đoán.",
+      "sourcePages": [
+        15,
+        16,
+        17,
+        35
+      ]
+    },
+    {
+      "id": "ffn",
+      "label": "Mạng truyền thẳng (feed-forward network, FFN)",
+      "quickExplanation": "Mạng con biến đổi phi tuyến vector tại từng vị trí trong một khối Transformer.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Học sâu",
+        "Kiến trúc Transformer"
+      ],
+      "flowSteps": [
+        "Nhận vector tại một vị trí.",
+        "Mạng truyền thẳng biến đổi vector đó.",
+        "Trả vector đã biến đổi cho phần còn lại của khối."
+      ],
+      "example": "Sau khi attention trộn thông tin của câu, FFN xử lý riêng vector tại vị trí “mèo”.",
+      "sourcePages": [
+        16,
+        17
+      ]
+    },
+    {
+      "id": "linear-projection",
+      "label": "Phép chiếu tuyến tính (linear projection)",
+      "quickExplanation": "Phép biến đổi vector bằng ma trận học được để đổi không gian biểu diễn hoặc trộn các đặc trưng.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Học sâu",
+        "Kiến trúc Transformer"
+      ],
+      "flowSteps": [
+        "Nhận vector hoặc ma trận biểu diễn.",
+        "Áp dụng phép chiếu tuyến tính bằng ma trận trọng số đã học.",
+        "Trả biểu diễn ở không gian đích."
+      ],
+      "example": "Sau khi nối vector các đầu attention, nhân với ma trận đầu ra để trộn chúng.",
+      "sourcePages": [
+        22,
+        36
+      ]
+    },
+    {
+      "id": "self-attention",
+      "label": "Cơ chế tự chú ý (self-attention)",
+      "quickExplanation": "Cơ chế dùng các vị trí trong cùng chuỗi để tạo biểu diễn giàu ngữ cảnh cho mỗi vị trí.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Học sâu",
+        "Transformer",
+        "Cơ chế chú ý"
+      ],
+      "flowSteps": [
+        "Chiếu X từ cùng một chuỗi thành Q, K, V.",
+        "Cơ chế tự chú ý tính trọng số từ Q và K.",
+        "Trộn các V theo trọng số, trả vector tại từng vị trí."
+      ],
+      "example": "Hàng của “Tôi” trong ví dụ PDF thu trọng số trên “Tôi”, “yêu”, “AI” rồi trộn ba V.",
+      "sourcePages": [
+        21,
+        22,
+        23,
+        28,
+        34
+      ]
+    },
+    {
+      "id": "query",
+      "label": "Truy vấn (query, Q)",
+      "quickExplanation": "Vector biểu thị thông tin một vị trí đang tìm khi so với các khóa.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Học sâu",
+        "Transformer",
+        "Cơ chế chú ý"
+      ],
+      "flowSteps": [
+        "Chiếu X qua ma trận WQ để có truy vấn.",
+        "So từng truy vấn với các khóa.",
+        "Đưa điểm so khớp sang bước chia tỷ lệ."
+      ],
+      "example": "Query [1, 0] của “Tôi” so với ba khóa trong ví dụ trang 29–34.",
+      "sourcePages": [
+        22,
+        23,
+        24
+      ]
+    },
+    {
+      "id": "key",
+      "label": "Khóa (key, K)",
+      "quickExplanation": "Vector dùng để so mức phù hợp với truy vấn của vị trí đang xét.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Học sâu",
+        "Transformer",
+        "Cơ chế chú ý"
+      ],
+      "flowSteps": [
+        "Chiếu X qua ma trận WK để có khóa.",
+        "Tính tích vô hướng giữa query và từng khóa.",
+        "Trả các điểm tương ứng với các vị trí được xét."
+      ],
+      "example": "Khóa [1, 1] của “yêu” cho điểm 1 trước query [1, 0].",
+      "sourcePages": [
+        22,
+        23,
+        24
+      ]
+    },
+    {
+      "id": "value",
+      "label": "Giá trị (value, V)",
+      "quickExplanation": "Vector mang phần thông tin được trộn sau khi đã có trọng số chú ý.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Học sâu",
+        "Transformer",
+        "Cơ chế chú ý"
+      ],
+      "flowSteps": [
+        "Chiếu X qua ma trận WV để có giá trị.",
+        "Đổi điểm chú ý thành trọng số.",
+        "Nhân từng giá trị với trọng số rồi cộng."
+      ],
+      "example": "Giá trị [1, 1] của “yêu” đóng góp vào cả hai tọa độ của vector đầu ra.",
+      "sourcePages": [
+        22,
+        23,
+        28,
+        34
+      ]
+    },
+    {
+      "id": "attention-score",
+      "label": "Điểm chú ý (attention score)",
+      "quickExplanation": "Điểm so khớp của một cặp truy vấn–khóa trước khi chuẩn hóa sang trọng số.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Học sâu",
+        "Transformer",
+        "Cơ chế chú ý"
+      ],
+      "flowSteps": [
+        "Nhận Q và K.",
+        "Tính điểm chú ý bằng tích vô hướng.",
+        "Chia tỷ lệ, áp dụng mặt nạ nếu có, rồi chuẩn hóa."
+      ],
+      "example": "Trong ví dụ, hàng điểm thô của “Tôi” là [1, 1, 0].",
+      "sourcePages": [
+        22,
+        23,
+        24,
+        27
+      ]
+    },
+    {
+      "id": "scaled-dot-product",
+      "label": "Tích vô hướng có chia tỷ lệ (scaled dot product)",
+      "quickExplanation": "So hai vector bằng tích vô hướng rồi chia cho căn bậc hai của số chiều khóa để giảm độ lớn của điểm.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Học sâu",
+        "Transformer",
+        "Cơ chế chú ý"
+      ],
+      "flowSteps": [
+        "Nhận vector truy vấn và khóa.",
+        "Tính tích vô hướng có chia tỷ lệ.",
+        "Đưa điểm đã chia sang mặt nạ hoặc softmax."
+      ],
+      "example": "Khi số chiều khóa bằng 2, điểm 1 trở thành gần 0,7071.",
+      "sourcePages": [
+        23,
+        24,
+        25,
+        26
+      ]
+    },
+    {
+      "id": "softmax",
+      "label": "Softmax",
+      "quickExplanation": "Đổi một nhóm điểm thành các trọng số hoặc xác suất có tổng bằng 1 bằng hàm mũ và chuẩn hóa.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Học sâu",
+        "Transformer",
+        "Cơ chế chú ý"
+      ],
+      "flowSteps": [
+        "Nhận một hàng điểm.",
+        "Softmax lấy hàm mũ và chia từng giá trị cho tổng của hàng.",
+        "Trả hàng trọng số theo đúng thứ tự các vị trí."
+      ],
+      "example": "Với điểm [1, 2, −∞], softmax cho xấp xỉ [0,2689; 0,7311; 0].",
+      "sourcePages": [
+        23,
+        25,
+        27,
+        30,
+        35
+      ]
+    },
+    {
+      "id": "causal-mask",
+      "label": "Mặt nạ nhân quả (causal mask)",
+      "quickExplanation": "Quy tắc chặn các vị trí ở tương lai khi tự chú ý trong mô hình sinh từ trái sang phải.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Học sâu",
+        "Transformer",
+        "Cơ chế chú ý"
+      ],
+      "flowSteps": [
+        "Nhận hàng điểm theo thứ tự token.",
+        "Mặt nạ nhân quả giữ các vị trí đến hiện tại và chặn vị trí sau đó.",
+        "Softmax đổi hàng đã che thành trọng số để trộn V."
+      ],
+      "example": "Ở hàng “yêu” của chuỗi “Tôi yêu AI”, cột “AI” nhận điểm −∞ và trọng số 0.",
+      "sourcePages": [
+        17,
+        23,
+        35
+      ]
+    },
+    {
+      "id": "multi-head",
+      "label": "Chú ý nhiều đầu (multi-head attention)",
+      "quickExplanation": "Dùng nhiều đầu attention chạy song song trên cùng biểu diễn, sau đó nối và chiếu kết quả.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Học sâu",
+        "Transformer",
+        "Cơ chế chú ý"
+      ],
+      "flowSteps": [
+        "Cùng biểu diễn đi vào nhiều bộ chiếu Q, K, V.",
+        "Chú ý nhiều đầu chạy attention ở từng nhánh.",
+        "Nối các vector đầu ra rồi chiếu tuyến tính."
+      ],
+      "example": "Trang 36 minh họa các đầu có thể học những quan hệ khác nhau như liên hệ đại từ và vị trí.",
+      "sourcePages": [
+        22,
+        23,
+        36
+      ]
+    },
+    {
+      "id": "logits",
+      "label": "Điểm đầu ra (logits)",
+      "quickExplanation": "Điểm chưa chuẩn hóa mà mô hình gán cho các token trong từ vựng ở vị trí cần dự đoán.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Mô hình ngôn ngữ lớn",
+        "Suy diễn và sinh văn bản"
+      ],
+      "flowSteps": [
+        "Mô hình tính biểu diễn tại vị trí dự đoán.",
+        "Lớp đầu ra tạo điểm đầu ra cho các ứng viên.",
+        "Chuyển các điểm thành phân phối hoặc dùng chúng để chọn token."
+      ],
+      "example": "Giả sử trong một lượt sinh, điểm cho “ Nam” cao hơn điểm cho “ Bắc”.",
+      "sourcePages": [
+        17,
+        38,
+        58
+      ]
+    },
+    {
+      "id": "next-token",
+      "label": "Dự đoán token kế tiếp (next-token prediction)",
+      "quickExplanation": "Tính điểm hoặc phân phối cho đơn vị tiếp theo dựa trên ngữ cảnh đang có.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Mô hình ngôn ngữ lớn",
+        "Suy diễn và sinh văn bản"
+      ],
+      "flowSteps": [
+        "Nhận chuỗi ngữ cảnh.",
+        "Dự đoán token kế tiếp qua Transformer và lớp đầu ra.",
+        "Đưa phân phối sang quy tắc chọn."
+      ],
+      "example": "Với câu dở dang “Hà Nội là thủ đô của”, mô hình có thể xếp “ Việt” cao trong nhóm ứng viên giả định.",
+      "sourcePages": [
+        16,
+        17,
+        38
+      ]
+    },
+    {
+      "id": "autoregressive",
+      "label": "Sinh tự hồi quy (autoregressive generation)",
+      "quickExplanation": "Cách sinh nhiều token bằng việc nối token vừa chọn vào ngữ cảnh dùng cho vòng sau.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Mô hình ngôn ngữ lớn",
+        "Suy diễn và sinh văn bản"
+      ],
+      "flowSteps": [
+        "Nhận chuỗi ngữ cảnh và tính phân phối.",
+        "Sinh tự hồi quy chọn và nối một token mới.",
+        "Lặp trên ngữ cảnh đã nối đến khi dừng."
+      ],
+      "example": "Sinh “ Việt”, nối vào câu, rồi sinh “ Nam” từ ngữ cảnh đã dài thêm.",
+      "sourcePages": [
+        35,
+        38
+      ]
+    },
+    {
+      "id": "sampling",
+      "label": "Lấy mẫu (sampling)",
+      "quickExplanation": "Chọn token ngẫu nhiên theo xác suất do quy tắc sinh xác định.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Mô hình ngôn ngữ lớn",
+        "Suy diễn và sinh văn bản"
+      ],
+      "flowSteps": [
+        "Tạo phân phối ứng viên.",
+        "Lấy mẫu một token theo xác suất.",
+        "Nối token đã chọn và tiếp tục nếu chưa dừng."
+      ],
+      "example": "Trong phân phối 0,75 và 0,25, ứng viên đầu được chọn thường xuyên hơn nếu lấy mẫu nhiều lần.",
+      "sourcePages": [
+        38,
+        57,
+        58
+      ]
+    },
+    {
+      "id": "temperature",
+      "label": "Nhiệt độ lấy mẫu (temperature)",
+      "quickExplanation": "Tham số điều chỉnh độ tập trung của phân phối trước bước chọn token.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Mô hình ngôn ngữ lớn",
+        "Suy diễn và sinh văn bản"
+      ],
+      "flowSteps": [
+        "Nhận điểm đầu ra.",
+        "Áp dụng nhiệt độ lấy mẫu khi tạo phân phối.",
+        "Chọn token theo quy tắc của mô hình hoặc dịch vụ."
+      ],
+      "example": "Với cùng một bộ điểm, nhiệt độ thấp hơn thường làm ứng viên điểm cao chiếm tỷ lệ lớn hơn.",
+      "sourcePages": [
+        38,
+        57,
+        58
+      ]
+    },
+    {
+      "id": "top-p",
+      "label": "Lấy mẫu hạt nhân (nucleus sampling, top-p)",
+      "quickExplanation": "Giữ nhóm nhỏ nhất các ứng viên có xác suất cao nhất sao cho tổng xác suất đạt ngưỡng, sau đó chuẩn hóa lại để lấy mẫu.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Mô hình ngôn ngữ lớn",
+        "Suy diễn và sinh văn bản"
+      ],
+      "flowSteps": [
+        "Sắp ứng viên theo xác suất giảm dần.",
+        "Lấy mẫu hạt nhân giữ ứng viên đến khi đạt ngưỡng tích lũy.",
+        "Chuẩn hóa lại phần giữ được rồi lấy một token."
+      ],
+      "example": "Với phân phối 0,60, 0,20, 0,13, 0,07 và ngưỡng 0,8, giữ hai ứng viên đầu, rồi được 0,75 và 0,25.",
+      "sourcePages": [
+        57,
+        58
+      ]
+    },
+    {
+      "id": "pretraining",
+      "label": "Tiền huấn luyện (pre-training)",
+      "quickExplanation": "Giai đoạn dùng dữ liệu lớn để học tham số nền. Với mô hình sinh trong bài, một mục tiêu học là dự đoán token kế tiếp.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Mô hình ngôn ngữ lớn",
+        "Huấn luyện và căn chỉnh"
+      ],
+      "flowSteps": [
+        "Cấp văn bản và chuyển thành token.",
+        "Tiền huấn luyện lặp dự đoán, tính lỗi và cập nhật trọng số.",
+        "Thu được mô hình nền để dùng hoặc điều chỉnh tiếp."
+      ],
+      "example": "Từ một đoạn văn bản, phần đi trước làm ngữ cảnh và token thực tế tiếp theo làm đích dự đoán.",
+      "sourcePages": [
+        15,
+        38,
+        39
+      ]
+    },
+    {
+      "id": "sft",
+      "label": "Tinh chỉnh có giám sát (supervised fine-tuning, SFT)",
+      "quickExplanation": "Điều chỉnh mô hình có sẵn bằng các ví dụ đầu vào đi kèm đầu ra mong muốn.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Mô hình ngôn ngữ lớn",
+        "Huấn luyện và căn chỉnh"
+      ],
+      "flowSteps": [
+        "Chuẩn bị cặp yêu cầu và phản hồi mẫu.",
+        "Tinh chỉnh có giám sát cập nhật trọng số dựa trên ví dụ.",
+        "Thu được mô hình quen với kiểu phản hồi mong muốn."
+      ],
+      "example": "Cho mô hình nhiều cặp yêu cầu tóm tắt và bản tóm tắt mẫu để học cách trình bày.",
+      "sourcePages": [
+        15,
+        39
+      ]
+    },
+    {
+      "id": "rlhf",
+      "label": "Học tăng cường từ phản hồi con người (reinforcement learning from human feedback, RLHF)",
+      "quickExplanation": "Nhóm phương pháp dùng tín hiệu từ đánh giá của con người rồi dùng học tăng cường để điều chỉnh phản hồi của mô hình.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Mô hình ngôn ngữ lớn",
+        "Huấn luyện và căn chỉnh"
+      ],
+      "flowSteps": [
+        "Thu thập phản hồi hoặc xếp hạng.",
+        "Học tăng cường từ phản hồi con người dùng tín hiệu thưởng để cập nhật mô hình.",
+        "Thu được mô hình đã điều chỉnh theo tín hiệu đánh giá."
+      ],
+      "example": "Người đánh giá ưu tiên câu trả lời thừa nhận thiếu dữ kiện hơn câu tự bịa ngày giao hàng.",
+      "sourcePages": [
+        15,
+        39,
+        76
+      ]
+    },
+    {
+      "id": "dpo",
+      "label": "Tối ưu trực tiếp theo sở thích (direct preference optimization, DPO)",
+      "quickExplanation": "Phương pháp căn chỉnh mô hình trực tiếp trên các cặp phản hồi được ưa thích và ít được ưa thích.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Mô hình ngôn ngữ lớn",
+        "Huấn luyện và căn chỉnh"
+      ],
+      "flowSteps": [
+        "Chuẩn bị yêu cầu và các cặp phản hồi được xếp thứ tự.",
+        "Tối ưu trực tiếp theo sở thích điều chỉnh độ ưu tiên phản hồi qua dữ liệu cặp.",
+        "Thu được mô hình đã căn chỉnh."
+      ],
+      "example": "Cùng một yêu cầu tra đơn, ưu tiên câu nêu đúng dữ kiện đã cho so với câu tự thêm trạng thái.",
+      "sourcePages": [
+        39,
+        76
+      ]
+    },
+    {
+      "id": "cutoff",
+      "label": "Mốc kiến thức (knowledge cutoff)",
+      "quickExplanation": "Mốc tham khảo về phạm vi thời gian của tri thức học trong dữ liệu huấn luyện. Kiến thức về sự kiện mới có thể được đưa vào qua ngữ cảnh hoặc công cụ.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Mô hình ngôn ngữ lớn",
+        "Giới hạn suy diễn"
+      ],
+      "flowSteps": [
+        "Xác định dữ kiện có thể mới hơn mốc kiến thức.",
+        "Cung cấp dữ liệu cập nhật bằng ngữ cảnh hoặc công cụ.",
+        "Đối chiếu phản hồi với dữ kiện vừa cấp."
+      ],
+      "example": "Cung cấp chính sách đổi hàng mới trong lượt hỏi để mô hình có dữ kiện sử dụng.",
+      "sourcePages": [
+        40
+      ]
+    },
+    {
+      "id": "hallucination",
+      "label": "Hiện tượng bịa thông tin (hallucination)",
+      "quickExplanation": "Mô hình sinh nội dung có vẻ hợp lý nhưng sai hoặc thiếu căn cứ trong dữ kiện liên quan.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Mô hình ngôn ngữ lớn",
+        "Giới hạn suy diễn"
+      ],
+      "flowSteps": [
+        "Mô hình sinh câu trả lời.",
+        "Hiện tượng bịa thông tin có thể xuất hiện khi mô hình thêm một khẳng định thiếu căn cứ.",
+        "Đối chiếu khẳng định với tài liệu hoặc kết quả tra cứu."
+      ],
+      "example": "Chatbot nói đơn sẽ đến thứ Sáu trong khi phản hồi tra cứu chỉ có “đang giao”.",
+      "sourcePages": [
+        38,
+        40
+      ]
+    },
+    {
+      "id": "context-window",
+      "label": "Cửa sổ ngữ cảnh (context window)",
+      "quickExplanation": "Ngân sách token mô hình có thể xử lý trong một lượt. Khi thiết kế yêu cầu, dự trù độ dài đầu vào cùng phần sinh dự kiến.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Mô hình ngôn ngữ lớn",
+        "Giới hạn suy diễn"
+      ],
+      "flowSteps": [
+        "Đếm token của câu hỏi, lịch sử và tài liệu.",
+        "Đối chiếu tổng đầu vào cộng phần dự trù với cửa sổ ngữ cảnh.",
+        "Rút bớt hoặc chia đầu vào nếu vượt ngân sách."
+      ],
+      "example": "Với ngân sách giả định 1.000 token và dự trù 200 token sinh, chừa tối đa 800 token cho đầu vào.",
+      "sourcePages": [
+        40,
+        42,
+        50
+      ]
+    },
+    {
+      "id": "input-token",
+      "label": "Token đầu vào (input token)",
+      "quickExplanation": "Đơn vị token trong dữ liệu được đưa vào mô hình ở một lượt gọi.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Ứng dụng mô hình ngôn ngữ",
+        "Vận hành và đo lường"
+      ],
+      "flowSteps": [
+        "Ứng dụng tập hợp dữ liệu đưa vào.",
+        "Bộ tách tạo token đầu vào.",
+        "Dùng số lượng đầu vào để theo dõi dung lượng và tính phí."
+      ],
+      "example": "50 token câu hỏi + 300 lời nhắc hệ thống + 800 tài liệu thành 1.150 token vào trong ví dụ trang 45.",
+      "sourcePages": [
+        42,
+        44,
+        45,
+        51,
+        56,
+        61
+      ]
+    },
+    {
+      "id": "output-token",
+      "label": "Token đầu ra (output token)",
+      "quickExplanation": "Đơn vị token do mô hình sinh, được theo dõi riêng trong ví dụ tính giá.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Ứng dụng mô hình ngôn ngữ",
+        "Vận hành và đo lường"
+      ],
+      "flowSteps": [
+        "Mô hình sinh từng token đầu ra.",
+        "Dịch vụ báo số lượng được tính trong lượt.",
+        "Nhân số lượng với đơn giá đầu ra khi ước tính phí."
+      ],
+      "example": "1.000 lượt × 200 token đầu ra thành 200.000 token mỗi ngày.",
+      "sourcePages": [
+        42,
+        44,
+        45,
+        51,
+        56,
+        61
+      ]
+    },
+    {
+      "id": "token-usage",
+      "label": "Thống kê token (token usage)",
+      "quickExplanation": "Dữ liệu cho biết số token đã dùng trong lượt theo các trường do dịch vụ trả.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Ứng dụng mô hình ngôn ngữ",
+        "Vận hành và đo lường"
+      ],
+      "flowSteps": [
+        "Hoàn thành lượt sinh hoặc đến sự kiện báo số liệu.",
+        "Dịch vụ trả thống kê token.",
+        "Ứng dụng đọc các nhóm số lượng để theo dõi hoặc tính phí."
+      ],
+      "example": "Trong phản hồi giả lập, 50 token vào và 10 token ra cho tổng 60.",
+      "sourcePages": [
+        53,
+        56,
+        61
+      ]
+    },
+    {
+      "id": "latency",
+      "label": "Độ trễ (latency)",
+      "quickExplanation": "Thời gian đo được từ lúc bắt đầu một thao tác đến mốc đã chọn, như nhận chữ đầu hoặc kết thúc phản hồi.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Ứng dụng mô hình ngôn ngữ",
+        "Vận hành và đo lường"
+      ],
+      "flowSteps": [
+        "Ghi thời điểm gửi yêu cầu.",
+        "Chọn mốc nhận chữ đầu hoặc xong phản hồi.",
+        "Tính độ trễ bằng thời điểm mốc trừ thời điểm gửi."
+      ],
+      "example": "Một chatbot hiện phần chữ đầu sau 0,6 giây và ghép xong sau 2 giây. Hai thời gian đo trả lời hai câu hỏi khác nhau.",
+      "sourcePages": [
+        46,
+        48,
+        53,
+        64,
+        73
+      ]
+    },
+    {
+      "id": "api-call",
+      "label": "Lượt gọi API (API call)",
+      "quickExplanation": "Một lần ứng dụng gửi yêu cầu đến dịch vụ và nhận kết quả theo giao diện công bố.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Ứng dụng mô hình ngôn ngữ",
+        "Giao tiếp với mô hình qua API"
+      ],
+      "flowSteps": [
+        "Chuẩn bị yêu cầu và thông tin xác thực.",
+        "Ứng dụng thực hiện lượt gọi API.",
+        "Đọc phản hồi và dữ liệu sử dụng có trong lượt."
+      ],
+      "example": "Gửi yêu cầu hỏi trạng thái đơn cùng dữ liệu ngữ cảnh và nhận văn bản trả lời.",
+      "sourcePages": [
+        53,
+        55,
+        56,
+        61
+      ]
+    },
+    {
+      "id": "api-key",
+      "label": "Khóa API (API key)",
+      "quickExplanation": "Thông tin xác thực mà máy khách dùng để truy cập dịch vụ API.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Ứng dụng mô hình ngôn ngữ",
+        "Giao tiếp với mô hình qua API"
+      ],
+      "flowSteps": [
+        "Nạp khóa API vào cấu hình máy khách.",
+        "Máy khách dùng thông tin xác thực khi gửi yêu cầu.",
+        "Dịch vụ xác thực trước khi xử lý."
+      ],
+      "example": "Ví dụ trang 55 đọc khóa từ biến môi trường OPENAI_API_KEY trước khi tạo client.",
+      "sourcePages": [
+        54,
+        55,
+        60
+      ]
+    },
+    {
+      "id": "request",
+      "label": "Yêu cầu (request)",
+      "quickExplanation": "Dữ liệu gửi đi để dịch vụ biết mô hình cần dùng, nội dung làm việc và các thiết lập liên quan.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Ứng dụng mô hình ngôn ngữ",
+        "Giao tiếp với mô hình qua API"
+      ],
+      "flowSteps": [
+        "Tập hợp mô hình, tin nhắn và tùy chọn.",
+        "Đóng gói yêu cầu theo cấu trúc API.",
+        "Gửi đến dịch vụ để xử lý."
+      ],
+      "example": "messages có một mục role là user và content là “Hello!”.",
+      "sourcePages": [
+        53,
+        55,
+        56,
+        59
+      ]
+    },
+    {
+      "id": "response",
+      "label": "Phản hồi (response)",
+      "quickExplanation": "Dữ liệu dịch vụ gửi lại sau khi xử lý yêu cầu, có thể chứa nội dung và thông tin về lượt gọi.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Ứng dụng mô hình ngôn ngữ",
+        "Giao tiếp với mô hình qua API"
+      ],
+      "flowSteps": [
+        "Dịch vụ xử lý yêu cầu.",
+        "API tạo phản hồi theo cấu trúc của dịch vụ.",
+        "Ứng dụng trích văn bản và các trường cần dùng."
+      ],
+      "example": "Ví dụ nguyên khối của OpenAI lấy văn bản ở choices[0].message.content.",
+      "sourcePages": [
+        53,
+        55,
+        56,
+        59,
+        61
+      ]
+    },
+    {
+      "id": "system-prompt",
+      "label": "Lời nhắc hệ thống (system prompt)",
+      "quickExplanation": "Chỉ dẫn của ứng dụng về cách xử lý hoặc trả lời trong ngữ cảnh trao cho mô hình.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Ứng dụng mô hình ngôn ngữ",
+        "Giao tiếp với mô hình qua API"
+      ],
+      "flowSteps": [
+        "Ứng dụng chuẩn bị lời nhắc hệ thống và câu hỏi.",
+        "Đóng gói theo vai trò và cú pháp API.",
+        "Mô hình dùng chỉ dẫn trong ngữ cảnh khi sinh."
+      ],
+      "example": "“Chỉ trả lời dựa trên dữ liệu trạng thái đơn được cung cấp.”",
+      "sourcePages": [
+        45,
+        53,
+        56
+      ]
+    },
+    {
+      "id": "chat-history",
+      "label": "Lịch sử hội thoại (chat history)",
+      "quickExplanation": "Các tin nhắn trước đó được lưu và có thể đưa lại vào yêu cầu sau.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Ứng dụng mô hình ngôn ngữ",
+        "Giao tiếp với mô hình qua API"
+      ],
+      "flowSteps": [
+        "Lưu tin người dùng và câu trả lời hoàn chỉnh.",
+        "Chọn lịch sử hội thoại cần giữ cho lượt mới.",
+        "Gửi lịch sử cùng câu hỏi mới."
+      ],
+      "example": "Thêm lượt nói về đơn 123 vào messages trước câu “Khi nào đến?”.",
+      "sourcePages": [
+        45,
+        56,
+        62,
+        71
+      ]
+    },
+    {
+      "id": "finish-reason",
+      "label": "Lý do kết thúc (finish reason)",
+      "quickExplanation": "Trường báo lý do lượt sinh kết thúc theo quy ước của API.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Ứng dụng mô hình ngôn ngữ",
+        "Giao tiếp với mô hình qua API"
+      ],
+      "flowSteps": [
+        "Mô hình dừng do một điều kiện sinh hoặc giới hạn.",
+        "API đưa lý do kết thúc vào phản hồi.",
+        "Ứng dụng đọc trường này để quyết định cách trình bày kết quả."
+      ],
+      "example": "Trong ví dụ Chat Completions, length là dấu hiệu để kiểm giới hạn sinh đã đặt.",
+      "sourcePages": [
+        53,
+        56,
+        61
+      ]
+    },
+    {
+      "id": "self-hosting",
+      "label": "Tự lưu trữ mô hình (self-hosting)",
+      "quickExplanation": "Tự vận hành môi trường chạy mô hình. Ví dụ nguồn cho bước suy diễn cục bộ, có thể thêm lớp phục vụ nếu ứng dụng cần gọi qua API.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Ứng dụng mô hình ngôn ngữ",
+        "Triển khai chatbot"
+      ],
+      "flowSteps": [
+        "Chuẩn bị môi trường tự lưu trữ mô hình và nạp trọng số.",
+        "Chuyển câu nhập thành mã token rồi chạy mô hình.",
+        "Giải mã kết quả, trả cho ứng dụng trực tiếp hoặc qua lớp phục vụ."
+      ],
+      "example": "Tải tokenizer và mô hình về môi trường của mình, đưa mã token vào generate rồi giải mã kết quả.",
+      "sourcePages": [
+        47,
+        60,
+        63
+      ]
+    },
+    {
+      "id": "cli",
+      "label": "Giao diện dòng lệnh (command-line interface, CLI)",
+      "quickExplanation": "Giao diện nhận lệnh hoặc văn bản gõ và in kết quả trong cửa sổ dòng lệnh.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Ứng dụng mô hình ngôn ngữ",
+        "Triển khai chatbot"
+      ],
+      "flowSteps": [
+        "Giao diện dòng lệnh nhận một dòng nhập.",
+        "Ứng dụng xử lý lệnh thoát hoặc gọi mô hình.",
+        "In kết quả rồi chờ lượt tiếp theo."
+      ],
+      "example": "Chatbot hiện You:, nhận câu hỏi và thoát khi người dùng gõ quit.",
+      "sourcePages": [
+        62,
+        71,
+        73
+      ]
+    },
+    {
+      "id": "streaming",
+      "label": "Truyền phản hồi từng phần (streaming)",
+      "quickExplanation": "Cách chuyển đầu ra đến ứng dụng theo từng phần khi phản hồi đang được tạo.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Ứng dụng mô hình ngôn ngữ",
+        "Triển khai chatbot"
+      ],
+      "flowSteps": [
+        "Bật chế độ truyền phản hồi từng phần trong yêu cầu.",
+        "Đọc từng sự kiện và hiện phần văn bản có mặt.",
+        "Ghép lại thành câu hoàn chỉnh để lưu lịch sử."
+      ],
+      "example": "Chatbot in “Đơn” rồi thêm “ 123 đang giao” khi các phần còn lại tới.",
+      "sourcePages": [
+        53,
+        64,
+        71,
+        73
+      ]
+    },
+    {
+      "id": "chunk",
+      "label": "Gói dữ liệu (chunk)",
+      "quickExplanation": "Một phần của luồng phản hồi. Nó có thể mang đoạn văn bản, dữ liệu điều khiển hoặc một sự kiện không có chữ.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Ứng dụng mô hình ngôn ngữ",
+        "Triển khai chatbot"
+      ],
+      "flowSteps": [
+        "Nhận một gói dữ liệu từ luồng.",
+        "Trích phần văn bản nếu có.",
+        "Nối văn bản vào bộ đệm hoặc xử lý metadata phù hợp."
+      ],
+      "example": "Gói chứa “ 123” được nối sau gói chứa “Đơn”. Gói rỗng không làm bộ đệm đổi.",
+      "sourcePages": [
+        53,
+        64
+      ]
+    },
+    {
+      "id": "vibe-coding",
+      "label": "Vibe Coding",
+      "quickExplanation": "Cách phát triển phần mềm bằng việc diễn đạt yêu cầu, cho AI sinh mã, thử rồi điều chỉnh dựa trên kết quả.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Phát triển phần mềm với AI",
+        "Thực hành"
+      ],
+      "flowSteps": [
+        "Vibe Coding bắt đầu bằng ý định, ngữ cảnh và kết quả mong muốn.",
+        "AI sinh mã để chạy thử.",
+        "Người phát triển đọc, thử và tinh chỉnh đến khi đạt yêu cầu."
+      ],
+      "example": "Mô tả chatbot CLI có lịch sử, streaming và quit, rồi sửa lời nhắc khi chương trình không giữ lượt trước.",
+      "sourcePages": [
+        66,
+        68,
+        69,
+        70,
+        71
+      ]
+    },
+    {
+      "id": "human-review",
+      "label": "Rà soát của con người (human review)",
+      "quickExplanation": "Bước người làm kiểm tra mã và hành vi thực tế theo yêu cầu trước khi chốt.",
+      "knowledgePath": [
+        "Trí tuệ nhân tạo",
+        "Phát triển phần mềm với AI",
+        "Thực hành"
+      ],
+      "flowSteps": [
+        "Nhận mã và các hành vi mong muốn.",
+        "Rà soát của con người đối chiếu kết quả chạy thử với yêu cầu.",
+        "Chấp nhận phần đã đạt hoặc mô tả lỗi để sửa tiếp."
+      ],
+      "example": "Thử lần lượt chunk rỗng, câu hỏi tiếp nối và quit để kiểm chatbot.",
+      "sourcePages": [
+        66,
+        68,
+        69,
+        70,
+        71
+      ]
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "day": 10,
+  "questions": [
+    {
+      "id": "d10-stage-evidence",
+      "prompt": "Chuỗi cà phê Mộc làm trợ lý đọc ảnh hóa đơn nhập hàng. Nhóm kể bốn việc:\nA. Cho trợ lý đọc 30 ảnh hóa đơn lưu sẵn để xem có trích được tổng tiền không.\nB. Đưa quản lý quán bấm thử màn hình với dữ liệu giả, chưa nối kho thật.\nC. Hai quán dùng với hóa đơn thật trong ba tuần, có kế toán kiểm và ngày xem lại.\nD. Cả 40 quán dùng hằng ngày, có người trực và giám sát.\n\n1. Gọi tên giai đoạn của từng việc: PoC, bản mẫu, pilot hoặc production.\n2. A đạt 29/30. Kết quả này chứng minh được điều gì và chưa chứng minh được điều gì?\n3. C cho thêm loại bằng chứng nào mà A và B không có?",
+      "sampleAnswer": "1. A là PoC. B là bản mẫu. C là pilot. D là production.\n2. Chứng minh rằng trích tổng tiền là khả thi trên 30 ảnh đã chọn. Chưa chứng minh trợ lý chạy tốt với hóa đơn thật hằng ngày, chẳng hạn ảnh mờ, mẫu hóa đơn lạ hoặc quán bận.\n3. C cho bằng chứng dùng thật: người thật, hóa đơn thật, trong quy trình thật và có ranh giới. Ví dụ là tỷ lệ kế toán phải sửa hoặc thời gian nhập một hóa đơn.",
+      "keyPoints": [
+        "A là PoC",
+        "B là bản mẫu",
+        "C là pilot",
+        "D là production",
+        "Nói kết quả 29/30 chỉ cho thấy khả thi trong điều kiện thử",
+        "Nêu một điều 29/30 chưa chứng minh, như chất lượng trên hóa đơn thật hằng ngày",
+        "Nêu pilot cho bằng chứng từ người dùng hoặc quy trình thật"
+      ],
+      "sectionIds": [
+        "delivery-stages"
+      ],
+      "sourcePages": [
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "d10-read-case",
+      "prompt": "Một hãng gọi xe công bố sau một tháng dùng trợ lý chăm sóc khách: \"Trợ lý xử lý 60% cuộc trò chuyện. Thời gian xử lý giảm từ 10 phút xuống 3 phút.\" Số liệu do hãng tự đo. Bài công bố không nói đến chất lượng câu trả lời.\n\n1. Ghi hai dữ kiện đọc được trực tiếp từ công bố.\n2. Một bạn kết luận: \"Khách hài lòng hơn vì được trả lời nhanh hơn.\" Đây là dữ kiện hay giả thuyết? Vì sao?\n3. Nêu hai số cần đo thêm trước khi mở rộng trợ lý.\n4. Một năm sau có tin hãng tuyển lại nhân viên. Vì sao không nên dùng tin này để chấm quyết định ở tháng đầu?",
+      "sampleAnswer": "1. Trợ lý xử lý 60% cuộc trò chuyện. Thời gian xử lý giảm từ 10 xuống 3 phút. Cả hai do hãng tự đo.\n2. Là giả thuyết. Công bố chỉ có số về lượng và tốc độ, không có số đo mức hài lòng.\n3. Tỷ lệ khách phải liên hệ lại vì cùng một vấn đề, và tỷ lệ câu trả lời nhân viên phải sửa. Có thể đo thêm mức hài lòng so với trước khi có trợ lý.\n4. Ở tháng đầu người quyết định chưa có tin đó. Cần chấm quyết định bằng dữ kiện có lúc ấy, rồi dùng kết cục để rút ra lần sau nên đo thêm gì.",
+      "keyPoints": [
+        "Ghi dữ kiện trợ lý xử lý 60% cuộc trò chuyện",
+        "Ghi dữ kiện thời gian xử lý giảm từ 10 xuống 3 phút",
+        "Xếp câu về khách hài lòng là giả thuyết",
+        "Giải thích rằng công bố không có số đo mức hài lòng",
+        "Nêu hai số đo thêm về chất lượng hoặc trải nghiệm, như tỷ lệ liên hệ lại, tỷ lệ phải sửa, mức hài lòng",
+        "Nói rằng tin một năm sau chưa có ở thời điểm ra quyết định"
+      ],
+      "sectionIds": [
+        "read-case-evidence"
+      ],
+      "sourcePages": [
+        11,
+        12,
+        19,
+        20
+      ]
+    },
+    {
+      "id": "d10-find-gaps",
+      "prompt": "Nhóm làm trợ lý trả lời nội quy cho ký túc xá trình bày để xin mở cho 3.000 sinh viên:\n- Bộ câu thử gồm 50 câu do chính nhóm viết, trợ lý đúng 48 câu.\n- Chi phí đã tính: tiền gọi mô hình. Ban quản lý sẽ đọc lại những câu khó, chưa ước tính mất bao lâu.\n- Khi được hỏi \"ai có quyền tắt trợ lý?\", nhóm trả lời: \"cả nhóm cùng theo dõi\".\n- Nhóm chưa ghi mức nào thì tắt.\n\n1. Chỉ ra bốn khoảng trống, mỗi khoảng trống gắn với một chi tiết ở trên.\n2. Chọn hai khoảng trống. Với mỗi khoảng trống, nêu bằng chứng hoặc việc cần bổ sung và ai làm.",
+      "sampleAnswer": "1. Bộ câu thử không giống thật, vì 50 câu đều do nhóm tự viết. Chi phí chưa tính đủ, vì thiếu thời gian ban quản lý đọc lại. Không có người chịu trách nhiệm, vì \"cả nhóm\" không phải một người có tên và có quyền. Không có điều kiện dừng, vì chưa ghi mức nào thì tắt.\n2. Bộ câu thử: ban quản lý lấy 100 câu sinh viên đã hỏi thật, gồm cả câu viết tắt và câu ngoài nội quy, rồi nhóm đo lại. Điều kiện dừng: trưởng ban quản lý ký ngưỡng, ví dụ sai nội quy trên 5% trong hai ngày liên tiếp thì tắt trợ lý và quay về trả lời thủ công.",
+      "keyPoints": [
+        "Nêu bộ câu thử không đại diện vì do nhóm tự viết",
+        "Nêu chi phí thiếu phần thời gian người đọc lại",
+        "Nêu thiếu một người cụ thể có quyền quyết định",
+        "Nêu thiếu điều kiện dừng",
+        "Với khoảng trống thứ nhất đã chọn, nêu việc cần bổ sung và người làm",
+        "Với khoảng trống thứ hai đã chọn, nêu việc cần bổ sung và người làm"
+      ],
+      "sectionIds": [
+        "production-gaps"
+      ],
+      "sourcePages": [
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ]
+    },
+    {
+      "id": "d10-gate-by-branch",
+      "prompt": "Một chuỗi nhà thuốc xin mở trợ lý tra quy định đổi trả ở hai chi nhánh. Phiếu Gate 1 đã ký trước khi đo: mỗi chi nhánh phải đúng ít nhất 85%. Bộ câu và cách chấm không đổi.\nKết quả: chi nhánh Đông đúng 180/200, chi nhánh Tây đúng 82/100. Hai chi nhánh vận hành độc lập. Không có điều kiện dừng nào bị kích hoạt.\n\n1. Tính tỷ lệ đúng của từng chi nhánh và tỷ lệ gộp.\n2. Vì sao dùng tỷ lệ gộp để xin mở cả hai là sai?\n3. Chọn một quyết định: tiếp tục, thu hẹp, cải tiến thêm có hạn, hoặc dừng. Nêu phạm vi cụ thể và lý do.\n4. Nêu việc cần làm với chi nhánh còn lại.",
+      "sampleAnswer": "1. Đông: 180/200 = 90%. Tây: 82/100 = 82%. Gộp: 262/300 ≈ 87,3%.\n2. Phiếu yêu cầu từng chi nhánh đạt 85%. Tỷ lệ gộp vượt 85% nhưng che mất việc Tây chỉ đạt 82%.\n3. Thu hẹp: chỉ mở ở Đông, vì Đông đạt ngưỡng, vận hành độc lập và không có điều kiện dừng nào bị kích hoạt.\n4. Tìm nhóm câu Tây trả lời sai, sửa, rồi đo lại với cùng ngưỡng trước một ngày đã định. Chưa đạt thì Tây tiếp tục quy trình cũ.",
+      "keyPoints": [
+        "Tính Đông 90%",
+        "Tính Tây 82%",
+        "Tính gộp khoảng 87,3%",
+        "Giải thích tỷ lệ gộp che chi nhánh chưa đạt, trong khi phiếu xét từng chi nhánh",
+        "Chọn thu hẹp, chỉ mở ở Đông",
+        "Nêu việc sửa hoặc đo lại ở Tây"
+      ],
+      "sectionIds": [
+        "gate-one"
+      ],
+      "sourcePages": [
+        58,
+        60,
+        61
+      ]
+    },
+    {
+      "id": "d10-moving-threshold",
+      "prompt": "Phiếu Gate 1 ký ngày 3/6 ghi: \"Chỉ số: tỷ lệ trả lời đúng quy định trên bộ câu v1. Ngưỡng: từ 0,80.\" Ngày 10/6 đo được 0,77. Hai người phát biểu:\n- Lan: \"Thiếu có 0,03 thôi, sửa ngưỡng thành 0,75 rồi ký lại là đạt.\"\n- Minh: \"Bộ câu v1 có 5 câu chép sai quy định, nên sửa bộ câu.\"\n\n1. Vì sao đề nghị của Lan làm mất ý nghĩa của phiếu?\n2. Minh có lý do hợp lệ để sửa tiêu chí. Nêu các bước phải làm trước khi dùng được kết quả mới.\n3. Ngoài chỉ số và ngưỡng, phiếu còn cần ba thành phần nào?",
+      "sampleAnswer": "1. Lan chọn ngưỡng sau khi đã thấy kết quả. Làm vậy thì kết quả nào cũng có thể gọi là đạt, nên phiếu không còn giúp ra quyết định.\n2. Ghi lý do sửa, sửa thành bộ câu v2, để người quyết định ký bản mới có ghi ngày, rồi đo lại từ đầu trên v2. Không dùng lại số 0,77 hay chỉ chấm lại 5 câu.\n3. Người quyết định có tên, thời hạn quyết định và điều kiện dừng.",
+      "keyPoints": [
+        "Giải thích đổi ngưỡng sau khi thấy kết quả thì kết quả nào cũng thành đạt",
+        "Nêu phải ghi lý do sửa",
+        "Nêu người có quyền ký lại bản mới trước khi đo",
+        "Nêu phải đo lại trên bản tiêu chí mới",
+        "Nêu người quyết định là một thành phần của phiếu",
+        "Nêu thời hạn là một thành phần của phiếu",
+        "Nêu điều kiện dừng là một thành phần của phiếu"
+      ],
+      "sectionIds": [
+        "gate-one"
+      ],
+      "sourcePages": [
+        58,
+        59
+      ]
+    },
+    {
+      "id": "d10-choose-rollout",
+      "prompt": "Chọn cách mở phù hợp cho ba nhu cầu: chạy ngầm, mở dần nhóm nhỏ (canary), thử nghiệm A/B hoặc triển khai xanh–lục.\nA. Trợ lý kê lịch trực chưa từng gặp dữ liệu thật. Nhóm muốn so kết quả của nó với lịch người xếp, chưa cho nhân viên thấy.\nB. Trợ lý đặt phòng đã chạy ổn. Nhóm muốn biết lời nhắc mới có làm tỷ lệ khách hoàn tất đặt phòng cao hơn lời nhắc cũ không.\nC. Có hai môi trường giống hệt nhau. Nhóm muốn chuyển toàn bộ sang bản mới và lùi lại được ngay.\n\n1. Chọn cách mở cho A, B, C và giải thích ngắn.\n2. Với A, nêu một điều cách này không đo được.\n3. Ở B, vì sao cần chia người dùng ngẫu nhiên?",
+      "sampleAnswer": "1. A chạy ngầm: trợ lý chạy song song, nhân viên không thấy kết quả. B thử nghiệm A/B: so hai phiên bản trên hai nhóm người dùng. C xanh–lục: chuyển toàn bộ lưu lượng giữa hai môi trường và chuyển ngược lại khi có sự cố.\n2. Không đo được phản ứng của người dùng, ví dụ họ có tin hoặc sửa lịch hay không.\n3. Để hai nhóm tương đương nhau. Khi đó chênh lệch tỷ lệ hoàn tất ít bị lẫn với khác biệt sẵn có giữa các nhóm khách.",
+      "keyPoints": [
+        "A chọn chạy ngầm vì người dùng chưa thấy kết quả",
+        "B chọn A/B vì cần so hai phiên bản",
+        "C chọn xanh–lục vì chuyển toàn bộ và lùi nhanh giữa hai môi trường",
+        "Nêu chạy ngầm không cho biết phản ứng của người dùng",
+        "Giải thích chia ngẫu nhiên giúp hai nhóm so sánh được với nhau"
+      ],
+      "sectionIds": [
+        "staged-rollout"
+      ],
+      "sourcePages": [
+        63
+      ]
+    },
+    {
+      "id": "d10-canary-step",
+      "prompt": "Một trợ lý tổng đài mở theo nấc 5% → 20% → 50% → 100%. Mỗi ngày có 4.000 yêu cầu. Quy tắc đã ký: mỗi nấc cần ít nhất 150 yêu cầu để xét; tỷ lệ trả lời sai trên 3% thì lùi. Hệ thống cũ vẫn chạy.\n\n1. Ở nấc 5%, mỗi ngày có bao nhiêu yêu cầu vào trợ lý? Đã đủ để xét sau một ngày chưa?\n2. Ngày đầu có 9 câu trả lời sai. Tính tỷ lệ sai và chọn: đi tiếp hay lùi?\n3. Viết thao tác lùi cho người trực, rồi nêu việc cần làm trước khi thử lại.\n4. Nếu tắt hệ thống cũ ngay từ nấc 5% thì mất điều gì?",
+      "sampleAnswer": "1. 5% × 4.000 = 200 yêu cầu. Đủ, vì cao hơn mức tối thiểu 150.\n2. 9/200 = 4,5%, vượt 3%, nên lùi.\n3. Người trực chuyển toàn bộ 5% lưu lượng về hệ thống cũ, kiểm vài yêu cầu đã đi đúng đường cũ và báo người phụ trách. Sau đó nhóm xem 9 câu sai, sửa, chạy lại bộ câu thử rồi mới mở lại nấc 5%.\n4. Mất đường lùi, vì không còn nơi nhận yêu cầu khi trợ lý lỗi.",
+      "keyPoints": [
+        "Tính 200 yêu cầu mỗi ngày",
+        "Kết luận đủ mức tối thiểu 150",
+        "Tính tỷ lệ sai 4,5%",
+        "Chọn lùi vì vượt ngưỡng 3%",
+        "Thao tác lùi đưa yêu cầu về hệ thống cũ",
+        "Nêu việc tìm hoặc sửa lỗi trước khi thử lại",
+        "Nêu tắt hệ thống cũ thì mất đường lùi"
+      ],
+      "sectionIds": [
+        "staged-rollout"
+      ],
+      "sourcePages": [
+        60,
+        64,
+        65
+      ]
+    },
+    {
+      "id": "d10-drift-type",
+      "prompt": "Trợ lý trả lời quy định học phí có hai chuyện xảy ra:\nA. Tháng 8, tỷ lệ câu hỏi viết bằng tiếng Anh tăng từ 5% lên 35% vì có lớp quốc tế. Quy định giữ nguyên.\nB. Tháng 9, trường đổi hạn đóng học phí. Câu hỏi của sinh viên vẫn giống trước, nhưng câu trả lời đúng đã khác.\n\n1. Gọi tên loại trôi ở A và B, dựa vào phần nào thay đổi.\n2. Ở B, biểu đồ thống kê câu hỏi đầu vào trông bình thường. Vì sao vẫn chưa thể yên tâm? Cần kiểm bằng cách nào?\n3. Với mỗi trường hợp, nêu một việc cần làm.\n4. Tháng 10, máy vẫn trả lời nhanh nhưng sinh viên hỏi lại nhiều hơn hẳn. Nên kiểm gì tiếp?",
+      "sampleAnswer": "1. A là trôi dữ liệu, vì phân phối câu hỏi đầu vào thay đổi. B là trôi khái niệm, vì cùng câu hỏi nhưng câu trả lời đúng thay đổi.\n2. Thống kê đầu vào chỉ cho thấy câu hỏi có đổi hay không. Nó không biết câu trả lời còn đúng không. Cần chạy lại bộ câu chuẩn có đáp án theo quy định hiện hành.\n3. A: đo riêng chất lượng nhóm câu tiếng Anh và thêm các câu này vào bộ thử. B: cập nhật tài liệu và đáp án chuẩn theo hạn mới rồi chạy lại bộ thử.\n4. Kiểm nội dung câu trả lời hoặc quy trình trên một mẫu câu bị hỏi lại. Tốc độ bình thường không nói lên câu trả lời đúng.",
+      "keyPoints": [
+        "A là trôi dữ liệu vì đầu vào thay đổi",
+        "B là trôi khái niệm vì câu trả lời đúng thay đổi",
+        "Nêu thống kê đầu vào không cho biết câu trả lời còn đúng",
+        "Nêu cách kiểm bằng bộ câu có đáp án theo quy định hiện hành",
+        "Nêu việc cần làm cho A, như đo riêng nhóm câu tiếng Anh",
+        "Nêu việc cần làm cho B, như cập nhật tài liệu hoặc đáp án chuẩn",
+        "Đề xuất kiểm nội dung câu trả lời hoặc quy trình khi bị hỏi lại nhiều"
+      ],
+      "sectionIds": [
+        "monitor-drift"
+      ],
+      "sourcePages": [
+        66,
+        67
+      ]
+    }
+  ]
+}

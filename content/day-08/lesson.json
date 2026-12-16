@@ -1,0 +1,301 @@
+{
+  "day": 8,
+  "title": "Từ quy trình đến tác nhân",
+  "sourcePdf": "materials/day08-cohort5-slide-H210.pdf",
+  "overview": "So quyền điều khiển của workflow, agent và hệ nhiều agent. Dùng phép đo lặp, mô phỏng khôi phục và chốt phê duyệt để chọn mức tự chủ phù hợp.",
+  "objectives": [
+    "Chỉ ra ai quyết bước tiếp theo trong bốn mức.",
+    "Tính độ đúng trên nhiều lần chạy và chọn cấu hình qua cổng đo.",
+    "Mô phỏng phục hồi và kiểm chặn tác dụng phụ lặp.",
+    "Thiết kế brief có cấu trúc và một điểm kiểm quyền."
+  ],
+  "sections": [
+    {
+      "id": "autonomy-levels",
+      "title": "Xác định ai kiểm soát bước tiếp theo",
+      "sourcePages": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        67,
+        68,
+        69,
+        70
+      ],
+      "termIds": [
+        "autonomy",
+        "control-flow",
+        "workflow",
+        "agent",
+        "multi-agent",
+        "token-budget"
+      ],
+      "blocks": [
+        {
+          "id": "levels-four",
+          "type": "flow",
+          "text": "Trang 7 đi từ dễ dự đoán sang linh hoạt. Trang 8 có bốn cột, mỗi cột đi từ ticket ở trên xuống.",
+          "steps": [
+            "Mức một chuyển ticket cho mô hình trả một lần.",
+            "Workflow chuyển theo các bước code đã định, như tra đơn → tra chính sách → tính → soạn nháp → duyệt.",
+            "Agent chọn bước kế tiếp và gọi công cụ dựa trên quan sát.",
+            "Nhiều agent chia việc với ngữ cảnh riêng, tổng hợp ở agent chính. Duyệt và thực thi vẫn có thể bị giữ ở chốt ứng dụng."
+          ]
+        },
+        {
+          "id": "levels-cost",
+          "type": "workedExample",
+          "text": "Minh họa trang 12–13. Với giả định các bước độc lập và xác suất 0,95 mỗi bước, xác suất cả chuỗi đúng là 0,95^n.",
+          "steps": [
+            "Năm bước cho khoảng 77,4%, mười bước 59,9%, hai mươi bước 35,8%.",
+            "Khi mỗi vòng thêm một phần đều nhau và đọc lại mọi phần, sáu vòng đọc 1 + 2 + 3 + 4 + 5 + 6 = 21 phần, gấp 3,5 lần sáu phần mới.",
+            "Dùng phép tính để dự đoán xu hướng. Mô hình thực tế có thể rút ngữ cảnh hoặc dùng cache. Bắt đầu với mức thấp và đo theo ca."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "deterministic-workflow",
+      "title": "Dùng các mẫu có khung điều khiển rõ",
+      "sourcePages": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "termIds": [
+        "agent-state",
+        "node",
+        "edge",
+        "gate",
+        "prompt-chaining",
+        "routing",
+        "parallelization",
+        "orchestrator-workers",
+        "evaluator-optimizer"
+      ],
+      "blocks": [
+        {
+          "id": "patterns-map",
+          "type": "flow",
+          "text": "Trang 16 từ trái qua phải: rút thông tin → tra đơn → tính → chốt. Nhánh đạt đi xuống soạn thư, nhánh vượt đi chéo xuống trái sang người.",
+          "steps": [
+            "Chaining nối các bước và đặt gate. Routing dùng dự đoán để chọn một trong các nhánh đã định.",
+            "Parallelization chạy các phần độc lập hoặc nhiều lần theo số lượt đã đặt; bộ gom hoặc cơ chế bỏ phiếu kết thúc.",
+            "Orchestrator-workers để model lập danh sách việc con, code giữ trần và cơ chế gom. Evaluator-optimizer lặp tạo → chấm → sửa với trần vòng và tiêu chí cụ thể."
+          ]
+        },
+        {
+          "id": "patterns-budget",
+          "type": "workedExample",
+          "text": "Ví dụ trò chơi trang 25–26. Dùng xu giả định, một lượt LLM 1 xu và nhánh agent 4 xu.",
+          "steps": [
+            "Rút thông tin 1, soạn nháp 1, routing 1, nhánh ca lạ 4. Tra đơn, tính toán, duyệt và ghi có kiểm quyền theo giá trò chơi 0.",
+            "Tổng là 1 + 1 + 1 + 4 = 7 xu. Nếu dùng một lượt model tra chính sách, tổng 8 xu.",
+            "Hãy vẽ chỗ routing đưa ca thường và ca lạ vào đường riêng, cùng gate trước bước ghi."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "repeated-reliability",
+      "title": "Đo chất lượng qua nhiều lần chạy",
+      "sourcePages": [
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "termIds": [
+        "harness",
+        "pass-at-k",
+        "pass-power-k",
+        "decision-log"
+      ],
+      "blocks": [
+        {
+          "id": "reliability-trials",
+          "type": "workedExample",
+          "text": "Trang 30 dùng đường liền cho đúng cả k lần và đường chấm cho đúng ít nhất một lần. Trang 31 cho chuỗi sai, đúng, sai, sai, đúng.",
+          "steps": [
+            "Trung bình mỗi lần quan sát là 2/5 = 40%. Chỉ báo ít nhất một lần bằng 1, chỉ báo đúng tất cả bằng 0.",
+            "Với xác suất độc lập 0,9 mỗi lần, đúng cả 8 lần là 0,9^8 = 0,43046721. Nếu muốn cả 8 lần đúng với xác suất 0,9, mỗi lần cần xấp xỉ 0,9^(1/8) = 0,9869.",
+            "Số thực nghiệm cần ghi k, số ca, số lần chạy, phiên bản model và harness. Không suy xác suất độc lập từ một tỷ lệ trung bình có nhiều loại ca."
+          ]
+        },
+        {
+          "id": "reliability-gate",
+          "type": "paragraph",
+          "text": "Trang 34–36 dùng cổng độ đúng, chi phí và số lần chạy để chọn cấu hình. Ở bảng minh họa trang 35, workflow có seed thấp nhất 0,90, qua ngưỡng 0,75 với chi phí 1×. Giữ lựa chọn có căn cứ và ghi run ID cùng điều kiện xem lại."
+        }
+      ]
+    },
+    {
+      "id": "durable-workflow",
+      "title": "Khôi phục tiến độ và chặn ghi trùng",
+      "sourcePages": [
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "termIds": [
+        "durable-execution",
+        "workflow-activity",
+        "checkpoint",
+        "replay",
+        "retry",
+        "idempotency",
+        "idempotency-key",
+        "audit-log"
+      ],
+      "blocks": [
+        {
+          "id": "durable-replay-path",
+          "type": "flow",
+          "text": "Trang 40–43 tách hàm điều phối khỏi activity có thể thất bại.",
+          "steps": [
+            "Activity gọi dịch vụ hoặc mô hình. Engine ghi kết quả hoàn tất vào checkpoint.",
+            "Khi dừng giữa bước LLM, replay lấy kết quả tra đơn và chính sách đã lưu, rồi thử lại bước đang dở nếu được phép.",
+            "Retry ở engine và tác dụng phụ ở bên thực thi là hai việc cần kiểm riêng."
+          ]
+        },
+        {
+          "id": "durable-crash",
+          "type": "workedExample",
+          "text": "Mô phỏng trên sổ giả lập dựa trang 44–47. Giả sử mỗi ca có một hành động ghi và chỉ một lần gián đoạn.",
+          "steps": [
+            "Crash trước khi có tác dụng phụ: chạy lại tạo một lần ghi. Crash sau khi checkpoint xong: dùng kết quả lưu, một lần ghi.",
+            "Crash sau tác dụng phụ nhưng trước checkpoint: nếu bên thực thi không nhận ra yêu cầu trùng, chạy lại có thể ghi lần hai.",
+            "Dùng khóa ổn định cho cùng ca và cùng tham số. Bên thực thi giả lập lưu kết quả theo khóa, trả lại kết quả cũ khi thử lại, và từ chối nếu cùng khóa khác tham số.",
+            "Đếm tác dụng phụ và audit record theo khóa. Trong hệ thống nhiều dịch vụ, cần đối chiếu trạng thái và thời hạn khóa; checkpoint riêng lẻ không chứng minh đúng một tác dụng phụ."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "multi-agent-coordination",
+      "title": "Chia việc đọc và giữ quyền ghi ở một chỗ",
+      "sourcePages": [
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63
+      ],
+      "termIds": [
+        "orchestrator",
+        "investigator",
+        "delegation-brief",
+        "agent-as-tool",
+        "handoff",
+        "coordination-topology"
+      ],
+      "blocks": [
+        {
+          "id": "multi-arrows",
+          "type": "flow",
+          "text": "Trang 57 đặt bốn kiểu bên nhau. Independent hội tụ về hộp cuối. Centralized phân phối từ điểm giữa. Decentralized có các liên kết ngang và chéo. Hybrid có cả trung tâm lẫn liên kết ngang.",
+          "steps": [
+            "Trang 63 có mũi tên từ agent chính tới hai investigator chỉ đọc, mỗi nhánh nhận brief có schema. Mũi tên ghi đi thẳng từ agent chính đến công cụ ghi.",
+            "Investigator thu kết quả và trả bằng chứng ngắn. Agent chính đối chiếu để quyết định bước tiếp hoặc chuyển người.",
+            "Agent-as-tool trả kết quả lại cho bên gọi giữ quyền hội thoại. Handoff chuyển quyền điều khiển và phần lịch sử cần thiết sang bên nhận."
+          ]
+        },
+        {
+          "id": "multi-brief-example",
+          "type": "workedExample",
+          "text": "Minh họa bổ sung cho trang 59–61. Chia hai việc đọc độc lập, giữ bước quyết định sau khi hai kết quả về.",
+          "steps": [
+            "Brief 1 ghi mục tiêu xác minh trạng thái đơn, khuôn trả finding và evidence, nguồn được phép là công cụ đọc đơn, ranh giới chỉ đọc.",
+            "Brief 2 tra điều khoản hiện hành. Kết quả phải mang ID điều khoản và ghi khi chưa xác minh được.",
+            "Agent chính gom và kiểm mâu thuẫn. Nếu chưa đủ căn cứ thì hỏi lại hoặc chuyển người. So độ lợi với thời gian, token và công phối hợp của đối chứng một agent."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "autonomy-lab",
+      "title": "Đặt cổng phê duyệt và thiết kế phép so",
+      "sourcePages": [
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71
+      ],
+      "termIds": [
+        "policy-engine",
+        "approval-event",
+        "evaluation",
+        "decision-log"
+      ],
+      "blocks": [
+        {
+          "id": "lab-policy",
+          "type": "flow",
+          "text": "Trang 65 có mũi tên agent → policy engine → công cụ. Dùng tác vụ giả lập để kiểm đường đi.",
+          "steps": [
+            "Agent đề xuất hành động và tham số. Policy engine lấy quyền và kiểm phê duyệt từ ứng dụng.",
+            "Chỉ khi đúng yêu cầu, ca và tham số được duyệt thì được chuyển đến bộ thực thi. Thiếu trạng thái duyệt thì trả từ chối trước khi ghi.",
+            "Kiểm khóa chống trùng và giữ dấu vết của quyết định, không đưa bí mật vào brief hay kết quả."
+          ]
+        },
+        {
+          "id": "lab-shapes",
+          "type": "workedExample",
+          "text": "Trang 66 nêu bốn cấu hình so sánh: workflow, một ReAct agent, agent chính với investigator chỉ đọc và swarm đối chứng.",
+          "steps": [
+            "Với 4 cấu hình × 5 seed × 40 ca, thiết kế có 800 lượt ca nếu mỗi cấu hình chạy đủ.",
+            "Kiểm gate ≥ 0,75 trên bộ ca, báo độ đúng theo seed và chi phí. Chọn mức thấp đạt cổng theo bối cảnh.",
+            "Đặt ca crash mô phỏng ở 20 điểm theo Lab 8. Mỗi lần kiểm số lần ghi và audit; báo ca thiếu phê duyệt phải bị chặn."
+          ]
+        }
+      ]
+    }
+  ]
+}

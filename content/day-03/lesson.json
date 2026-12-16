@@ -1,0 +1,476 @@
+{
+  "day": 3,
+  "title": "Từ chatbot đến tác nhân ReAct",
+  "sourcePdf": "materials/day03-tu-chatbot-den-agentic-agent-react-v7.pdf",
+  "overview": "Theo dõi cách một chatbot hoặc tác nhân xử lý cùng một yêu cầu. Tập đọc lịch sử lời gọi, chạy tay vòng ReAct với công cụ giả lập, rồi dùng trace, chi phí và ca kiểm thử để quyết định mức tự động hóa phù hợp.",
+  "objectives": [
+    "Phân loại chế độ hệ thống theo cách nó chọn bước tiếp theo và chấm Agentic Fit theo bảng ba cột.",
+    "Vẽ luồng từ người dùng qua mô hình, bộ nhớ và công cụ, rồi mô tả một hợp đồng công cụ.",
+    "Chạy tay vòng ReAct có trạng thái, phân biệt dạng văn bản với gọi hàm có cấu trúc và giải thích lúc dừng.",
+    "Tính phí theo token, định vị chốt kiểm quyền và kiểm tra câu trả lời theo quan sát.",
+    "Lập thử nghiệm đối chứng 5 ca để so sánh chatbot và agent trên cùng tác vụ."
+  ],
+  "sections": [
+    {
+      "id": "bot-chatbot-agent",
+      "title": "Nhận dạng bot, chatbot và tác nhân",
+      "blocks": [
+        {
+          "id": "classify-behavior",
+          "type": "paragraph",
+          "text": "Với câu hỏi “Tìm vé Hà Nội đến TP.HCM dưới 2 triệu và gợi ý trang phục”, hãy dự đoán hệ thống nào có đủ dữ liệu để nêu một chuyến cụ thể. Phổ ở trang 7 đi từ trái sang phải. Các mũi tên thể hiện xu hướng tăng khả năng thích nghi, sử dụng công cụ, bộ nhớ và rủi ro."
+        },
+        {
+          "id": "classify-spectrum",
+          "type": "flow",
+          "text": "Cùng đầu vào, quan sát ai xác định bước tiếp theo.",
+          "steps": [
+            "Bot theo quy tắc (rule-based bot) đối chiếu đầu vào với lựa chọn viết sẵn, chẳng hạn trả menu tra vé.",
+            "Chatbot LLM (LLM chatbot) sinh câu trả lời từ ngữ cảnh. Nếu chỉ được cấp chính sách tĩnh, nó có thể giải thích chính sách dựa trên tài liệu đã cho.",
+            "Tác nhân phản ứng (reactive agent) đọc mục tiêu, chọn công cụ, dùng kết quả để quyết định cần tra thêm hay có thể trả lời.",
+            "Tác nhân tự chủ (autonomous agent) giữ mục tiêu qua nhiều quyết định hoặc trạng thái. Hệ thống vẫn cần giới hạn quyền và điểm dừng."
+          ]
+        },
+        {
+          "id": "classify-triage",
+          "type": "paragraph",
+          "text": "Sơ đồ trang 65 đưa yêu cầu từ trái sang bước phân loại ban đầu (triage). Nhánh đơn giản đi lên chatbot, nhánh nhiều bước đi xuống agent. Nếu nhánh agent cần dự phòng, mũi tên sang phải chuyển cho người xử lý. Đây là kiểu kết hợp theo tuyến. Hãy phân loại theo chế độ đang dùng và hành vi quan sát được, như bảng minh họa ở trang 8 và 66."
+        }
+      ],
+      "sourcePages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        63,
+        64,
+        65,
+        66
+      ],
+      "termIds": [
+        "rule-based-bot",
+        "llm-chatbot",
+        "agent",
+        "reactive-agent",
+        "autonomous-agent",
+        "triage"
+      ]
+    },
+    {
+      "id": "agentic-fit",
+      "title": "Đánh giá bài toán có cần agent",
+      "blocks": [
+        {
+          "id": "fit-four-dimensions",
+          "type": "flow",
+          "text": "Khung đánh giá độ phù hợp của tác nhân (Agentic Fit) ở trang 13 nhận mô tả tác vụ và đưa ra những dấu hiệu để xem xét kiến trúc.",
+          "steps": [
+            "Suy luận nhiều bước (multi-step reasoning): công việc có thể chia thành các bước phụ thuộc nào?",
+            "Tương tác công cụ (tool interaction): công việc cần dữ liệu mới hoặc thao tác bên ngoài mô hình ở đâu?",
+            "Quyết định theo kết quả (dynamic decision): sau mỗi quan sát, có thể phải chọn bước khác nhau không?",
+            "Mục tiêu dài hạn (long horizon): mục tiêu có phải giữ xuyên nhiều lần chuyển trạng thái không? Ghi nhận riêng khi dùng bảng ba cột của nguồn."
+          ]
+        },
+        {
+          "id": "fit-score-example",
+          "type": "workedExample",
+          "text": "Tính lại ví dụ trang 14–15. Bảng dùng ba cột Reasoning, Tool use và Dynamic decision, mỗi cột 1–5 điểm.",
+          "steps": [
+            "FAQ nội bộ có 1 + 1 + 1 = 3. Khoảng khả thi dưới ngưỡng 6 là 3–5. Thử quy tắc hoặc chatbot làm đối chứng.",
+            "Tóm tắt hợp đồng trong bảng có 3 + 2 + 2 = 7, thuộc khoảng 6–10. Một chatbot có tài liệu hoặc công cụ đã định là ứng viên để thử.",
+            "Booking có 4 + 5 + 4 = 13, thuộc khoảng 11–15. Cho agent vào thử nghiệm nếu cần thay đổi kế hoạch dựa trên kết quả.",
+            "Ghi riêng Long Horizon và một giả định làm đổi điểm. Ví dụ, khi câu hỏi chỉ yêu cầu lấy giá theo bộ lọc cố định, bước sau đã biết trước và có thể dùng workflow."
+          ]
+        },
+        {
+          "id": "fit-ramp",
+          "type": "paragraph",
+          "text": "Sơ đồ trang 19 đi từ LLM tăng cường (augmented LLM) đến chuỗi lời nhắc, phân luồng, điều phối–thực thi rồi agent. Nó gợi ý so với cấu trúc đơn giản hơn trước khi thêm mức tự chủ. Bảng trang 20 lấy cùng nhiệm vụ khách sạn để thấy dữ liệu tĩnh, chuỗi tìm–lọc–định dạng và agent có độ linh hoạt, chi phí khác nhau."
+        }
+      ],
+      "sourcePages": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "termIds": [
+        "agentic-fit",
+        "multi-step-reasoning",
+        "tool-interaction",
+        "dynamic-decision",
+        "long-horizon",
+        "augmented-llm",
+        "prompt-chaining",
+        "routing",
+        "orchestrator-workers",
+        "baseline"
+      ]
+    },
+    {
+      "id": "agent-architecture-tools",
+      "title": "Theo dõi dữ liệu qua mô hình, bộ nhớ và công cụ",
+      "blocks": [
+        {
+          "id": "arch-four-components",
+          "type": "flow",
+          "text": "Ở trang 22, khối suy luận nằm giữa. Bắt đầu với yêu cầu và quan sát công cụ.",
+          "steps": [
+            "Tiếp nhận (perception) đưa yêu cầu và dữ liệu môi trường vào lõi suy luận.",
+            "Suy luận (reasoning) đọc trạng thái rồi chọn một hành động hoặc kết thúc. Mũi tên đi từ lõi sang khối Action.",
+            "Hai nhánh nối với bộ nhớ đi hai chiều. Bộ nhớ ngắn hạn giữ mục tiêu, dữ kiện và kết quả cần cho tác vụ hiện tại. Bộ nhớ dài hạn lưu ngoài ngữ cảnh và cần quy tắc đọc, ghi, phân quyền.",
+            "Trang 24 cho thấy mục tiêu vào LLM, lời gọi chuyển tên và tham số sang công cụ, dữ liệu từ API hoặc kho dữ liệu quay lại LLM dưới dạng quan sát. Mũi tên phía trên trả câu cuối về phía người dùng."
+          ]
+        },
+        {
+          "id": "arch-tool-contract",
+          "type": "workedExample",
+          "text": "Ví dụ trang 25–26. Đọc định nghĩa công cụ tìm vé như một hợp đồng giữa mô hình và ứng dụng.",
+          "steps": [
+            "Tên là search_flights. Mô tả nói rõ tra vé giữa hai sân bay theo ngày và giá tối đa.",
+            "Đầu vào gồm origin và destination theo mã được chấp nhận, date dạng năm-tháng-ngày, max_price là số nguyên theo VND.",
+            "Đầu ra là danh sách chuyến có hãng, giờ và giá. Danh sách rỗng là kết quả tra thành công nhưng không có chuyến phù hợp. Timeout là lỗi riêng.",
+            "Ứng dụng chỉ thực thi công cụ có trong danh mục (tool registry) sau khi tham số qua kiểm tra. Hãy thử viết cặp dữ kiện hợp lệ cho HAN → SGN và so schema với registry tóm tắt ở trang 47."
+          ]
+        }
+      ],
+      "sourcePages": [
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        47
+      ],
+      "termIds": [
+        "perception",
+        "reasoning",
+        "action",
+        "memory",
+        "short-term-memory",
+        "long-term-memory",
+        "context-window",
+        "agent-state",
+        "tools",
+        "tool-definition",
+        "tool-schema",
+        "tool-registry"
+      ]
+    },
+    {
+      "id": "react-loop-trace",
+      "title": "Chạy tay vòng ReAct và đọc bản ghi",
+      "blocks": [
+        {
+          "id": "react-diagram",
+          "type": "flow",
+          "text": "ReAct là mẫu xen kẽ đánh giá trạng thái với hành động. Đọc trang 31 từ trái sang phải, sau đó theo nhánh quay lại hoặc kết thúc.",
+          "steps": [
+            "User Input đi vào Thought. Trong trace học tập, Thought là nhãn cho lý do ngắn có thể kiểm tra, như còn thiếu dự báo.",
+            "Thought đi sang Action với tên công cụ và tham số. Công cụ chạy rồi trả Observation.",
+            "Nếu quan sát chưa đủ, mũi tên cong đi ngược về Thought. Nếu đủ, mũi tên từ Observation đi xuống Final Answer.",
+            "Trang 30 minh họa lịch sử giữ lời gọi và kết quả theo thứ tự để lượt mô hình kế tiếp biết điều gì đã làm. Trace có thể ghi tóm tắt lý do và sự kiện quan sát được."
+          ]
+        },
+        {
+          "id": "react-flight",
+          "type": "workedExample",
+          "text": "Ví dụ nguồn trang 32–33 với dữ liệu minh họa. Trước khi xem kết quả, hãy xác định cần giữ lại những trường nào từ mỗi công cụ.",
+          "steps": [
+            "Đầu vào là HAN → SGN, ngày 18/03/2026, trần 2.000.000 đồng, kèm yêu cầu gợi ý trang phục.",
+            "Tra vé nhận hai mục: 06:10 giá 1.750.000 đồng và 08:20 giá 1.950.000 đồng. Giữ giá, giờ và ràng buộc ngân sách trong trạng thái.",
+            "Tra thời tiết trả 27–32°C và khả năng mưa 70%. Nếu chọn tiêu chí giá thấp trong hai mục, lấy chuyến 06:10 và gợi ý áo mỏng, giày dễ khô, ô gập.",
+            "So bản ghi lỗi trang 37–38. Giá 1.500.000 đồng trong câu cuối thiếu căn cứ. Dùng trường destination với mã SGN theo hợp đồng đang minh họa."
+          ]
+        },
+        {
+          "id": "react-shopping",
+          "type": "workedExample",
+          "text": "Ví dụ nguồn trang 34–35. Đầu vào là hai iPhone, mã giảm giá và nơi giao. Đầu ra là tổng giá đã tính.",
+          "steps": [
+            "Kiểm hàng được tồn 15 chiếc, đủ số lượng hai và đơn giá 25.000.000 đồng. Giá trước giảm là 50.000.000 đồng.",
+            "Tra mã được giảm 10%. Khoản giảm là 5.000.000 đồng, còn 45.000.000 đồng.",
+            "Phép tính phí giao trả 50.000 đồng. Tổng là 45.050.000 đồng. Minh họa bổ sung: nếu tồn kho chỉ có một, dừng nhánh báo giá cho hai chiếc và báo thiếu hàng.",
+            "Trang 35 cho phép gọi vé và thời tiết song song khi ngày và nơi đến đã biết. Trang 38 chọn tra vé trước nếu chỉ cần thời tiết khi có vé. Hãy chỉ ra điểm khác nhau về chi phí và phụ thuộc dữ liệu. Trong ca mua hàng, quyết định tiếp tục có thể dựa trên tồn kho, dù tên các tham số trên slide chưa nối kết quả bước trước vào mọi công cụ."
+          ]
+        }
+      ],
+      "sourcePages": [
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "termIds": [
+        "react",
+        "thought",
+        "action",
+        "observation",
+        "trace",
+        "grounding",
+        "parallelization",
+        "chained-tools",
+        "hallucination"
+      ]
+    },
+    {
+      "id": "react-function-calling",
+      "title": "Phân biệt ReAct và cơ chế gọi hàm",
+      "blocks": [
+        {
+          "id": "calling-levels",
+          "type": "paragraph",
+          "text": "Trang 41–43 trình bày hai tầng. ReAct tổ chức việc quan sát và quyết định tiếp. Gọi hàm gốc (native function calling) là cơ chế mô hình trả yêu cầu công cụ ở dạng có cấu trúc. Có thể dùng cơ chế đó cho một lượt tra thời tiết hoặc bên trong vòng ReAct. Ứng dụng có thể ghi trace cùng lý do tóm tắt để kiểm lỗi."
+        },
+        {
+          "id": "calling-compare",
+          "type": "workedExample",
+          "text": "Ví dụ trang 43 với cùng công cụ thời tiết. Dữ liệu dưới đây minh họa hình dạng đầu ra, còn trường thực tế phụ thuộc SDK và mô hình sử dụng.",
+          "steps": [
+            "Ở dạng văn bản, đầu ra có dòng Action nêu get_weather và dòng tham số. Bộ phân tích văn bản phải lấy được tên và dữ liệu. Khi nhãn không khớp mẫu, cần trả lỗi hoặc hỏi lại.",
+            "Ở dạng có cấu trúc, ứng dụng đọc tên get_weather và các tham số city, date từ yêu cầu công cụ do mô hình trả về.",
+            "Kiểm công cụ có được phép, kiểu trường và giá trị. Sau đó ứng dụng chạy công cụ rồi thêm kết quả vào lịch sử để mô hình đọc.",
+            "Hãy dự đoán ứng dụng làm gì khi nhận đúng tên nhưng thiếu date. Đây là lỗi tham số và cần xử lý trước khi thực thi."
+          ]
+        }
+      ],
+      "sourcePages": [
+        40,
+        41,
+        42,
+        43,
+        45,
+        48
+      ],
+      "termIds": [
+        "react",
+        "function-calling",
+        "text-parsing",
+        "tool-schema",
+        "structured-tool-call"
+      ]
+    },
+    {
+      "id": "bounded-agent-loop",
+      "title": "Điều khiển vòng lặp, retry và điểm dừng",
+      "blocks": [
+        {
+          "id": "loop-instructions",
+          "type": "paragraph",
+          "text": "Trang 46–49 dùng lời nhắc hệ thống để nêu vai trò, khả năng, hướng dẫn, ràng buộc và định dạng đầu ra. Các giới hạn có thể thực thi như quyền gọi công cụ, số lượt và thời gian chờ được kiểm trong ứng dụng. Vòng lặp nhận mục tiêu, lịch sử và danh mục công cụ, rồi trả câu cuối hoặc trạng thái dừng rõ ràng."
+        },
+        {
+          "id": "loop-algorithm",
+          "type": "flow",
+          "text": "Đọc pseudocode trang 45, 50 và scaffold trang 73. Minh họa bổ sung đặt việc kiểm lặp trước khi thực thi.",
+          "steps": [
+            "Khởi tạo lịch sử với yêu cầu người dùng, bộ đếm lượt mô hình và số lần gọi công cụ. Trước mỗi lượt, kiểm còn ngân sách không.",
+            "Gọi mô hình. Nếu trả câu cuối, kiểm có đủ căn cứ và dừng. Nếu đề xuất công cụ, kiểm kiểu, quyền, giới hạn và trùng lặp.",
+            "Thực thi với thời gian chờ. Ghi yêu cầu và kết quả hoặc lỗi vào lịch sử. Chỉ cho phép retry theo quy tắc rõ, chẳng hạn tối đa một lần cho thao tác đọc gặp timeout.",
+            "Chuyển lịch sử cập nhật về lượt sau hoặc dừng với lý do đã đủ, hết ngân sách, hay cần dự phòng."
+          ]
+        },
+        {
+          "id": "loop-failure",
+          "type": "workedExample",
+          "text": "Ví dụ lỗi thời gian chờ trang 36, với tên trường ứng dụng thống nhất theo trang 26. Minh họa bổ sung ghi bộ đếm.",
+          "steps": [
+            "Lần gọi công cụ 1 đọc vé và trả timeout. Trạng thái còn thiếu giá vé. Ghi lỗi thật vào trace.",
+            "Thử lại theo giới hạn cho thao tác tra cứu. Lần gọi công cụ 2 cũng timeout. Hai lần đã được dùng và chưa có dữ liệu giá.",
+            "Dừng nhánh tra. Thông báo tạm thời không lấy được giá và đưa lựa chọn kiểm tra thủ công. Giữ lỗi trong trace để chẩn đoán."
+          ]
+        },
+        {
+          "id": "loop-graph",
+          "type": "paragraph",
+          "text": "Trong hình LangGraph trang 52, State Input đi sang LLM Node. Mũi tên tool call đi tới Tool Node, rồi observation đi sang cạnh có điều kiện. Nhánh continue quay từ cạnh đó về LLM Node. Nhánh done đi sang Final Answer. Đây là cách biểu diễn lại luồng và trạng thái của ví dụ."
+        }
+      ],
+      "sourcePages": [
+        36,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        73
+      ],
+      "termIds": [
+        "system-prompt",
+        "max-iterations",
+        "timeout",
+        "retry",
+        "fallback",
+        "conditional-edge",
+        "langgraph",
+        "agent-state",
+        "tool-registry"
+      ]
+    },
+    {
+      "id": "agent-cost-controls",
+      "title": "Ước tính phí và đặt chốt dữ liệu",
+      "blocks": [
+        {
+          "id": "cost-derive",
+          "type": "workedExample",
+          "text": "Bài tính từ trang 54–55 dùng đơn giá mô hình trong PDF. Phí công cụ được tính riêng nếu có.",
+          "steps": [
+            "Chatbot dùng 800 token vào và 200 token ra. Phí là (800 × 0,15 + 200 × 0,60) ÷ 1.000.000 = 0,00024 USD.",
+            "Agent dùng tổng 3.600 token vào và 600 token ra. Phí là (3.600 × 0,15 + 600 × 0,60) ÷ 1.000.000 = 0,00090 USD.",
+            "Chia hai mức trên được 3,75 lần. Slide làm tròn phí chatbot xuống 0,0002 rồi nêu tỷ lệ 4,5 lần. Hãy giữ giá trị chưa làm tròn khi so ở quy mô lớn.",
+            "Với 1.000 lượt, phí lần lượt là 0,24 và 0,90 USD, chênh 0,66 USD. Với một triệu lượt/ngày, chênh lệch là 660 USD/ngày, tương đương 19.800 USD cho 30 ngày. Độ trễ 1 giây và 4–6 giây là số minh họa của nguồn."
+          ]
+        },
+        {
+          "id": "guards-data-path",
+          "type": "flow",
+          "text": "Ở trang 57, sơ đồ từ trái sang phải đi qua lớp đầu vào, công cụ, đầu ra, rồi đến phản hồi. Áp dụng mức kiểm theo tình huống.",
+          "steps": [
+            "Lớp đầu vào kiểm dữ liệu người dùng gửi và phạm vi yêu cầu. Nếu thiếu dữ kiện, hỏi đúng trường trước khi gọi.",
+            "Lớp công cụ kiểm danh sách cho phép (allowlist), tham số, hạn mức và dữ liệu trả về. Nội dung từ nguồn ngoài là dữ liệu không đáng tin. Chỉ đưa trường cần thiết vào ngữ cảnh, giữ kiểm quyền ở ứng dụng.",
+            "Lớp đầu ra đối chiếu dữ kiện trong câu trả lời với quan sát. Yêu cầu xác nhận của con người trước khi thực hiện hành động có hậu quả.",
+            "Minh họa bổ sung: nếu kết quả tra có dữ liệu ngoài phạm vi, bước đọc chỉ giữ trường đã dự kiến và ứng dụng từ chối mọi hành động chưa được cấp quyền. Định vị lớp nào thực hiện mỗi việc."
+          ]
+        }
+      ],
+      "sourcePages": [
+        17,
+        30,
+        48,
+        49,
+        51,
+        53,
+        54,
+        55,
+        56,
+        57
+      ],
+      "termIds": [
+        "input-token",
+        "output-token",
+        "latency",
+        "token-budget",
+        "guardrails",
+        "prompt-injection",
+        "allowlist",
+        "hitl"
+      ]
+    },
+    {
+      "id": "agent-demo-evaluation",
+      "title": "Chạy demo giả lập và đánh giá theo trace",
+      "blocks": [
+        {
+          "id": "demo-weather-outfit",
+          "type": "workedExample",
+          "text": "Chạy tay hai công cụ ở trang 60. Đầu vào là thành phố và ngày, đầu ra là gợi ý trang phục. Công cụ thời tiết trong ví dụ trả dữ liệu cố định.",
+          "steps": [
+            "Gọi get_weather với thành phố và ngày đã có. Kết quả chứa temperature_c = [27, 32] và rain_probability = 0,7.",
+            "Lấy giá trị cao nhất là 32 làm temp_high, truyền 0,7 làm rain_probability vào recommend_outfit.",
+            "Vì 0,7 > 0,5 nên rẽ nhánh mưa và dừng trong hàm. Đầu ra là áo mỏng, giày dễ khô và ô gập.",
+            "Minh họa bổ sung: đổi xác suất thành 0,5. Điều kiện mưa dùng dấu lớn hơn, nên đi tiếp. Vì 32 > 30, nhánh kế trả áo nhẹ, thoáng, ưu tiên cotton."
+          ]
+        },
+        {
+          "id": "demo-eval-trace",
+          "type": "flow",
+          "text": "Trang 61–62 hướng dẫn lần từ dữ kiện đến câu cuối.",
+          "steps": [
+            "Đọc mục tiêu và lý do tóm tắt của bước. Kiểm công cụ được chọn có giải quyết đúng phần thiếu không.",
+            "Kiểm tham số, tên trường và kiểu dữ liệu. Kiểm quan sát có giá trị mà bước sau cần.",
+            "Kiểm thời điểm dừng và mọi khẳng định trong câu cuối. Nếu một giá trị sai, chỉ ra nó sai từ lời gọi, kết quả, hay lúc tổng hợp.",
+            "Thử gây timeout trên công cụ giả lập hoặc đổi một giá trị biên, ghi hành vi mong đợi và so với trace thực tế."
+          ]
+        }
+      ],
+      "sourcePages": [
+        37,
+        38,
+        39,
+        58,
+        59,
+        60,
+        61,
+        62,
+        64
+      ],
+      "termIds": [
+        "mock-tool",
+        "trace",
+        "grounding",
+        "test-case",
+        "edge-case"
+      ]
+    },
+    {
+      "id": "day03-lab",
+      "title": "So sánh chatbot đối chứng với agent",
+      "blocks": [
+        {
+          "id": "lab-same-inputs",
+          "type": "flow",
+          "text": "Lab 3 ở trang 68–73 đề xuất 150 phút và yêu cầu chatbot, agent, 5 ca kiểm thử, 1 trace và 1 sơ đồ luồng.",
+          "steps": [
+            "Chọn một bài toán của Ngày 2 hoặc tình huống tương đương. Dựng chatbot đối chứng đơn giản, sau đó dựng tác nhân có một hoặc hai công cụ giả lập đã định nghĩa.",
+            "Chọn hai ca một bước có đủ dữ kiện, hai ca nhiều bước cần công cụ và một ca biên như thiếu tham số hoặc timeout.",
+            "Chạy cùng đầu vào trên cả hai và ghi hành vi mong đợi, thực tế, số lượt gọi, thời gian và phí nếu có. Giữ trace hoàn chỉnh kể cả ca thất bại.",
+            "Vẽ luồng lựa chọn bước, cập nhật trạng thái, dừng và dự phòng. Từ kết quả, nêu ca nào chatbot đã đủ và ca nào agent mang lại giá trị đo được."
+          ]
+        },
+        {
+          "id": "lab-reading-rubric",
+          "type": "paragraph",
+          "text": "Rubric của Lab 3 ở trang 71 dành 25/100 điểm cho chất lượng trace và minh họa vì sao người làm phải chỉ được tham số hợp lệ, căn cứ và điều kiện dừng. Dùng bảng này để tự rà bài thực hành. Trang 75 gợi ý chọn một quyết định chưa tối ưu trong trace và viết lại mô tả công cụ."
+        }
+      ],
+      "sourcePages": [
+        5,
+        65,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75
+      ],
+      "termIds": [
+        "baseline",
+        "triage",
+        "escalation",
+        "test-case",
+        "edge-case",
+        "trace",
+        "flowchart"
+      ]
+    }
+  ]
+}

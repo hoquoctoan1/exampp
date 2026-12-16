@@ -1,0 +1,316 @@
+{
+  "day": 10,
+  "title": "Từ PoC đến pilot (Gate 1)",
+  "sourcePdf": "materials/day10-cohort5-slide-H210-v2.pdf",
+  "overview": "LogiX muốn bật trợ lý hoàn phí cho cả 12 depot sau khi thử ở một depot. Trước khi trả lời, viết điều phép thử đã chứng minh và điều bạn đang kỳ vọng khi đưa vào quy trình thật. Trang 66 nối đầu vào → đặc trưng → mô hình → đầu ra → kiểm đúng/sai. Trôi dữ liệu là phân phối đầu vào thay đổi. Trôi khái niệm là quan hệ giữa đầu vào và câu trả lời đúng thay đổi.",
+  "objectives": [
+    "Phân biệt PoC, bản mẫu, MVP, pilot và production trong một dự án.",
+    "Tách dữ kiện, giả thuyết và khoảng trống của một ca.",
+    "Chẩn đoán đủ bảy khoảng trống của PoC.",
+    "Điền phiếu Gate 1 và chọn một trong bốn quyết định.",
+    "Chọn cách mở và đặt đường lùi cho từng nấc.",
+    "Phân biệt trôi dữ liệu và trôi khái niệm từ dấu hiệu vận hành."
+  ],
+  "sections": [
+    {
+      "id": "delivery-stages",
+      "title": "Bạn đang xin phép thử điều gì?",
+      "sourcePages": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "termIds": [
+        "gate-1",
+        "pilot",
+        "poc",
+        "prototype",
+        "mvp",
+        "production"
+      ],
+      "blocks": [
+        {
+          "id": "delivery-stages-situation",
+          "type": "paragraph",
+          "text": "LogiX muốn bật trợ lý hoàn phí cho cả 12 depot sau khi thử ở một depot. Trước khi trả lời, viết điều phép thử đã chứng minh và điều bạn đang kỳ vọng khi đưa vào quy trình thật."
+        },
+        {
+          "id": "delivery-stages-flow",
+          "type": "flow",
+          "text": "Phân biệt qua câu hỏi cần trả lời.",
+          "steps": [
+            "Bằng chứng khả thi (proof of concept, PoC) nhận giả thuyết kỹ thuật và trả kết quả khả thi trong điều kiện thử.",
+            "Bản mẫu (prototype) nhận ý tưởng tương tác và trả bản mô phỏng để người dùng góp ý. Sản phẩm tối thiểu khả dụng (minimum viable product, MVP) giao giá trị cốt lõi thực sự với phạm vi hẹp.",
+            "Thử nghiệm giới hạn (pilot) nhận quy trình có người dùng thật và ranh giới đã duyệt, trả bằng chứng dùng thật. Môi trường vận hành (production) tiếp nhận tải thật thường xuyên và cần người chịu trách nhiệm, giám sát, phản ứng."
+          ]
+        },
+        {
+          "id": "delivery-stages-example",
+          "type": "workedExample",
+          "text": "Ví dụ bổ sung từ trang 5–8.",
+          "steps": [
+            "Cho trợ lý thử 20 câu lưu sẵn để xem có tìm được điều khoản. Ghi đây là PoC.",
+            "Cho nhân viên bấm thử màn hình không kết nối hệ thống thật để xem thao tác có rõ. Ghi đây là bản mẫu.",
+            "Giới hạn pilot ở một depot, có người xử lý thay và ngày xem lại. Ghi loại bằng chứng mới mà hai phép thử trước chưa có."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "read-case-evidence",
+      "title": "Đọc một ca trước khi xem kết cục",
+      "sourcePages": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        36,
+        37,
+        38
+      ],
+      "termIds": [
+        "evidence",
+        "baseline",
+        "csat"
+      ],
+      "blocks": [
+        {
+          "id": "read-case-evidence-situation",
+          "type": "paragraph",
+          "text": "Hồ sơ Klarna ở trang 9–20 cho bạn luyện cách đọc số tự công bố. Số lượt chat, mức hài lòng và ước tính công việc tương đương trả lời các câu hỏi khác nhau. Ước tính công việc tương đương cần đơn vị và giả định của phép quy đổi."
+        },
+        {
+          "id": "read-case-evidence-flow",
+          "type": "flow",
+          "text": "Đầu vào là thẻ ca gồm mốc thời gian, người công bố, chỉ số và đối tượng. Đầu ra là một quyết định có điều kiện cùng dữ liệu cần lấy thêm.",
+          "steps": [
+            "Chỉ mở dữ kiện sẵn có tại thời điểm quyết định. Đánh dấu chỉ số tự đo và nhóm người dùng được đo.",
+            "So với đường cơ sở (baseline) đúng phạm vi. Viết một dự đoán có thể sai.",
+            "Mở kết cục theo hoạt động trang 31–33. Đối chiếu nhận định ban đầu với dữ kiện mới và ghi điều bạn sẽ đo khác đi."
+          ]
+        },
+        {
+          "id": "read-case-evidence-example",
+          "type": "workedExample",
+          "text": "Ví dụ bổ sung từ trang 9–20.",
+          "steps": [
+            "Nếu chỉ thấy số phút giảm, ghi nhận bằng chứng về tốc độ ở nhóm được đo.",
+            "Ghi thêm nhu cầu đo khách phải mở lại yêu cầu và người phải sửa câu trả lời.",
+            "Đặt quyết định tạm thời và ghi ngày kiểm tra lại sau khi có các chỉ số đó."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "production-gaps",
+      "title": "Tìm bảy khoảng trống của PoC",
+      "sourcePages": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53
+      ],
+      "termIds": [
+        "evaluation",
+        "risk-register",
+        "escalation",
+        "accountability",
+        "stop-condition"
+      ],
+      "blocks": [
+        {
+          "id": "production-gaps-situation",
+          "type": "paragraph",
+          "text": "Trang 43 đặt PoC ở giữa vùng vận hành thật. Bảy vùng xung quanh nhắc rằng cả dữ liệu lẫn con người và quy trình đều có thể thay đổi kết quả."
+        },
+        {
+          "id": "production-gaps-flow",
+          "type": "flow",
+          "text": "Đầu vào là kết quả PoC, quy trình xử lý thật và phạm vi đề nghị mở. Đầu ra là danh sách khoảng trống, người phụ trách và bằng chứng cần bổ sung.",
+          "steps": [
+            "Kiểm bộ câu thử đại diện, chi phí đầy đủ và rủi ro còn mở.",
+            "Ghi người có quyền hành động, ngưỡng dừng, thời hạn và đường xử lý thay thế.",
+            "So dữ liệu và quy trình người dùng thật với mẫu thử. Đo tỷ lệ yêu cầu xử lý đúng hoặc cần sửa bên cạnh điểm mô hình."
+          ]
+        },
+        {
+          "id": "production-gaps-example",
+          "type": "workedExample",
+          "text": "Ví dụ bổ sung từ trang 43–53.",
+          "steps": [
+            "96/100 câu thử đúng nhưng 10 lỗi ở nhóm hồ sơ đổi địa chỉ chưa được đưa vào bộ câu thử. Ghi yêu cầu đưa nhóm này vào đánh giá độc lập.",
+            "Nhờ trưởng ca mô tả người tiếp nhận khi trợ lý không đủ bằng chứng. Ghi thử đường chuyển cho người (escalation) trước khi mở.",
+            "Bảng 72 ca tóm tắt các khoảng trống quan sát được. Dùng bảng để ưu tiên điều tra và xác nhận bằng dữ liệu dự án."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gate-one",
+      "title": "Ra quyết định Gate 1 từ tiêu chí đã ký",
+      "sourcePages": [
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        69,
+        70,
+        71
+      ],
+      "termIds": [
+        "gate-1",
+        "decision-threshold",
+        "descope",
+        "stop-condition",
+        "accountability"
+      ],
+      "blocks": [
+        {
+          "id": "gate-one-situation",
+          "type": "paragraph",
+          "text": "Phiếu trang 58 gồm chỉ số, ngưỡng, người quyết định, thời hạn và điều kiện dừng. Trang 60 còn ghi phạm vi và ngày ký. Trang 60 mô tả ví dụ bằng chứng hai depot, còn trang 65 minh họa một depot có bằng chứng ban đầu và đề xuất thêm depot thứ hai có điều kiện dừng."
+        },
+        {
+          "id": "gate-one-flow",
+          "type": "flow",
+          "text": "Đầu vào là phiếu đã ký, bằng chứng đo sau ngày ký và phạm vi xin mở. Đầu ra là tiếp tục, thu hẹp, cải tiến thêm có hạn hoặc dừng.",
+          "steps": [
+            "Chốt chỉ số, bộ câu, ngưỡng và ký có ngày. Khi sửa tiêu chí, ghi lý do, ký bản mới và đo lại.",
+            "Nếu đạt toàn phạm vi và không có điều kiện dừng kích hoạt, tiếp tục. Nếu chỉ đạt một phần biệt lập và an toàn, thu hẹp phần mở.",
+            "Nếu thiếu bằng chứng nhưng còn giả thuyết cụ thể kiểm được trong hạn, cải tiến thêm. Khi có bằng chứng tác hại nghiêm trọng hoặc không có đường sửa khả thi, dừng."
+          ]
+        },
+        {
+          "id": "gate-one-example",
+          "type": "workedExample",
+          "text": "Ví dụ bổ sung từ trang 58–65.",
+          "steps": [
+            "Ngưỡng tối thiểu là 80% cho từng depot. A đúng 90/100, B đúng 75/100. Gộp lại là 165/200 = 82,5%.",
+            "A đạt và B thiếu 5 điểm phần trăm. Nếu A vận hành độc lập và đáp ứng điều kiện an toàn, đề xuất thu hẹp về A.",
+            "Ghi thời hạn đo lại B và quy định dừng khi tỷ lệ sai chính sách vượt 5% ba ngày liên tiếp theo mẫu trang 60."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "staged-rollout",
+      "title": "Mở theo nấc và thử đường lùi",
+      "sourcePages": [
+        62,
+        63,
+        64,
+        65
+      ],
+      "termIds": [
+        "shadow-mode",
+        "canary-release",
+        "ab-test",
+        "blue-green",
+        "rollback"
+      ],
+      "blocks": [
+        {
+          "id": "staged-rollout-situation",
+          "type": "paragraph",
+          "text": "Sơ đồ trang 63 đọc từ trái sang phải theo mức người dùng thấy AI. Chạy ngầm đo bằng kết quả song song. Mở dần thử trên nhóm nhỏ. A/B phân ngẫu nhiên cho hai biến thể. Xanh–lục chuyển lưu lượng giữa hai môi trường. Bản slide cũng nêu phân bổ thích ứng ở ô ngoại hạng."
+        },
+        {
+          "id": "staged-rollout-flow",
+          "type": "flow",
+          "text": "Đầu vào là phạm vi được duyệt, hai phiên bản và ngưỡng. Đầu ra là nấc mới, giữ nấc hoặc quay về dịch vụ hiện tại.",
+          "steps": [
+            "Trang 64 giữ hệ thống hiện tại làm đường lùi ở hàng trên. Từng mức 2%, 10%, 20%, 50%, 100% ở hàng dưới có nút kiểm.",
+            "Đạt thì sang phải. Cần sửa thì quay về nấc hiện tại và thử lại. Cần lùi thì đi lên đường hệ thống hiện tại."
+          ]
+        },
+        {
+          "id": "staged-rollout-example",
+          "type": "workedExample",
+          "text": "Ví dụ bổ sung từ trang 63–65.",
+          "steps": [
+            "Một lô 500 yêu cầu chạy ngầm cho bạn 500 cặp kết quả để so, khách tiếp tục nhận kết quả từ quy trình cũ.",
+            "Khi có bằng chứng đủ phạm vi, dùng nấc 2% trong 1.000 yêu cầu, tức 20 yêu cầu nhận kết quả mới.",
+            "Đặt trước cỡ mẫu tối thiểu, điều kiện đi tiếp và ngưỡng lùi, rồi viết thao tác chuyển lại cho người trực."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "monitor-drift",
+      "title": "Theo dõi ba nguồn sau khi mở",
+      "sourcePages": [
+        66,
+        67,
+        68
+      ],
+      "termIds": [
+        "data-drift",
+        "concept-drift",
+        "baseline",
+        "regression-suite"
+      ],
+      "blocks": [
+        {
+          "id": "monitor-drift-situation",
+          "type": "paragraph",
+          "text": "Trang 66 nối đầu vào → đặc trưng → mô hình → đầu ra → kiểm đúng/sai. Trôi dữ liệu là phân phối đầu vào thay đổi. Trôi khái niệm là quan hệ giữa đầu vào và câu trả lời đúng thay đổi."
+        },
+        {
+          "id": "monitor-drift-flow",
+          "type": "flow",
+          "text": "Đầu vào là số liệu máy, tín hiệu người dùng và mẫu đánh giá nội dung. Đầu ra là mức cảnh báo, người xử lý và thay đổi cần đưa về bộ thử.",
+          "steps": [
+            "So từng nguồn với đường cơ sở và tách theo phân khúc.",
+            "Đọc tín hiệu mâu thuẫn. Máy vẫn nhanh nhưng người dùng thử lại nhiều thì kiểm nội dung hoặc quy trình.",
+            "Chuyển cảnh báo nặng cho người được quyền tắt. Mũi tên phía trên trang 55 đưa lỗi mới từ sau ra mắt trở về bộ câu thử trước lần mở sau."
+          ]
+        },
+        {
+          "id": "monitor-drift-example",
+          "type": "workedExample",
+          "text": "Ví dụ bổ sung từ trang 66–67.",
+          "steps": [
+            "Tỷ lệ yêu cầu đính kèm ảnh tăng từ 10% lên 30%. Kiểm trôi dữ liệu và chất lượng nhóm có ảnh.",
+            "Chính sách đổi ngày áp dụng, còn câu hỏi giống trước. Cập nhật nhãn đúng theo phiên bản chính sách và chạy lại bài thử để phát hiện trôi khái niệm."
+          ]
+        }
+      ]
+    }
+  ]
+}

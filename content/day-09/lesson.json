@@ -1,0 +1,347 @@
+{
+  "day": 9,
+  "title": "Hệ nhiều tác nhân và kết nối hệ thống",
+  "sourcePdf": "materials/day09-multi-agent-mcp-a2a-v3.pdf",
+  "overview": "Thiết kế supervisor và worker có trách nhiệm rõ, giao tiếp qua hợp đồng và theo dõi được bằng trace. Mô phỏng ca thành công và ca worker lỗi để kiểm lợi ích của phân vai.",
+  "objectives": [
+    "Chọn mẫu phối hợp theo phụ thuộc và nút thắt.",
+    "Gán quyền đọc ghi trạng thái cho từng vai.",
+    "Phân biệt MCP với giao việc giữa tác nhân và diễn giải router.",
+    "Dùng trace và ca lỗi để kiểm thiết kế."
+  ],
+  "sections": [
+    {
+      "id": "single-agent-limits",
+      "title": "Chọn điểm phân vai từ nút thắt quan sát được",
+      "sourcePages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "termIds": [
+        "context-bottleneck",
+        "baseline",
+        "multi-agent"
+      ],
+      "blocks": [
+        {
+          "id": "limits-overview",
+          "type": "paragraph",
+          "text": "Trang 9–10 nêu bất lợi của context lớn, nhiều vai trong cùng prompt, cơ hội song song bị bỏ lỡ và lỗi khó cô lập. Chọn một phép đo để kiểm xem tách vai có giải quyết được vấn đề đang gặp."
+        },
+        {
+          "id": "limits-budget",
+          "type": "workedExample",
+          "text": "Tính lại ví dụ trang 11. Giả sử ngân sách 24.000 token, suy từ tổng các số trong hình.",
+          "steps": [
+            "12.000 token kết quả công cụ + 6.000 lịch sử + 3.000 prompt = 21.000 token.",
+            "Còn 3.000 token theo phép dự trù. Thử rút phần không liên quan hoặc giao việc đọc độc lập cho worker.",
+            "Đo chi phí giao việc và sai lệch lúc tổng hợp với baseline một agent. Trang 14–15 đặt ba câu hỏi: ai làm, ai cần gì và lỗi lan đến đâu."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "multi-agent-patterns",
+      "title": "Chọn mẫu phối hợp theo phụ thuộc",
+      "sourcePages": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "termIds": [
+        "pipeline-pattern",
+        "debate-pattern",
+        "hierarchical-pattern",
+        "supervisor-worker"
+      ],
+      "blocks": [
+        {
+          "id": "pattern-map",
+          "type": "flow",
+          "text": "Trang 17–21 cho bốn mẫu. Theo dõi cách dữ liệu đổi chỗ.",
+          "steps": [
+            "Pipeline trang 19 đi từ Input, qua Parser → Research → Writer → Review. Mỗi kết quả đi sang bước tiếp theo.",
+            "Debate trang 20 đi từ Task rẽ xuống A/B/C rồi hội tụ vào Aggregator. Dùng để gom các góc kiểm khác nhau.",
+            "Supervisor–worker giao việc theo chức năng. Kiểu phân cấp lồng các supervisor có phạm vi riêng."
+          ]
+        },
+        {
+          "id": "pattern-case",
+          "type": "paragraph",
+          "text": "Minh họa bổ sung: Tra đơn phụ thuộc mã đã xác định, phù hợp chuỗi. Kiểm cùng bản nháp từ hai góc nhìn có thể chạy độc lập. Nếu chỉ chọn giữa hai công cụ cố định, thử định tuyến đơn giản trước khi thêm nhiều cấp."
+        }
+      ]
+    },
+    {
+      "id": "supervisor-shared-state",
+      "title": "Gán trách nhiệm và quyền ghi trạng thái",
+      "sourcePages": [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        72
+      ],
+      "termIds": [
+        "supervisor",
+        "worker",
+        "shared-state",
+        "message-passing",
+        "field-ownership"
+      ],
+      "blocks": [
+        {
+          "id": "state-role-map",
+          "type": "flow",
+          "text": "Hình trang 23 đi từ yêu cầu xuống supervisor, rẽ xuống retrieval, tool và synthesis, rồi hội tụ vào kết quả cuối cùng và trace.",
+          "steps": [
+            "Supervisor giữ kế hoạch, điều phối và quyết định chuyển người. Retrieval tìm tài liệu, tool tra dữ liệu, synthesis tổng hợp.",
+            "Shared state thuận tiện trong cùng đồ thị. Truyền thông điệp dùng một hợp đồng tại mỗi điểm giao và có thể giảm phụ thuộc giữa tiến trình.",
+            "Giữ task, plan, kết quả worker, status, câu cuối và trace. Mỗi trường có người chịu trách nhiệm. Trang 72 gợi ý nối trace và để lỗi là trường tùy tình huống."
+          ]
+        },
+        {
+          "id": "state-ownership-example",
+          "type": "workedExample",
+          "text": "Minh họa bổ sung. Ca R-204 cần cả trạng thái đơn và điều khoản.",
+          "steps": [
+            "Supervisor ghi plan. Retrieval ghi retrieval_result có ID nguồn. Tool ghi tool_result có dữ liệu hoặc lỗi.",
+            "Synthesis đọc kết quả đã xác thực và ghi bản nháp. Kết quả cuối có một nơi chịu trách nhiệm; nhật ký nhiều nút được nối theo quy tắc.",
+            "Nếu retrieval thất bại, tool_result vẫn còn. Hãy chỉ ra trạng thái nào dùng để quyết định trả một phần hay hỏi lại."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcp-discovery",
+      "title": "Khám phá công cụ MCP và gọi trong phạm vi",
+      "sourcePages": [
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        73
+      ],
+      "termIds": [
+        "mcp",
+        "mcp-client",
+        "mcp-server",
+        "tool-discovery",
+        "least-privilege"
+      ],
+      "blocks": [
+        {
+          "id": "mcp-discover-arrows",
+          "type": "flow",
+          "text": "Hình trang 33 đi từ client sang server rồi rẽ tới tools, resources và prompts. Hình trang 37 đặt MCP giữa worker và khả năng nguồn.",
+          "steps": [
+            "Client kết nối qua ứng dụng. JSON-RPC là khuôn trao đổi, HTTP là giao vận minh họa trong hình.",
+            "Trang 35: lấy danh sách, đọc tên, mô tả và inputSchema, chọn công cụ và gửi yêu cầu.",
+            "Server kiểm tên, tham số, quyền rồi thực thi. Worker đưa kết quả hoặc lỗi vào trạng thái và ghi trace."
+          ]
+        },
+        {
+          "id": "mcp-mock",
+          "type": "paragraph",
+          "text": "Theo trang 36 và 73, thử tool đọc search_policy với câu hỏi và điều kiện hiệu lực. Trả ID nguồn cùng dữ kiện. Một công cụ trong danh sách vẫn phải qua kiểm quyền và thay đổi schema vẫn cần kiểm tương thích."
+        }
+      ]
+    },
+    {
+      "id": "agent-message-contract",
+      "title": "Giao việc qua một hợp đồng có thể xác thực",
+      "sourcePages": [
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "termIds": [
+        "a2a",
+        "agent-card",
+        "a2a-task",
+        "artifact",
+        "message-contract",
+        "trust-boundary",
+        "async"
+      ],
+      "blocks": [
+        {
+          "id": "a2a-request-example",
+          "type": "workedExample",
+          "text": "Minh họa bổ sung cho trang 38–44. Task, context và expected_output là các trường của yêu cầu nghiệp vụ trong bài.",
+          "steps": [
+            "Task yêu cầu tìm tối đa ba đoạn. Context chứa câu hỏi, điều kiện hiệu lực và phạm vi đã xác thực. Expected output gồm ID nguồn, đoạn trích hoặc lỗi.",
+            "Bên nhận xử lý rồi trả dữ liệu có cấu trúc. Bên gọi kiểm schema, số mục, phạm vi và nguồn trước khi tổng hợp.",
+            "Trong giao thức A2A, Agent Card mô tả khả năng và thông tin kết nối, Task có vòng đời, Message là lượt trao đổi, Artifact là đầu ra được tạo. Dùng các thành phần này để chuyển hợp đồng nghiệp vụ của ứng dụng."
+          ]
+        },
+        {
+          "id": "a2a-sync-mode",
+          "type": "paragraph",
+          "text": "Xử lý đồng bộ phù hợp khi bước sau cần kết quả ngay. Xử lý bất đồng bộ phù hợp với các việc độc lập dài hơn, kèm ID liên kết, trạng thái, giới hạn chờ và quy tắc cho kết quả đến muộn. Chỉ chuyển dữ liệu cần cho phần việc."
+        }
+      ]
+    },
+    {
+      "id": "multi-agent-routing",
+      "title": "Rẽ nhánh, ghi tiến độ và kết thúc",
+      "sourcePages": [
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        72
+      ],
+      "termIds": [
+        "langgraph",
+        "agent-state",
+        "node",
+        "edge",
+        "conditional-edge",
+        "router",
+        "hitl"
+      ],
+      "blocks": [
+        {
+          "id": "router-path",
+          "type": "flow",
+          "text": "Trang 49 đi Input State → Supervisor. Ba cạnh đứt đi tới worker; các tuyến đi vào tổng hợp rồi Human Review và Output State.",
+          "steps": [
+            "Router trang 50 ưu tiên tool nếu need_tool đúng, sau đó retrieval nếu need_retrieval đúng, còn lại synthesis.",
+            "Minh họa bổ sung: sau tool, cập nhật trường hoàn tất để lượt kiểm tiếp không gọi lại tool.",
+            "Chạy retrieval nếu còn cần. Khi đủ dữ kiện, tổng hợp. Khi thiếu dữ kiện bắt buộc, chuyển nhánh dự phòng đã định."
+          ]
+        },
+        {
+          "id": "router-stop-example",
+          "type": "workedExample",
+          "text": "Minh họa bổ sung cho trang 50–52. Cả hai cờ ban đầu đều đúng.",
+          "steps": [
+            "Tool chạy một lần rồi ghi kết quả và đánh dấu hoàn tất. Router kế tiếp đưa tới retrieval.",
+            "Retrieval ghi nguồn, rồi synthesis soạn nháp. Theo điều kiện duyệt, tạm dừng tại human_review.",
+            "Khi tiếp tục, đọc trạng thái và quyết định được ứng dụng ghi. Xuất kết quả và kết thúc. Nếu tool lỗi, giữ lý do dừng hoặc gọi lại trong giới hạn."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "multi-agent-observability",
+      "title": "Dùng trace để định vị lỗi và kiểm chi phí",
+      "sourcePages": [
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62
+      ],
+      "termIds": [
+        "observability",
+        "trace",
+        "latency",
+        "timeout",
+        "retry",
+        "partial-failure",
+        "fallback"
+      ],
+      "blocks": [
+        {
+          "id": "trace-cycle",
+          "type": "flow",
+          "text": "Trang 57 đi từ chạy → đọc trace → tìm mẫu lỗi → sửa prompt, route hay schema. Mũi tên từ sửa đi xuống Eval lại, rồi quay trái về lần chạy kế.",
+          "steps": [
+            "Ghi thời gian, vai trò, hành động, tóm tắt đầu vào/ra, trạng thái và độ trễ theo trang 55. Dùng ID ca để nối sự kiện.",
+            "Lần đến điểm sai sớm nhất ở định tuyến, dữ kiện, công cụ hoặc tổng hợp. Ghi lý do quan sát được và chỉ giữ thông tin cần thiết."
+          ]
+        },
+        {
+          "id": "trace-partial",
+          "type": "workedExample",
+          "text": "Minh họa bổ sung cho trang 60–62. Hai bước độc lập mất 400 và 600 ms.",
+          "steps": [
+            "Nối tiếp mất 1.000 ms. Song song lý tưởng mất 600 ms cho hai bước, chưa tính điều phối.",
+            "Nếu Tool timeout, thử lại thao tác đọc trong giới hạn. Nếu vẫn lỗi, ghi error và giữ kết quả Retrieval.",
+            "Có thể giải thích điều khoản chung từ nguồn, nêu thiếu trạng thái đơn để chốt. Đo cả độ trễ và tỷ lệ xử lý đủ dữ kiện."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "day09-lab",
+      "title": "Bàn giao thiết kế và bằng chứng thử",
+      "sourcePages": [
+        6,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79
+      ],
+      "termIds": [
+        "evaluation",
+        "trace",
+        "blueprint"
+      ],
+      "blocks": [
+        {
+          "id": "lab-blueprint",
+          "type": "flow",
+          "text": "Trang 70–75 yêu cầu supervisor, 2–3 worker, một capability qua MCP và state có trace.",
+          "steps": [
+            "Trong chuỗi repo này, dùng RAG Ngày 7 và điều phối Ngày 8. Roadmap trong PDF minh họa thứ tự riêng.",
+            "Định nghĩa mỗi vai, schema giao tiếp, quyền và trường state. Dùng capability chỉ đọc, có thể giả lập.",
+            "Chạy ca đủ dữ kiện và ca worker thất bại. Ghi route, kết quả có nguồn, phần còn thiếu và cách hồi phục.",
+            "So chất lượng, lượt gọi và thời gian với đối chứng một agent để đánh giá lợi ích của việc tách vai."
+          ]
+        }
+      ]
+    }
+  ]
+}

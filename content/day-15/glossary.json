@@ -1,0 +1,328 @@
+{
+  "day": 15,
+  "terms": [
+    {
+      "id": "retrospective",
+      "label": "Nhìn lại có cấu trúc (retrospective)",
+      "quickExplanation": "Buổi đối chiếu điều đã làm với bằng chứng để rút thay đổi có thể dùng tiếp.",
+      "knowledgePath": [
+        "Thực hành dự án AI",
+        "Nhìn lại bằng chứng"
+      ],
+      "flowSteps": [
+        "Nhận sản phẩm, quan sát và mục tiêu.",
+        "Nhìn lại có cấu trúc — tổng hợp điều tốt, bài học, thay đổi và vướng mắc.",
+        "Trả kết luận có thể thử."
+      ],
+      "example": "Từ trace lỗi rút cách giữ kết quả worker độc lập.",
+      "sourcePages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "artifact",
+      "label": "Sản phẩm có thể kiểm tra (artifact)",
+      "quickExplanation": "Vật phẩm ghi lại kết quả đã làm hoặc quyết định.",
+      "knowledgePath": [
+        "Thực hành dự án AI",
+        "Nhìn lại bằng chứng"
+      ],
+      "flowSteps": [
+        "Nhận tiến trình hoặc kết quả.",
+        "Sản phẩm có thể kiểm tra — lưu có link và bối cảnh.",
+        "Trả bằng chứng người khác mở được."
+      ],
+      "example": "Trace, bộ ca đánh giá hoặc phiếu Gate 1.",
+      "sourcePages": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "evidence",
+      "label": "Bằng chứng (evidence)",
+      "quickExplanation": "Quan sát hay sản phẩm hỗ trợ một nhận định với phạm vi rõ.",
+      "knowledgePath": [
+        "Thực hành dự án AI",
+        "Nhìn lại bằng chứng"
+      ],
+      "flowSteps": [
+        "Nhận mục tiêu học và sản phẩm đã làm.",
+        "Bằng chứng — đối chiếu dữ liệu quan sát.",
+        "Trả nhận định có thể kiểm lại."
+      ],
+      "example": "Trace cho biết worker nào lỗi.",
+      "sourcePages": [
+        4,
+        5
+      ]
+    },
+    {
+      "id": "stuck-point",
+      "label": "Điểm vướng (stuck point)",
+      "quickExplanation": "Điều cụ thể cản bạn tiến tới kết quả.",
+      "knowledgePath": [
+        "Thực hành dự án AI",
+        "Nhìn lại bằng chứng"
+      ],
+      "flowSteps": [
+        "Nhận tình huống và tín hiệu gặp lỗi.",
+        "Điểm vướng — xác định bước và thử nguyên nhân.",
+        "Trả vấn đề có thể kiểm."
+      ],
+      "example": "Lặp lại công cụ do cờ hoàn tất chưa ghi.",
+      "sourcePages": [
+        2,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "id": "facilitator",
+      "label": "Điều phối viên (facilitator)",
+      "quickExplanation": "Vai giữ nhịp và giúp mỗi người có lượt nói.",
+      "knowledgePath": [
+        "Thực hành dự án AI",
+        "Tổng kết nhóm"
+      ],
+      "flowSteps": [
+        "Nhận ghi chú, câu hỏi và thời gian.",
+        "Điều phối viên — điều phối lượt và giữ mục tiêu.",
+        "Trả thảo luận đến được kết luận."
+      ],
+      "example": "Đưa nhóm trở lại câu hỏi về điểm vướng.",
+      "sourcePages": [
+        7
+      ]
+    },
+    {
+      "id": "timebox",
+      "label": "Giới hạn thời lượng (timebox)",
+      "quickExplanation": "Ấn định thời lượng cho hoạt động để giữ thời gian kết luận.",
+      "knowledgePath": [
+        "Thực hành dự án AI",
+        "Tổng kết nhóm"
+      ],
+      "flowSteps": [
+        "Nhận hoạt động và tổng thời gian.",
+        "Giới hạn thời lượng — chốt giới hạn rồi theo dõi.",
+        "Trả mốc chuyển phần rõ."
+      ],
+      "example": "Giữ 15 phút cuối để chốt nhóm.",
+      "sourcePages": [
+        3,
+        7
+      ]
+    },
+    {
+      "id": "anti-pattern",
+      "label": "Mẫu cần tránh (anti-pattern)",
+      "quickExplanation": "Cách làm lặp lại có hậu quả xấu trong một bối cảnh.",
+      "knowledgePath": [
+        "Thực hành dự án AI",
+        "Tổng kết nhóm"
+      ],
+      "flowSteps": [
+        "Nhận mẫu hành vi và tác động.",
+        "Mẫu cần tránh — kiểm điểm lặp và lý do.",
+        "Trả cảnh báo cụ thể cho lần sau."
+      ],
+      "example": "Chỉ sửa prompt khi dữ liệu đang thiếu nguồn.",
+      "sourcePages": [
+        2,
+        7
+      ]
+    },
+    {
+      "id": "action-item",
+      "label": "Việc cần thực hiện (action item)",
+      "quickExplanation": "Một thay đổi cụ thể có người theo dõi và cách kiểm.",
+      "knowledgePath": [
+        "Thực hành dự án AI",
+        "Tổng kết nhóm"
+      ],
+      "flowSteps": [
+        "Nhận bài học và giải pháp thử.",
+        "Việc cần thực hiện — gắn người, mốc và bằng chứng.",
+        "Trả việc có thể xác nhận."
+      ],
+      "example": "Cài một ca timeout giả và kiểm trạng thái còn lại.",
+      "sourcePages": [
+        6,
+        7
+      ]
+    },
+    {
+      "id": "labor-market-signal",
+      "label": "Tín hiệu thị trường lao động (labor-market signal)",
+      "quickExplanation": "Quan sát có nguồn về tuyển dụng, nhân lực hoặc yêu cầu công việc.",
+      "knowledgePath": [
+        "Thực hành dự án AI",
+        "Đọc tín hiệu nghề nghiệp"
+      ],
+      "flowSteps": [
+        "Nhận biểu đồ hoặc khảo sát.",
+        "Tín hiệu thị trường lao động — đọc mốc, mẫu, địa bàn và định nghĩa.",
+        "Trả phát biểu có phạm vi."
+      ],
+      "example": "Số tin mở và số người mất việc dùng đơn vị khác nhau.",
+      "sourcePages": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    {
+      "id": "scenario",
+      "label": "Kịch bản (scenario)",
+      "quickExplanation": "Tổ hợp giả định dùng để khám phá các kết quả có thể xảy ra.",
+      "knowledgePath": [
+        "Thực hành dự án AI",
+        "Đọc tín hiệu nghề nghiệp"
+      ],
+      "flowSteps": [
+        "Nhận các trục thay đổi.",
+        "Kịch bản — xét một tổ hợp trên hai trục.",
+        "Trả hệ quả có điều kiện."
+      ],
+      "example": "AI phát triển nhanh trong khi tốc độ thích ứng thấp.",
+      "sourcePages": [
+        10
+      ]
+    },
+    {
+      "id": "job-description",
+      "label": "Mô tả công việc (job description)",
+      "quickExplanation": "Văn bản mô tả nhiệm vụ và năng lực của vị trí.",
+      "knowledgePath": [
+        "Thực hành dự án AI",
+        "Đọc tín hiệu nghề nghiệp"
+      ],
+      "flowSteps": [
+        "Nhận tin tuyển dụng hoặc tài liệu vai trò.",
+        "Mô tả công việc — rút động từ và điều kiện.",
+        "Trả danh sách nhiệm vụ để đối chiếu."
+      ],
+      "example": "Chuyển 'tích hợp' thành một bản kết nối có ca kiểm.",
+      "sourcePages": [
+        8,
+        15,
+        16
+      ]
+    },
+    {
+      "id": "forward-deployed-engineer",
+      "label": "Kỹ sư triển khai sát khách hàng (forward deployed engineer)",
+      "quickExplanation": "Vai kết nối kỹ thuật với quy trình, dữ liệu và nhu cầu của khách hàng.",
+      "knowledgePath": [
+        "Thực hành dự án AI",
+        "Đọc tín hiệu nghề nghiệp"
+      ],
+      "flowSteps": [
+        "Nhận nhu cầu của khách và khả năng sản phẩm.",
+        "Kỹ sư triển khai sát khách hàng — thiết kế, tùy chỉnh và tích hợp.",
+        "Trả giải pháp vận hành tại chỗ."
+      ],
+      "example": "Đưa trợ lý vào một quy trình duyệt hiện có.",
+      "sourcePages": [
+        15
+      ]
+    },
+    {
+      "id": "track-fit",
+      "label": "Mức phù hợp với hướng học (track fit)",
+      "quickExplanation": "Mức một hướng khớp mục tiêu, năng lực và việc muốn rèn.",
+      "knowledgePath": [
+        "Thực hành dự án AI",
+        "Lựa chọn hướng học"
+      ],
+      "flowSteps": [
+        "Nhận ba cụm kỹ năng và bằng chứng cá nhân.",
+        "Mức phù hợp với hướng học — so tiêu chí và thử một việc nhỏ.",
+        "Trả lựa chọn có thể cập nhật."
+      ],
+      "example": "Đặt trace và kết quả đánh giá cạnh CP3.",
+      "sourcePages": [
+        8,
+        21,
+        22
+      ]
+    },
+    {
+      "id": "track-decision-memo",
+      "label": "Bản ghi quyết định chọn hướng (track decision memo)",
+      "quickExplanation": "Bản ngắn ghi lựa chọn, lý do, điều chưa biết và phép thử.",
+      "knowledgePath": [
+        "Thực hành dự án AI",
+        "Lựa chọn hướng học"
+      ],
+      "flowSteps": [
+        "Nhận mục tiêu, hiện trạng và các hướng.",
+        "Bản ghi quyết định chọn hướng — ghi giả định và cách xem lại.",
+        "Trả quyết định tạm thời có căn cứ."
+      ],
+      "example": "Chọn CP3 và kiểm lại sau sáu ca RAG giả.",
+      "sourcePages": [
+        1,
+        8,
+        21,
+        22
+      ]
+    },
+    {
+      "id": "skill-gap",
+      "label": "Khoảng trống kỹ năng (skill gap)",
+      "quickExplanation": "Năng lực cần cho mục tiêu mà bạn chưa có đủ bằng chứng thực hiện.",
+      "knowledgePath": [
+        "Thực hành dự án AI",
+        "Lựa chọn hướng học"
+      ],
+      "flowSteps": [
+        "Nhận nhiệm vụ mục tiêu và sản phẩm hiện có.",
+        "Khoảng trống kỹ năng — đối chiếu yêu cầu với bằng chứng.",
+        "Trả khoảng trống có thể luyện."
+      ],
+      "example": "Chưa định vị được lỗi retriever so với generator.",
+      "sourcePages": [
+        4,
+        15,
+        16,
+        22
+      ]
+    },
+    {
+      "id": "portfolio",
+      "label": "Hồ sơ sản phẩm (portfolio)",
+      "quickExplanation": "Tập sản phẩm minh chứng các năng lực có thể xem lại.",
+      "knowledgePath": [
+        "Thực hành dự án AI",
+        "Lựa chọn hướng học"
+      ],
+      "flowSteps": [
+        "Nhận artifact và tiêu chí năng lực.",
+        "Hồ sơ sản phẩm — chọn ví dụ và ghi bối cảnh.",
+        "Trả hồ sơ có bằng chứng."
+      ],
+      "example": "Gắn báo cáo RAG với lỗi đã được sửa.",
+      "sourcePages": [
+        4,
+        5,
+        7,
+        22
+      ]
+    }
+  ]
+}

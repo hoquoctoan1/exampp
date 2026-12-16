@@ -1,0 +1,565 @@
+{
+  "day": 4,
+  "title": "Thiết kế lời nhắc và gọi công cụ",
+  "sourcePdf": "materials/1-day04-prompt-engineering-tool-calling-v2.pdf",
+  "overview": "Đi từ việc viết lời nhắc rõ và chọn ngữ cảnh đến thiết kế công cụ, ghép kết quả theo ID và điều phối tác nhân. Các ví dụ hỗ trợ, thời tiết và doanh số dùng dữ liệu giả lập để bạn tự lần từng bước và xác định lỗi thuộc khâu nào.",
+  "objectives": [
+    "Viết lời nhắc có nhiệm vụ, dữ liệu và hợp đồng đầu ra có thể kiểm. Chọn ví dụ mẫu theo lỗi quan sát được.",
+    "Phân vai tin nhắn và giữ ranh giới giữa luật ứng dụng với dữ liệu người dùng.",
+    "Viết schema công cụ và ghép kết quả với đúng lời gọi của mô hình.",
+    "Chọn thứ tự thực thi theo phụ thuộc, xử lý lỗi và dừng thử lại đúng giới hạn.",
+    "Chạy tay luồng LangGraph có trạng thái, rồi thiết kế năm ca để phân loại lỗi prompt, schema và điều phối."
+  ],
+  "sections": [
+    {
+      "id": "prompt-contract",
+      "title": "Biến yêu cầu mơ hồ thành hành vi có thể kiểm",
+      "blocks": [
+        {
+          "id": "prompt-email",
+          "type": "paragraph",
+          "text": "“Viết email cho tôi” để lại nhiều quyết định cho mô hình. Trang 7 bổ sung người nhận, sự cố giao chậm hai ngày, giọng điệu, độ dài và hành động mong đợi. Khi đầu ra dùng trong một tác nhân, sự rõ ràng giúp ứng dụng kiểm cấu trúc ổn định hơn giữa nhiều đầu vào."
+        },
+        {
+          "id": "prompt-four-fields",
+          "type": "flow",
+          "text": "Hình trang 8 xếp Role → Task → Context → Format từ trái sang phải. Mũi tên nối bốn thành phần của cùng lời nhắc. Khi soạn, nguồn gợi ý bắt đầu với Task và Format.",
+          "steps": [
+            "Task nêu việc cần làm. Hãy viết một email xin lỗi vì giao chậm.",
+            "Format nêu sản phẩm nhận về. Ví dụ một email tiếng Việt dưới 120 từ và có lời mời khách phản hồi nếu cần hỗ trợ.",
+            "Context cung cấp dữ kiện giao chậm hai ngày và người nhận là khách hàng. Role có thể làm rõ đây là giọng của nhân viên hỗ trợ.",
+            "Đọc một đầu ra, đếm từ và tìm hành động tiếp theo. Nếu cùng lúc yêu cầu email dưới 120 từ nhưng phải chép toàn bộ chính sách, sửa mâu thuẫn trước khi tăng độ dài lời nhắc."
+          ]
+        },
+        {
+          "id": "prompt-contract-check",
+          "type": "workedExample",
+          "text": "Minh họa bổ sung cho trang 18–23. Một ứng dụng hỗ trợ cần kết quả cấu trúc để phân tuyến.",
+          "steps": [
+            "Quy định đầu ra có intent, action và reply. Quy định rõ giá trị action khi thiếu dữ kiện.",
+            "Với phiếu chưa có mã đơn, chọn action là ask_clarification và reply yêu cầu mã đơn.",
+            "Ứng dụng thử phân tích JSON rồi kiểm ba trường. Câu mở đầu nằm ngoài đối tượng JSON làm bước phân tích thất bại. Một JSON thiếu action qua được bước phân tích cú pháp nhưng rớt kiểm hợp đồng.",
+            "Đo qua nhiều ca giống nhau. Trang 19 dùng Prompt Determinism cho mục tiêu giữ định dạng ổn định. Kết quả thực tế phụ thuộc lời nhắc, cơ chế đầu ra và bước kiểm trong ứng dụng."
+          ]
+        }
+      ],
+      "sourcePages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "termIds": [
+        "prompt-engineering",
+        "prompt-components",
+        "instruction-prompt",
+        "conversation-prompt",
+        "system-prompt",
+        "token-budget",
+        "output-contract"
+      ]
+    },
+    {
+      "id": "prompt-examples",
+      "title": "Chọn zero-shot, few-shot và cách giải có thể kiểm",
+      "blocks": [
+        {
+          "id": "examples-choice",
+          "type": "flow",
+          "text": "Các ô ở trang 13 gợi ý tăng độ phức tạp khi kết quả thử cho thấy cần thêm hướng dẫn.",
+          "steps": [
+            "Thử zero-shot với nhiệm vụ và tập nhãn, rồi ghi loại lỗi quan sát được.",
+            "Nếu đúng nhiệm vụ nhưng lệch định dạng, đưa một mẫu đúng dưới dạng one-shot.",
+            "Nếu vẫn nhầm ca biên hoặc nhãn không nhất quán, dùng vài ví dụ đại diện (few-shot), gồm cả trường hợp thiếu hoặc trộn tín hiệu.",
+            "Nếu nhiệm vụ có bước phụ thuộc, tách thành phần nhỏ. Với bài cần suy luận, yêu cầu phép tính, dữ kiện hoặc lý do tóm tắt có thể kiểm. Nguồn giới thiệu Chain-of-Thought và Tree-of-Thought như cách hỗ trợ bài nhiều bước hoặc thăm dò nhiều phương án."
+          ]
+        },
+        {
+          "id": "examples-sentiment",
+          "type": "workedExample",
+          "text": "Trang 15 minh họa hai ví dụ phân loại phản hồi. Minh họa bổ sung cho trang 32–37 đặt quy tắc riêng cho phản hồi có hai chiều.",
+          "steps": [
+            "Quy ước nếu câu vừa khen một điểm vừa chê một điểm, emotion là mixed. Nếu nội dung trống, emotion là unknown và action là ask_clarification.",
+            "Ví dụ đúng: “Thiết kế đẹp nhưng giao chậm” → {\"emotion\":\"mixed\",\"action\":\"review\"}. Ca trống → {\"emotion\":\"unknown\",\"action\":\"ask_clarification\"}.",
+            "Ví dụ sai được ghi nhãn rõ: gán positive cho câu pha trộn bỏ mất phần chê. Đưa mẫu đúng cạnh đó để làm rõ quy tắc.",
+            "Chạy lại cùng tập thử khi đảo thứ tự ví dụ. Theo dõi tỷ lệ đúng nhãn, đúng schema và token vào. Hai đến năm ví dụ trên slide là điểm khởi đầu để thử."
+          ]
+        }
+      ],
+      "sourcePages": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37
+      ],
+      "termIds": [
+        "zero-shot",
+        "one-shot",
+        "few-shot",
+        "chain-of-thought",
+        "tree-of-thought",
+        "decomposition",
+        "edge-case",
+        "order-bias"
+      ]
+    },
+    {
+      "id": "context-structuring",
+      "title": "Tổ chức dữ liệu và cắt ngữ cảnh theo nhiệm vụ",
+      "blocks": [
+        {
+          "id": "context-separate",
+          "type": "paragraph",
+          "text": "Trang 24–30 dùng thẻ để đánh dấu đâu là luật, ví dụ, tài liệu và dữ liệu cần xử lý. Có thể bọc email trong một khối riêng và gắn ID cho từng tài liệu. Thẻ hỗ trợ mô hình nhận dạng bố cục. Ứng dụng vẫn xác định nguồn tin đáng tin cậy, lưu quyền riêng và kiểm đầu ra."
+        },
+        {
+          "id": "context-late-delivery",
+          "type": "workedExample",
+          "text": "Minh họa bổ sung dựa trên phiếu email trang 42. Đầu vào là email về đơn 123 giao chậm, khách thất vọng và đề nghị hoàn tiền.",
+          "steps": [
+            "Tách hướng dẫn tóm tắt khỏi email. Dùng một khối dành riêng cho văn bản cần đọc.",
+            "Đặt yêu cầu cuối rõ: trả đối tượng có summary, emotion, action. Tập giá trị action có thể dùng review hoặc ask_clarification, tùy dữ kiện.",
+            "Đầu ra kiểm được có summary tóm tắt giao chậm và đề nghị hoàn, emotion là disappointed, action là review. Mã đơn 123 là dữ kiện của email. Trạng thái đã hoàn tiền cần bằng chứng khác.",
+            "Thử chỉ ra ba điểm cần làm rõ trong bản thô: ranh giới email, giá trị hợp lệ của các trường và ngưỡng quyết định khi nào chuyển xem xét."
+          ]
+        },
+        {
+          "id": "context-retrieval",
+          "type": "flow",
+          "text": "Trang 39–41 và 49–50 đề xuất thử vị trí thông tin và chọn lại lịch sử. Dùng một ca để đo xem thay đổi có tác dụng.",
+          "steps": [
+            "Giữ chỉ dẫn chung ở phần dễ nhận diện, đưa tài liệu đã chọn vào khối dữ liệu và đặt câu hỏi cụ thể gần cuối.",
+            "Đặt cùng một đoạn chính sách lần lượt ở đầu, giữa và cuối khi chạy thử. So câu trả lời và ID trích dẫn để quan sát hiện tượng bỏ sót phần giữa (lost in the middle).",
+            "Rút lịch sử cũ thành bản tóm tắt, bỏ phần ngoài tác vụ hoặc lưu để lấy lại khi cần. Giữ mã đơn, ngày và ràng buộc còn ảnh hưởng kết quả.",
+            "Thử lại cùng bộ ca để đo độ chính xác và số token. Thiên lệch về vị trí là xu hướng có thể thay đổi theo mô hình và tác vụ."
+          ]
+        }
+      ],
+      "sourcePages": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        38,
+        39,
+        40,
+        41,
+        42,
+        49,
+        50
+      ],
+      "termIds": [
+        "context",
+        "delimiter",
+        "xml-tags",
+        "context-bleed",
+        "lost-in-the-middle",
+        "recency-bias",
+        "context-window",
+        "context-compression",
+        "memory-injection"
+      ]
+    },
+    {
+      "id": "system-prompt-state",
+      "title": "Phân vai tin nhắn và giữ quyết định nghiệp vụ ở ứng dụng",
+      "blocks": [
+        {
+          "id": "sys-contract-stack",
+          "type": "flow",
+          "text": "Trang 49 minh họa chồng tin theo thứ tự, trang 52 minh họa các lớp của lời nhắc hệ thống.",
+          "steps": [
+            "Phần chỉ dẫn ứng dụng nêu persona, luật, khả năng và hợp đồng đầu ra. Có thể ghi quy tắc hỏi mã đơn khi thiếu và dùng tiếng Việt.",
+            "Tin người dùng mang câu hỏi và dữ liệu. Tin trợ lý giữ phản hồi trước để lượt sau hiểu tham chiếu. Ứng dụng quản lý lịch sử cần dùng, theo hình thức API của mình.",
+            "Giữ thông tin thay đổi như ngày, múi giờ hoặc khả dụng của dịch vụ từ nguồn ứng dụng đã biết. Điền biến vào mẫu trước khi gọi mô hình. Đưa văn bản từ người dùng vào vùng dữ liệu riêng.",
+            "Xác định nhánh xử lý thiếu dữ kiện, ngoài phạm vi và chuyển người. Ví dụ ứng dụng đọc status needs_human rồi đưa bản tóm tắt cùng dữ liệu cần thiết vào hàng chờ duyệt."
+          ]
+        },
+        {
+          "id": "sys-approval-boundary",
+          "type": "workedExample",
+          "text": "Minh họa phòng vệ cho trang 64 và 70. Dùng chính sách duyệt chi giả định để kiểm điều kiện của ứng dụng, với số tiền đã xác thực và cùng đơn vị.",
+          "steps": [
+            "Trang 70 dùng hai điều kiện nhỏ hơn 500 và lớn hơn 500. Trước khi triển khai, cần chốt trường hợp đúng 500.",
+            "Quy ước cho bài tập: dưới 500 đi tiếp quy trình thông thường. Từ 500 trở lên đưa vào bước duyệt của người có quyền.",
+            "Ba đầu vào 499, 500 và 501 đi lần lượt qua luồng thông thường, chờ duyệt, chờ duyệt.",
+            "Ứng dụng đọc trạng thái phê duyệt từ hệ thống cấp quyền trước khi thực thi. Lời nhắc hướng dẫn tác nhân giải thích trạng thái hoặc xin bổ sung. Một câu do mô hình sinh giữ vai trò đề xuất."
+          ]
+        },
+        {
+          "id": "sys-live-context",
+          "type": "paragraph",
+          "text": "Trang 66–69 minh họa mẫu động bằng biến thời gian và trạng thái dịch vụ. Minh họa bổ sung: nếu ứng dụng ghi dịch vụ thời tiết tạm ngưng, cập nhật danh mục công cụ khả dụng và lời nhắc cùng lúc, rồi trả thông báo dự phòng khi cần. Thử một lượt đủ dịch vụ và một lượt tạm ngưng để đối chiếu."
+        }
+      ],
+      "sourcePages": [
+        20,
+        21,
+        22,
+        23,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70
+      ],
+      "termIds": [
+        "message-roles",
+        "chat-history",
+        "agent-state",
+        "system-prompt",
+        "persona",
+        "core-directives",
+        "output-contract",
+        "dynamic-system-prompt",
+        "out-of-scope",
+        "fallback",
+        "escalation",
+        "prompt-injection",
+        "hitl"
+      ]
+    },
+    {
+      "id": "tool-calling-cycle",
+      "title": "Theo dõi một lời gọi công cụ từ yêu cầu tới kết quả",
+      "blocks": [
+        {
+          "id": "cycle-arrows",
+          "type": "flow",
+          "text": "Bốn hộp trang 74 đi từ trái sang phải. Cạnh cong dưới hình đưa phản hồi cuối về phía đầu vào của người dùng. Khi cần thêm dữ kiện, ứng dụng có thể lặp một lượt gọi mô hình.",
+          "steps": [
+            "Gửi câu hỏi và định nghĩa công cụ tới mô hình.",
+            "Mô hình đề xuất lời gọi có ID, tên và tham số. Mô hình cũng có thể trả lời trực tiếp nếu dữ kiện đã đủ.",
+            "Ứng dụng đọc yêu cầu, chuyển chuỗi JSON thành dữ liệu, xác thực và chạy hàm trong danh mục cho phép.",
+            "Thêm cả tin assistant đã yêu cầu công cụ và tin kết quả gắn ID tương ứng, rồi gửi lại mô hình. Lượt sau tổng hợp hoặc đề xuất bước khác."
+          ]
+        },
+        {
+          "id": "cycle-weather-ids",
+          "type": "workedExample",
+          "text": "Minh họa bổ sung cho trang 74–77, dùng cách gắn ID của Chat Completions.",
+          "steps": [
+            "Câu hỏi xin nhiệt độ Hà Nội. Ứng dụng nhận yêu cầu ID call_hn, tên get_weather, arguments là chuỗi JSON {\"city\":\"Hanoi\"}.",
+            "Ứng dụng đọc các trường, kiểm city rồi thực thi công cụ giả lập, nhận {\"temperature_c\":22}.",
+            "Giữ tin assistant có call_hn. Thêm tin role tool với tool_call_id là call_hn, content chứa kết quả. Sau lượt mô hình tiếp theo, câu trả lời có căn cứ 22°C.",
+            "Nếu thêm lời gọi call_hcm, mỗi kết quả phải dùng ID riêng của nó. Responses API có cách đóng gói khác và ghép kết quả bằng call_id. Bài dùng Chat Completions làm một cấu trúc để luyện."
+          ]
+        }
+      ],
+      "sourcePages": [
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77
+      ],
+      "termIds": [
+        "tools",
+        "function-calling",
+        "structured-tool-call",
+        "tool-call-id",
+        "tool-message",
+        "tool-registry",
+        "text-parsing",
+        "observation"
+      ]
+    },
+    {
+      "id": "tool-schema-design",
+      "title": "Viết schema và kiểm tham số trước khi chạy",
+      "blocks": [
+        {
+          "id": "schema-name-and-doc",
+          "type": "paragraph",
+          "text": "Định nghĩa công cụ trả lời ba câu hỏi: công cụ làm gì, khi nào nên dùng, và đầu vào hợp lệ là gì. Trang 80–81 dùng tên theo động từ và danh từ, kèm mô tả phân biệt tra hiện tại với tra lịch sử. Giới hạn tên phụ thuộc giao diện đang dùng."
+        },
+        {
+          "id": "schema-weather-sales",
+          "type": "workedExample",
+          "text": "Đọc get_weather ở trang 86 và thiết kế thêm một công cụ truy vấn chỉ đọc. Minh họa bổ sung cho kiểu dữ liệu, enum và required ở trang 82–84.",
+          "steps": [
+            "Phần parameters cho get_weather trong bản minh họa: {\"type\":\"object\",\"properties\":{\"city\":{\"type\":\"string\",\"minLength\":1}},\"required\":[\"city\"],\"additionalProperties\":false}. Ứng dụng có thể hỏi lại khi thiếu city và cần kiểm thêm chuỗi chỉ có khoảng trắng.",
+            "Phần parameters cho query_sales giả lập: {\"type\":\"object\",\"properties\":{\"category\":{\"type\":\"string\",\"enum\":[\"electronics\",\"clothing\",\"food\"]},\"day\":{\"type\":\"string\",\"format\":\"date\"}},\"required\":[\"category\",\"day\"],\"additionalProperties\":false}. Bật kiểm định dạng ở validator hoặc kiểm ngày lịch tại ứng dụng.",
+            "Thiếu day thì báo trường thiếu. Category là toys thì báo ngoài tập. Chuỗi JSON dấu ngoặc sai thì dừng ở bước phân tích cú pháp trước schema. Nếu đủ kiểu và thuộc tập, kiểm ngày và phạm vi quyền trước khi truy vấn.",
+            "Trang 84 minh họa required cho city và date, còn schema thời tiết hiện tại ở trang 86 chỉ yêu cầu city. Hãy chọn mô tả và schema tương ứng với đúng công cụ."
+          ]
+        },
+        {
+          "id": "schema-boundaries",
+          "type": "paragraph",
+          "text": "Enum giới hạn giá trị được validator chấp nhận. Required kiểm sự hiện diện của trường. Cách hỏi lại, tính hợp lệ của ngày, quyền truy cập và dữ liệu thật cần quy tắc riêng. Nếu công cụ chấp nhận ít trường, hãy đặc tả chính sách trường lạ và thử các trường sai kiểu trước khi chạy."
+        }
+      ],
+      "sourcePages": [
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86
+      ],
+      "termIds": [
+        "tool-definition",
+        "tool-schema",
+        "json-schema",
+        "enum",
+        "required-field",
+        "validation"
+      ]
+    },
+    {
+      "id": "tool-execution-order",
+      "title": "Chọn gọi tuần tự hay song song",
+      "blocks": [
+        {
+          "id": "exec-sequence",
+          "type": "flow",
+          "text": "Hình trang 89 đi từ trái sang phải, gọi A → chờ → lấy dữ kiện → gọi B.",
+          "steps": [
+            "Ví dụ trang 90, tra khách hàng trả ID. Ứng dụng xác nhận kết quả thuộc người đã định danh và người gọi có quyền xem dữ liệu.",
+            "Truyền ID đã thu vào lời gọi tra đơn. Nếu chưa xác định được duy nhất một khách hàng có thể tra cứu, hỏi lại hoặc chuyển theo chính sách.",
+            "Kết quả tra đơn trở thành đầu vào tổng hợp phản hồi."
+          ]
+        },
+        {
+          "id": "exec-parallel-latency",
+          "type": "workedExample",
+          "text": "Minh họa bổ sung cho trang 91–93. Hai công cụ tra thời tiết Hà Nội và TP.HCM đã có thành phố, không cần kết quả của nhau.",
+          "steps": [
+            "Giả sử lần tra Hà Nội mất 800 ms, TP.HCM mất 500 ms. Gắn lần lượt call_hn và call_hcm.",
+            "Nếu chạy nối tiếp, thời gian công cụ là 800 + 500 = 1.300 ms. Nếu hai việc thật sự chạy đồng thời, thời gian lý tưởng là max(800, 500) = 800 ms, chưa kể phần điều phối.",
+            "Kết quả TP.HCM có thể về trước. Ứng dụng ghép từng kết quả với ID đúng rồi gửi vào lịch sử.",
+            "Khi hai công việc chia sẻ tài nguyên hoặc chạm giới hạn tần suất, giới hạn số việc đồng thời hoặc chạy theo thứ tự đã xác định. Một mảng lời gọi là đề xuất đầu vào cho bộ điều phối."
+          ]
+        }
+      ],
+      "sourcePages": [
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93
+      ],
+      "termIds": [
+        "data-dependency",
+        "chained-tools",
+        "parallelization",
+        "concurrency",
+        "rate-limit",
+        "race-condition",
+        "tool-call-id",
+        "latency"
+      ]
+    },
+    {
+      "id": "tool-failure-retry",
+      "title": "Phân loại lỗi và thử lại có giới hạn",
+      "blocks": [
+        {
+          "id": "fail-categorize",
+          "type": "flow",
+          "text": "Theo trang 95–97, một lời gọi lỗi cần tạo kết quả thất bại có nghĩa cho luồng điều phối.",
+          "steps": [
+            "Lỗi JSON, sai kiểu và thiếu trường được phát hiện trước khi gọi. Trả mã lỗi cùng tên trường cần sửa, gắn ID lời gọi.",
+            "Lỗi quyền hoặc dữ liệu nghiệp vụ thiếu cần thông báo đúng trạng thái và chuyển nhánh phù hợp.",
+            "Lỗi tạm thời ở thao tác đọc có thể thử lại trong hạn mức. Ghi số lần, lưu lỗi đã lược nội dung nhạy cảm và dừng khi chạm ngân sách.",
+            "Trang 97 minh họa gửi lỗi về để mô hình có cơ hội sửa. Áp dụng cùng lưu ý ở trang 119, dùng thông báo đủ để điều chỉnh hành vi, giữ chi tiết chẩn đoán trong kênh nội bộ phù hợp."
+          ]
+        },
+        {
+          "id": "fail-backoff-case",
+          "type": "workedExample",
+          "text": "Minh họa bổ sung cho trang 94–97. Một lần tra cứu chỉ đọc gặp timeout, tối đa hai lần thử lại theo ví dụ.",
+          "steps": [
+            "Lần 1 thất bại. Chờ 0,5 giây rồi bắt đầu lần 2.",
+            "Nếu lần 2 cũng thất bại, chờ 1 giây rồi bắt đầu lần 3. Tổng thời gian chờ giữa các lần là 1,5 giây, chưa cộng thời gian thực thi.",
+            "Nếu lần 3 vẫn lỗi hoặc hết hạn chung trước đó, trả lỗi đã lược và tình trạng chưa có dữ liệu. Với yêu cầu thiếu city, nhánh hỏi lại nhận việc ngay từ bước xác thực.",
+            "Hãy mô tả bộ đếm và kết quả trung gian khi lần 2 thành công. Lúc đó chỉ chờ 0,5 giây và dừng thử lại."
+          ]
+        }
+      ],
+      "sourcePages": [
+        94,
+        95,
+        96,
+        97,
+        119
+      ],
+      "termIds": [
+        "validation",
+        "timeout",
+        "retry",
+        "exponential-backoff",
+        "self-correction",
+        "fallback",
+        "sanitized-error"
+      ]
+    },
+    {
+      "id": "langgraph-state-flow",
+      "title": "Biểu diễn vòng lặp bằng trạng thái, nút và cạnh",
+      "blocks": [
+        {
+          "id": "graph-roles",
+          "type": "flow",
+          "text": "Hình trang 107 đặt đầu vào bên trái, đồ thị ở giữa và đầu ra bên phải. Bên trong đồ thị, nút đọc trạng thái và trả cập nhật. Cạnh chọn bước chạy tiếp.",
+          "steps": [
+            "Khởi tạo StateGraph với kiểu State. Lời gọi mô hình gắn bộ công cụ bằng bind_tools như trang 117.",
+            "Trang 121–122 đặt cạnh START → agent. Nút agent gọi mô hình và trả cập nhật messages.",
+            "Cạnh điều kiện từ agent đọc tin AI cuối. Khi có danh sách tool_calls khác rỗng và còn ngân sách, đi tới tools. Khi đã có phản hồi cuối, đi tới END.",
+            "Nút tools nhận yêu cầu hợp lệ, trả ToolMessage gắn ID. Cạnh cố định tools → agent mang trạng thái cập nhật về lượt kế tiếp.",
+            "Biên dịch đồ thị trước khi chạy. Checkpointer có thể lưu trạng thái theo luồng. Graph stream cho thấy cập nhật và lời gọi quan sát được."
+          ]
+        },
+        {
+          "id": "graph-message-state",
+          "type": "workedExample",
+          "text": "Minh họa bổ sung cho trang 108–114 và 120–124. Chạy tay với get_weather giả lập.",
+          "steps": [
+            "State ban đầu có [u1], câu hỏi về Hà Nội. Agent trả cập nhật [a1] có call_hn. Reducer gộp thành [u1, a1] và router đi tools.",
+            "Tool Node trả [t1] gắn call_hn và kết quả 22°C. State thành [u1, a1, t1] trước khi quay về agent.",
+            "Agent sinh [a2] chứa câu trả lời và không có tool call. State thành [u1, a1, t1, a2] rồi qua END.",
+            "Trang 108 minh họa operator.add để nối danh sách. Với add_messages ở trang 109, nếu cập nhật có cùng ID a2, nội dung a2 được cập nhật tại chỗ. Ví dụ có bốn tin sau cập nhật, thay vì thêm tin thứ năm."
+          ]
+        },
+        {
+          "id": "graph-runtime-check",
+          "type": "paragraph",
+          "text": "Phần nối đồ thị trong slide là khung minh họa. Khi lưu bền vững, cần checkpointer và cấu hình định danh luồng phù hợp. Khi thêm quyền, giới hạn số lần gọi hoặc xử lý lỗi theo chính sách riêng, đặt các bước kiểm vào luồng trước khi thực thi công cụ."
+        }
+      ],
+      "sourcePages": [
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124
+      ],
+      "termIds": [
+        "langgraph",
+        "state-machine",
+        "agent-state",
+        "node",
+        "edge",
+        "conditional-edge",
+        "router",
+        "reducer",
+        "add-messages",
+        "bind-tools",
+        "tool-node",
+        "state-graph",
+        "checkpointer",
+        "graph-stream"
+      ]
+    },
+    {
+      "id": "day04-lab",
+      "title": "Thử năm tình huống và tìm lớp cần sửa",
+      "blocks": [
+        {
+          "id": "lab-setup",
+          "type": "flow",
+          "text": "Lab 4 trang 125–129 đề xuất 150 phút, với một agent script, một lời nhắc hệ thống, hai schema công cụ, năm đầu ra kiểm thử và ghi chú lỗi.",
+          "steps": [
+            "Dùng get_weather như hàm bọc dịch vụ thời tiết và query_sales như truy vấn dữ liệu tổng hợp. Tập với dữ liệu cục bộ trước để giữ đầu vào và kỳ vọng cố định.",
+            "Chuẩn bị một ca trả lời trực tiếp trong phạm vi, một ca tra thời tiết, một ca tra doanh số, một ca thiếu thành phố và một ca công cụ timeout.",
+            "Mỗi ca ghi đầu vào, kỳ vọng, đường đi thực tế, ID lời gọi, kết quả và điểm dừng. Kiểm quyền và kiểu tham số tại bộ thực thi.",
+            "Phân loại lỗi theo nơi phát sinh: chỉ dẫn mơ hồ, schema sai miền dữ liệu, hàm lỗi khi chạy hoặc cạnh đi sai. Sửa đúng khâu rồi dùng cùng ca để đối chiếu.",
+            "Trang 126 là skeleton để thấy cách ghép lời nhắc và tool loop. Khi dùng lại, khởi tạo lịch sử, bổ sung điều kiện thoát và hoàn chỉnh các hàm xử lý."
+          ]
+        }
+      ],
+      "sourcePages": [
+        5,
+        125,
+        126,
+        127,
+        128,
+        129
+      ],
+      "termIds": [
+        "api-wrapper",
+        "mock-tool",
+        "test-case",
+        "control-flow",
+        "trace"
+      ]
+    }
+  ]
+}

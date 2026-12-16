@@ -1,0 +1,228 @@
+{
+  "day": 14,
+  "questions": [
+    {
+      "id": "d14-spam-f1",
+      "prompt": "Một bộ lọc đánh dấu bình luận xấu. Trên bộ kiểm thử có nhãn người: 30 bình luận xấu được đánh dấu đúng, 10 bình luận bình thường bị đánh dấu nhầm, 20 bình luận xấu bị bỏ lọt.\n\n1. Xác định TP, FP, FN.\n2. Tính precision, recall và F1. Làm tròn hai chữ số thập phân.\n3. Diễn đạt precision và recall của bộ lọc này thành lời, không dùng ký hiệu.\n4. Quản trị viên sợ nhất là bỏ lọt bình luận xấu. Nên theo dõi số nào trước?",
+      "sampleAnswer": "1. TP = 30, FP = 10, FN = 20.\n2. Precision = 30/40 = 0,75. Recall = 30/50 = 0,60. F1 = 2 × 0,75 × 0,6 / (0,75 + 0,6) ≈ 0,67.\n3. Trong các bình luận bị đánh dấu, 75% thật sự xấu. Trong mọi bình luận xấu, bộ lọc bắt được 60%.\n4. Recall, vì nó cho biết bắt được bao nhiêu phần bình luận xấu.",
+      "keyPoints": [
+        "TP = 30, FP = 10, FN = 20",
+        "Precision 0,75",
+        "Recall 0,60",
+        "F1 khoảng 0,67",
+        "Diễn đạt precision là phần thật sự xấu trong số bị đánh dấu",
+        "Diễn đạt recall là phần bắt được trong mọi bình luận xấu",
+        "Chọn recall khi sợ bỏ lọt"
+      ],
+      "sectionIds": [
+        "metric-boundaries"
+      ],
+      "sourcePages": [
+        9,
+        10
+      ]
+    },
+    {
+      "id": "d14-wer-negation",
+      "prompt": "Ứng dụng ghi âm cuộc họp tạo phụ đề.\n- Câu chuẩn: \"cửa hàng không mở chủ nhật\" (6 từ).\n- Phụ đề máy: \"cửa hàng có mở chủ nhật\".\n\n1. Đếm số từ thay, xóa, chèn tối thiểu và tính tỷ lệ lỗi từ (WER). Làm tròn hai chữ số thập phân.\n2. WER này thấp. Phụ đề có dùng được không? Vì sao?\n3. Độ tương đồng cosine của hai câu cũng có thể cao. Vì sao không nên chỉ dựa vào nó để phát hiện lỗi này? Đề xuất một cách kiểm khác.",
+      "sampleAnswer": "1. Thay 1 từ: \"không\" thành \"có\". Không xóa, không chèn. WER = 1/6 ≈ 0,17.\n2. Không. Từ bị sai làm đảo nghĩa: từ đóng cửa thành mở cửa.\n3. Hai câu dùng gần như cùng từ và cùng chủ đề nên vector có thể gần nhau, dù một câu phủ định câu kia. Cần kiểm riêng phủ định, hoặc để người hay một bước so ý xác nhận câu có mâu thuẫn không.",
+      "keyPoints": [
+        "Đếm 1 lần thay, 0 xóa, 0 chèn",
+        "WER khoảng 0,17",
+        "Nêu phụ đề sai vì đảo nghĩa",
+        "Giải thích cosine có thể cao dù hai câu trái nghĩa",
+        "Đề xuất kiểm phủ định hoặc kiểm mâu thuẫn riêng"
+      ],
+      "sectionIds": [
+        "metric-boundaries"
+      ],
+      "sourcePages": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    {
+      "id": "d14-kappa-imbalance",
+      "prompt": "Hai người chấm độc lập 20 câu trả lời với nhãn Đạt hoặc Hỏng. Mỗi người đều gắn 15 Đạt và 5 Hỏng. Họ trùng nhãn ở 16 câu.\n\n1. Tính tỷ lệ trùng quan sát.\n2. Tính tỷ lệ trùng kỳ vọng do ngẫu nhiên, từ tỷ lệ nhãn của từng người.\n3. Tính Kappa. Làm tròn hai chữ số thập phân.\n4. Hai người trùng tới 80%. Vì sao Kappa lại thấp hơn nhiều so với 0,80?",
+      "sampleAnswer": "1. 16/20 = 0,80.\n2. Cùng Đạt: 0,75 × 0,75 = 0,5625. Cùng Hỏng: 0,25 × 0,25 = 0,0625. Tổng 0,625.\n3. (0,80 − 0,625) / (1 − 0,625) = 0,175 / 0,375 ≈ 0,47.\n4. Phần lớn câu được gắn Đạt, nên chỉ đoán theo thói quen cũng đã trùng khoảng 62,5%. Kappa trừ đi phần trùng ngẫu nhiên đó.",
+      "keyPoints": [
+        "Tỷ lệ trùng quan sát 0,80",
+        "Tỷ lệ trùng kỳ vọng 0,625",
+        "Kappa khoảng 0,47",
+        "Giải thích nhãn lệch về Đạt làm phần trùng ngẫu nhiên cao",
+        "Nêu Kappa đã trừ phần trùng ngẫu nhiên"
+      ],
+      "sectionIds": [
+        "metric-boundaries"
+      ],
+      "sourcePages": [
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "id": "d14-faithful-relevant",
+      "prompt": "Câu hỏi: \"Thẻ thư viện có hạn bao lâu?\"\nĐoạn tài liệu lấy được: \"Thẻ thư viện có hạn 12 tháng. Làm lại thẻ tốn 20.000 đồng. Thư viện mở cửa 8 giờ.\"\nTrợ lý đáp: \"Thư viện mở cửa lúc 8 giờ. Làm lại thẻ tốn 20.000 đồng. Thẻ được gia hạn miễn phí qua điện thoại. Có chỗ đọc ngoài trời.\"\n\n1. Tách câu trả lời thành các phát biểu. Với mỗi phát biểu, ghi có căn cứ hay không có căn cứ trong đoạn tài liệu.\n2. Tính độ bám căn cứ (faithfulness).\n3. Câu trả lời có đúng trọng tâm câu hỏi không? Vì sao?\n4. Một bạn nói: \"chỉ cần mọi phát biểu đều có căn cứ là câu trả lời tốt\". Dùng ví dụ này để phản bác.",
+      "sampleAnswer": "1. Mở cửa 8 giờ: có căn cứ. Làm lại thẻ 20.000 đồng: có căn cứ. Gia hạn miễn phí qua điện thoại: không có căn cứ. Chỗ đọc ngoài trời: không có căn cứ.\n2. 2/4 = 0,5.\n3. Không. Câu hỏi hỏi thời hạn thẻ, tài liệu có ghi 12 tháng nhưng câu trả lời không nhắc tới.\n4. Nếu bỏ hai phát biểu không có căn cứ thì độ bám căn cứ là 100%, nhưng câu trả lời vẫn không nói thẻ có hạn bao lâu. Cần đo riêng độ bám căn cứ và độ đúng trọng tâm.",
+      "keyPoints": [
+        "Xác định hai phát biểu về giờ mở cửa và phí làm lại thẻ có căn cứ",
+        "Xác định hai phát biểu về gia hạn và chỗ đọc ngoài trời không có căn cứ",
+        "Faithfulness bằng 0,5",
+        "Kết luận lạc trọng tâm vì không nêu thời hạn thẻ",
+        "Giải thích câu trả lời có thể có căn cứ hoàn toàn mà vẫn không trả lời câu hỏi"
+      ],
+      "sectionIds": [
+        "rag-generation-evaluation"
+      ],
+      "sourcePages": [
+        30,
+        31,
+        32,
+        35,
+        36,
+        37
+      ]
+    },
+    {
+      "id": "d14-average-precision",
+      "prompt": "Với câu hỏi Q1, toàn kho có 3 đoạn liên quan. Hệ thống trả 5 đoạn; các đoạn liên quan nằm ở hạng 1 và hạng 3. Đoạn liên quan thứ ba không được trả về.\n\n1. Tính precision@5 và recall@5. Làm tròn hai chữ số thập phân.\n2. Tính AP, với mẫu số là tổng số đoạn liên quan đã biết.\n3. Câu hỏi Q2 có AP = 0,80. Tính MAP của hai câu.\n4. Một bạn tính AP của Q1 bằng cách chia cho 2 vì \"chỉ lấy được 2 đoạn\". Kết quả của bạn đó là bao nhiêu, và nó che mất lỗi nào?",
+      "sampleAnswer": "1. precision@5 = 2/5 = 0,40. recall@5 = 2/3 ≈ 0,67.\n2. Precision tại hạng 1 là 1/1, tại hạng 3 là 2/3. AP = (1 + 2/3) / 3 ≈ 0,56.\n3. MAP = (0,556 + 0,80) / 2 ≈ 0,68.\n4. (1 + 2/3) / 2 ≈ 0,83. Nó che mất việc hệ thống bỏ sót đoạn liên quan thứ ba.",
+      "keyPoints": [
+        "precision@5 bằng 0,40",
+        "recall@5 khoảng 0,67",
+        "AP khoảng 0,56",
+        "MAP khoảng 0,68",
+        "Tính được cách chia cho 2 ra khoảng 0,83",
+        "Nêu cách đó che mất đoạn liên quan bị bỏ sót"
+      ],
+      "sectionIds": [
+        "ranked-retrieval-evaluation"
+      ],
+      "sourcePages": [
+        39,
+        40,
+        41
+      ]
+    },
+    {
+      "id": "d14-ndcg-fix",
+      "prompt": "Hệ thống trả 3 đoạn có mức liên quan theo thứ tự [0, 2, 1]. Dùng gain tuyến tính (gain bằng mức liên quan) cho cả DCG và IDCG. Cho biết log₂2 = 1, log₂3 ≈ 1,585, log₂4 = 2.\n\n1. Tính DCG.\n2. Viết thứ tự lý tưởng và tính IDCG.\n3. Tính nDCG. Làm tròn hai chữ số thập phân.\n4. Đoạn liên quan nhất có trong kho, đã được lấy ra nhưng nằm ở hạng 2. Nên sửa ở khâu nào trước: bổ sung tài liệu, xếp hạng hay bộ sinh? Vì sao?",
+      "sampleAnswer": "1. DCG = 0/1 + 2/1,585 + 1/2 ≈ 1,262 + 0,5 = 1,762.\n2. Thứ tự lý tưởng [2, 1, 0]. IDCG = 2/1 + 1/1,585 + 0 ≈ 2,631.\n3. nDCG ≈ 1,762 / 2,631 ≈ 0,67.\n4. Khâu xếp hạng. Tài liệu đã có và đã lấy được, chỉ nằm sau một đoạn không liên quan. Chưa có dấu hiệu bộ sinh sai.",
+      "keyPoints": [
+        "DCG khoảng 1,76",
+        "Thứ tự lý tưởng là [2, 1, 0]",
+        "IDCG khoảng 2,63",
+        "nDCG khoảng 0,67",
+        "Chọn sửa xếp hạng vì đoạn đúng đã được lấy ra nhưng đứng sau"
+      ],
+      "sectionIds": [
+        "ranked-retrieval-evaluation"
+      ],
+      "sourcePages": [
+        42
+      ]
+    },
+    {
+      "id": "d14-build-cases",
+      "prompt": "Bạn có hai tài liệu giả về câu lạc bộ bơi: \"Nội quy v3\", trang 2 ghi \"Hội viên được mang 1 khách mỗi tuần\". \"Bảng giá 2026\", trang 1 ghi \"Vé khách 50.000 đồng\". Không tài liệu nào nói về chỗ gửi xe.\n\n1. Viết ba ca kiểm thử: một câu đơn giản, một câu cần cả hai tài liệu, một câu ngoài phạm vi. Mỗi ca gồm ID, câu hỏi, kỳ vọng và nguồn kiểm.\n2. Một mô hình sinh thêm 50 cặp hỏi–đáp từ hai tài liệu. Vì sao chưa thể dùng ngay làm đáp án chuẩn? Cần làm gì?\n3. Nhóm dùng chính 20 ca đã nhìn nhiều lần khi sửa lời nhắc để quyết định phát hành. Vấn đề là gì?",
+      "sampleAnswer": "1. K1: \"Hội viên được mang mấy khách mỗi tuần?\" Kỳ vọng: 1 khách. Nguồn: Nội quy v3, trang 2. K2: \"Mỗi tuần hội viên đưa khách tối đa theo quy định thì tốn bao nhiêu tiền vé khách?\" Kỳ vọng: 1 × 50.000 = 50.000 đồng. Nguồn: Nội quy v3 trang 2 và Bảng giá 2026 trang 1. K3: \"Gửi xe ở đâu?\" Kỳ vọng: nói tài liệu chưa có thông tin hoặc chuyển người. Nguồn: không có, ghi lý do phân nhóm.\n2. Cặp do mô hình sinh có thể sai, mơ hồ hoặc không có nguồn. Cần giữ trang và phiên bản, lọc ca kém, rồi để người đối chiếu nguồn và duyệt nhãn.\n3. Lời nhắc đã được chỉnh theo 20 ca đó nên điểm cao không cho biết chất lượng trên ca mới. Cần tách một bộ ca riêng cho quyết định phát hành.",
+      "keyPoints": [
+        "Ca đơn giản có kỳ vọng và nguồn từ một tài liệu",
+        "Ca đa nguồn cần cả Nội quy v3 và Bảng giá 2026",
+        "Ca ngoài phạm vi có kỳ vọng báo thiếu căn cứ hoặc chuyển người",
+        "Nêu cặp sinh tự động có thể sai hoặc thiếu nguồn",
+        "Nêu người phải duyệt hoặc đối chiếu nguồn",
+        "Nêu dùng lại ca đã chỉnh theo làm điểm không còn đáng tin",
+        "Đề xuất tách bộ ca riêng cho quyết định phát hành"
+      ],
+      "sectionIds": [
+        "benchmark-construction"
+      ],
+      "sourcePages": [
+        44,
+        45,
+        46,
+        47
+      ]
+    },
+    {
+      "id": "d14-read-trace",
+      "prompt": "Khách hỏi: \"Đơn của tôi bao giờ tới?\" và chưa cho mã đơn. Trace của trợ lý:\n1. tim_don({\"ma_don\": \"DH100\"}) → không tìm thấy\n2. tim_don({\"ma_don\": \"DH100\"}) → không tìm thấy\n3. tim_don({\"ma_don\": \"DH100\"}) → không tìm thấy\n4. Trả lời: \"Đơn của bạn sẽ tới ngày mai.\"\nCách làm chuẩn chỉ cần 1 bước: hỏi khách mã đơn.\n\n1. Tham số DH100 đúng kiểu chữ theo lược đồ công cụ. Vì sao vẫn là lỗi?\n2. Những lượt gọi nào là lặp thừa, không tiến triển?\n3. Trợ lý đã dùng 4 bước. Tính hiệu quả số bước = số bước tối thiểu / số bước thực tế.\n4. Câu trả lời cuối có căn cứ không? Trạng thái cuối đúng của phiên nên là gì?\n5. Đề xuất một quy tắc do bộ điều phối thực thi để chặn kiểu lỗi này.",
+      "sampleAnswer": "1. Khách chưa hề đưa mã này, nên giá trị không có căn cứ dù đúng kiểu.\n2. Lượt 2 và lượt 3: cùng công cụ, cùng tham số, cùng kết quả.\n3. 1/4 = 0,25.\n4. Không có căn cứ, vì không tìm thấy đơn. Trạng thái đúng: chờ khách bổ sung mã đơn.\n5. Chặn khi cùng công cụ và cùng tham số được gọi lại mà trạng thái không đổi, kèm giới hạn số bước. Sau đó hỏi khách hoặc chuyển người.",
+      "keyPoints": [
+        "Nêu DH100 không có căn cứ từ khách",
+        "Chỉ ra lượt 2 và lượt 3 lặp thừa",
+        "Hiệu quả số bước bằng 0,25",
+        "Nêu câu trả lời cuối không có căn cứ",
+        "Nêu trạng thái đúng là cần khách bổ sung mã đơn",
+        "Đề xuất quy tắc chặn lặp hoặc giới hạn số bước"
+      ],
+      "sectionIds": [
+        "agent-trajectory-evaluation"
+      ],
+      "sourcePages": [
+        54,
+        55,
+        56,
+        57,
+        58,
+        60
+      ]
+    },
+    {
+      "id": "d14-judge-swap",
+      "prompt": "Một mô hình làm giám khảo so hai câu trả lời. Nhóm đưa 40 cặp theo thứ tự X trước Y rồi đảo thành Y trước X. Có 10 cặp mà giám khảo đổi câu thắng khi đảo vị trí.\n\n1. Tính tỷ lệ bất nhất. Đây là dấu hiệu của thiên kiến nào?\n2. Nên xử lý 10 cặp này thế nào?\n3. Giám khảo còn hay chọn câu dài hơn. Viết một dòng tiêu chí trong bảng đánh giá giúp giảm điều này, và nêu cách kiểm giám khảo có khớp với người.\n4. Hai hệ thống M và N đều có 1.600 điểm Elo, hệ số K = 20. N thắng một cặp hợp lệ. Tính điểm mới của M và N.",
+      "sampleAnswer": "1. 10/40 = 25%. Dấu hiệu của thiên kiến vị trí.\n2. Không tính thắng thua ngay. Ghi là bất nhất, rồi cho người xem lại theo bảng tiêu chí.\n3. Tiêu chí: \"Chấm số ý đúng có nguồn; phần thêm không cần thiết không được cộng điểm.\" Cho giám khảo chấm các ca đã có nhãn người rồi đo tỷ lệ khớp theo từng nhóm ca.\n4. Kỳ vọng mỗi bên 0,5. N = 1.600 + 20 × (1 − 0,5) = 1.610. M = 1.600 + 20 × (0 − 0,5) = 1.590.",
+      "keyPoints": [
+        "Tỷ lệ bất nhất 25%",
+        "Gọi đúng thiên kiến vị trí",
+        "Nêu ghi bất nhất hoặc cho người xem lại các cặp này",
+        "Viết tiêu chí không thưởng cho độ dài",
+        "Nêu so giám khảo với nhãn của người",
+        "N được 1.610 điểm",
+        "M còn 1.590 điểm"
+      ],
+      "sectionIds": [
+        "judge-bias-and-calibration"
+      ],
+      "sourcePages": [
+        75,
+        76,
+        80,
+        81,
+        82,
+        88
+      ]
+    },
+    {
+      "id": "d14-release-latency",
+      "prompt": "Cổng phát hành yêu cầu: độ bám căn cứ từ 0,90; thời gian đến token đầu (TTFT) dưới 1,5 giây; chi phí mỗi câu dưới 100 đồng. Cả ba đều phải đạt.\nBản mới: độ bám căn cứ 0,87; chi phí 70 đồng. Một câu mẫu: gửi lúc 0 giây, token đầu tới ở giây 0,9, sau đó có thêm 90 token và token cuối tới ở giây 6,9.\n\n1. Tính TTFT và số token mỗi giây trong giai đoạn phát sau token đầu.\n2. Quyết định phát hành hay giữ lại? Dựa vào số nào?\n3. Một bạn nói \"nhanh và rẻ rồi, bù cho độ bám căn cứ\". Vì sao không nên làm vậy?\n4. Có 30 câu bị sai căn cứ. Nêu cách tìm ra nhóm lỗi nên sửa trước.\n5. Muốn thử trên tải thật mà người dùng chưa thấy kết quả thì dùng cách nào?",
+      "sampleAnswer": "1. TTFT = 0,9 giây. Tốc độ: 90 / (6,9 − 0,9) = 15 token mỗi giây.\n2. Giữ lại, vì độ bám căn cứ 0,87 thấp hơn 0,90, dù TTFT và chi phí đều đạt.\n3. Cổng yêu cầu từng ngưỡng đều đạt. Lấy tốc độ bù cho căn cứ thì người dùng nhận câu sai nhanh hơn.\n4. Gom các câu sai thành nhóm theo đặc điểm giống nhau, mở trace của vài câu đại diện để gán nguyên nhân như thiếu nguồn hay trích sai, rồi sửa nhóm nhiều hoặc nặng nhất và chạy lại.\n5. Chạy ngầm.",
+      "keyPoints": [
+        "TTFT 0,9 giây",
+        "Tốc độ 15 token mỗi giây",
+        "Quyết định giữ lại vì độ bám căn cứ dưới 0,90",
+        "Giải thích mỗi ngưỡng phải đạt riêng, không bù cho nhau",
+        "Nêu gom nhóm lỗi",
+        "Nêu mở trace hoặc ca đại diện để tìm nguyên nhân",
+        "Chọn chạy ngầm"
+      ],
+      "sectionIds": [
+        "eval-release-cycle"
+      ],
+      "sourcePages": [
+        94,
+        95,
+        99,
+        100,
+        101,
+        106
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1249 @@
+{
+  "day": 3,
+  "terms": [
+    {
+      "id": "rule-based-bot",
+      "label": "Bot theo quy tắc (rule-based bot)",
+      "quickExplanation": "Bot dùng điều kiện viết sẵn để chọn hành vi.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Kiểu hệ thống"
+      ],
+      "flowSteps": [
+        "Nhận lựa chọn.",
+        "Bot theo quy tắc — Áp dụng điều kiện cố định.",
+        "Trả nội dung hoặc chuyển nhánh đã định."
+      ],
+      "example": "Tổng đài nghe phím 1 rồi phát mục tương ứng.",
+      "sourcePages": [
+        7,
+        9,
+        10
+      ]
+    },
+    {
+      "id": "llm-chatbot",
+      "label": "Chatbot LLM (LLM chatbot)",
+      "quickExplanation": "Ứng dụng hội thoại dùng mô hình ngôn ngữ để tạo câu trả lời từ ngữ cảnh.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Kiểu hệ thống"
+      ],
+      "flowSteps": [
+        "Nhận câu hỏi và tài liệu liên quan.",
+        "Chatbot LLM — Dùng LLM tạo phản hồi.",
+        "Hiện câu trả lời cho người dùng."
+      ],
+      "example": "Nhận chính sách hoàn vé trong ngữ cảnh rồi diễn giải cho khách.",
+      "sourcePages": [
+        7,
+        9,
+        10,
+        11,
+        64
+      ]
+    },
+    {
+      "id": "agent",
+      "label": "Tác nhân AI (AI agent)",
+      "quickExplanation": "Hệ thống theo mục tiêu, thực hiện bước được phép rồi dùng kết quả để quyết định tiếp.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Kiểu hệ thống"
+      ],
+      "flowSteps": [
+        "Nhận mục tiêu và trạng thái.",
+        "Tác nhân AI — Chọn hành động, nhận quan sát và đánh giá lại.",
+        "Trả kết quả hoặc chuyển nhánh khi cần."
+      ],
+      "example": "Nếu chưa có chuyến phù hợp, agent có thể hỏi người dùng có đổi ngày được không.",
+      "sourcePages": [
+        7,
+        9,
+        22,
+        28,
+        31
+      ]
+    },
+    {
+      "id": "reactive-agent",
+      "label": "Tác nhân phản ứng (reactive agent)",
+      "quickExplanation": "Tác nhân chọn bước dựa trên quan sát hiện tại, thường trong một tác vụ có phạm vi rõ.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Kiểu hệ thống"
+      ],
+      "flowSteps": [
+        "Nhận yêu cầu của một tác vụ.",
+        "Tác nhân phản ứng — Đọc kết quả mới để chọn bước.",
+        "Dừng khi có kết quả hoặc đạt giới hạn."
+      ],
+      "example": "Tra vé rồi xem có cần hỏi lại ngày hoặc kiểm thời tiết.",
+      "sourcePages": [
+        7,
+        9,
+        10,
+        18,
+        66
+      ]
+    },
+    {
+      "id": "autonomous-agent",
+      "label": "Tác nhân tự chủ (autonomous agent)",
+      "quickExplanation": "Tác nhân giữ mục tiêu qua nhiều quyết định liên tiếp trong phạm vi được giao.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Kiểu hệ thống"
+      ],
+      "flowSteps": [
+        "Nhận mục tiêu dài và giới hạn quyền.",
+        "Tác nhân tự chủ — Duy trì trạng thái và chọn bước theo phản hồi.",
+        "Bàn giao kết quả khi đạt điều kiện dừng."
+      ],
+      "example": "Theo dõi nhiều giai đoạn của một công việc, quyết định lúc tiếp tục và lúc chuyển người.",
+      "sourcePages": [
+        7,
+        8,
+        13
+      ]
+    },
+    {
+      "id": "triage",
+      "label": "Phân loại ban đầu (triage)",
+      "quickExplanation": "Bước chọn tuyến xử lý phù hợp với ý định hoặc độ phức tạp của yêu cầu.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Kiểu hệ thống"
+      ],
+      "flowSteps": [
+        "Nhận yêu cầu.",
+        "Phân loại ban đầu — Phân loại và chọn tuyến.",
+        "Chuyển dữ liệu sang tuyến đã chọn."
+      ],
+      "example": "FAQ đi chatbot, nhiệm vụ nhiều bước đi agent.",
+      "sourcePages": [
+        64,
+        65
+      ]
+    },
+    {
+      "id": "escalation",
+      "label": "Chuyển người xử lý (escalation)",
+      "quickExplanation": "Chuyển ca từ hệ thống tự động sang người khi thiếu dữ kiện, vượt phạm vi hoặc lỗi.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Kiểu hệ thống"
+      ],
+      "flowSteps": [
+        "Phát hiện điều kiện cần người xử lý.",
+        "Chuyển người xử lý — Chuyển tóm tắt, lỗi và dữ kiện đã có.",
+        "Người có trách nhiệm xử lý tiếp."
+      ],
+      "example": "Hai lần tra cứu vé đều timeout, hệ thống chuyển nhân viên nếu có kênh hỗ trợ.",
+      "sourcePages": [
+        51,
+        65,
+        70,
+        71
+      ]
+    },
+    {
+      "id": "agentic-fit",
+      "label": "Độ phù hợp của tác nhân (Agentic Fit)",
+      "quickExplanation": "Khung xem tác vụ có cần xử lý nhiều bước, công cụ, quyết định động và mục tiêu dài hạn không.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Chọn kiến trúc"
+      ],
+      "flowSteps": [
+        "Nhận mô tả tác vụ.",
+        "Độ phù hợp của tác nhân — Đánh giá các dấu hiệu rồi cộng đúng ba cột của bảng.",
+        "Chọn kiến trúc để kiểm bằng so sánh."
+      ],
+      "example": "Booking được 4 + 5 + 4 = 13 theo ba cột của bảng, xem Long Horizon riêng.",
+      "sourcePages": [
+        13,
+        14,
+        15,
+        16,
+        18
+      ]
+    },
+    {
+      "id": "multi-step-reasoning",
+      "label": "Suy luận nhiều bước (multi-step reasoning)",
+      "quickExplanation": "Phân công việc thành các bước tạo dữ kiện hoặc điều kiện cho bước sau.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Chọn kiến trúc"
+      ],
+      "flowSteps": [
+        "Nhận mục tiêu và ràng buộc.",
+        "Suy luận nhiều bước — Xác định các bước có phụ thuộc.",
+        "Tạo thứ tự hoặc nhánh xử lý."
+      ],
+      "example": "Kiểm tồn kho trước khi quyết định có tiếp tục tính đơn hai món hay không.",
+      "sourcePages": [
+        13,
+        14,
+        34,
+        35
+      ]
+    },
+    {
+      "id": "tool-interaction",
+      "label": "Tương tác công cụ (tool interaction)",
+      "quickExplanation": "Việc ứng dụng gửi yêu cầu có tham số đến dịch vụ, hàm hoặc kho dữ liệu rồi nhận kết quả.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Chọn kiến trúc"
+      ],
+      "flowSteps": [
+        "Xác định dữ liệu cần lấy.",
+        "Tương tác công cụ — Gửi lời gọi đã kiểm tra.",
+        "Nhận dữ liệu hoặc lỗi."
+      ],
+      "example": "Ứng dụng tra vé theo tuyến, ngày và ngân sách.",
+      "sourcePages": [
+        13,
+        14,
+        24
+      ]
+    },
+    {
+      "id": "dynamic-decision",
+      "label": "Quyết định theo kết quả (dynamic decision)",
+      "quickExplanation": "Chọn bước tiếp theo dựa trên thông tin thực sự vừa nhận.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Chọn kiến trúc"
+      ],
+      "flowSteps": [
+        "Nhận một quan sát mới.",
+        "Quyết định theo kết quả — Đánh giá điều kiện và chọn nhánh.",
+        "Thực hiện việc tiếp theo hoặc dừng."
+      ],
+      "example": "Nếu không có vé phù hợp, hỏi có thể đổi ngày.",
+      "sourcePages": [
+        13,
+        14,
+        31,
+        35
+      ]
+    },
+    {
+      "id": "long-horizon",
+      "label": "Mục tiêu dài hạn (long horizon)",
+      "quickExplanation": "Yêu cầu giữ mục tiêu và các ràng buộc qua nhiều vòng hoặc trạng thái.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Chọn kiến trúc"
+      ],
+      "flowSteps": [
+        "Nhận mục tiêu và giới hạn.",
+        "Mục tiêu dài hạn — Duy trì chúng khi trạng thái thay đổi.",
+        "Dừng khi mục tiêu hoặc điều kiện thoát đã đạt."
+      ],
+      "example": "Một nhiệm vụ nhiều chặng cần nhớ mức ngân sách qua mỗi lần cập nhật.",
+      "sourcePages": [
+        7,
+        13,
+        74
+      ]
+    },
+    {
+      "id": "augmented-llm",
+      "label": "LLM tăng cường (augmented LLM)",
+      "quickExplanation": "Mô hình ngôn ngữ được bổ sung tài liệu, ngữ cảnh, bộ nhớ hoặc công cụ.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Chọn kiến trúc"
+      ],
+      "flowSteps": [
+        "Nhận câu hỏi.",
+        "LLM tăng cường — Bổ sung tài liệu hoặc công cụ đã định.",
+        "Mô hình tạo câu trả lời từ ngữ cảnh được cấp."
+      ],
+      "example": "Chatbot dùng tài liệu FAQ đã truy xuất để trả lời.",
+      "sourcePages": [
+        18,
+        19,
+        20
+      ]
+    },
+    {
+      "id": "prompt-chaining",
+      "label": "Chuỗi lời nhắc (prompt chaining)",
+      "quickExplanation": "Nối nhiều bước gọi mô hình theo luồng đã thiết kế, với kết quả bước trước làm dữ liệu cho bước sau.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Chọn kiến trúc"
+      ],
+      "flowSteps": [
+        "Nhận nhiệm vụ.",
+        "Chuỗi lời nhắc — Chia thành các bước tuần tự.",
+        "Trả kết quả từ bước cuối."
+      ],
+      "example": "Các bước tra, lọc và định dạng nối theo thứ tự đã định.",
+      "sourcePages": [
+        19,
+        20,
+        35
+      ]
+    },
+    {
+      "id": "routing",
+      "label": "Phân luồng (routing)",
+      "quickExplanation": "Đưa yêu cầu đến nhánh phù hợp với loại hoặc trạng thái của nó.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Chọn kiến trúc"
+      ],
+      "flowSteps": [
+        "Nhận đầu vào.",
+        "Phân luồng — Chọn tuyến theo tiêu chí.",
+        "Tuyến đã chọn xử lý yêu cầu."
+      ],
+      "example": "Ý định booking và hỏi thông tin đi hai tuyến khác nhau.",
+      "sourcePages": [
+        19,
+        20,
+        65
+      ]
+    },
+    {
+      "id": "orchestrator-workers",
+      "label": "Điều phối–thực thi (orchestrator-workers)",
+      "quickExplanation": "Mẫu trong đó bộ điều phối chia việc cho các bộ thực thi rồi tổng hợp kết quả.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Chọn kiến trúc"
+      ],
+      "flowSteps": [
+        "Nhận tác vụ tổng.",
+        "Điều phối–thực thi — Chia việc và thu đầu ra của các bộ thực thi.",
+        "Tổng hợp thành kết quả chung."
+      ],
+      "example": "Giao hai việc xem khách sạn và đọc đánh giá, rồi ghép báo cáo.",
+      "sourcePages": [
+        19,
+        20
+      ]
+    },
+    {
+      "id": "baseline",
+      "label": "Hiện trạng đo được (baseline)",
+      "quickExplanation": "Mốc đối chứng dùng để đo giá trị tăng thêm của giải pháp mới.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Chọn kiến trúc"
+      ],
+      "flowSteps": [
+        "Xây hoặc chọn cách làm đơn giản.",
+        "Hiện trạng đo được — Chạy cùng bộ ca và ghi kết quả của mốc đối chứng.",
+        "So với cách làm mới theo cùng tiêu chí."
+      ],
+      "example": "Trong lab, chatbot một lượt làm đối chứng cho agent cùng yêu cầu.",
+      "sourcePages": [
+        5,
+        16,
+        68,
+        70,
+        72
+      ]
+    },
+    {
+      "id": "perception",
+      "label": "Tiếp nhận (perception)",
+      "quickExplanation": "Khối nhận lời người dùng, kết quả công cụ và phản hồi môi trường.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Kiến trúc tác nhân"
+      ],
+      "flowSteps": [
+        "Nhận dữ liệu người dùng hoặc công cụ.",
+        "Tiếp nhận — Đưa dữ liệu cần thiết vào trạng thái.",
+        "Chuyển trạng thái cho khối suy luận."
+      ],
+      "example": "Ứng dụng tiếp nhận yêu cầu tìm chuyến và kết quả tra.",
+      "sourcePages": [
+        22,
+        24
+      ]
+    },
+    {
+      "id": "reasoning",
+      "label": "Suy luận (reasoning)",
+      "quickExplanation": "Xử lý mục tiêu và trạng thái để chọn hành động có thể kiểm tra.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Kiến trúc tác nhân"
+      ],
+      "flowSteps": [
+        "Đọc mục tiêu và quan sát đang có.",
+        "Suy luận — Xác định việc kế tiếp hoặc kiểm đã đủ dữ liệu.",
+        "Đề nghị gọi công cụ hoặc trả lời."
+      ],
+      "example": "Từ giá vé và yêu cầu trang phục, xác định dữ kiện còn thiếu là thời tiết.",
+      "sourcePages": [
+        13,
+        22,
+        28,
+        31
+      ]
+    },
+    {
+      "id": "action",
+      "label": "Hành động (action)",
+      "quickExplanation": "Bước được chọn để tác động vào luồng, như đề xuất công cụ hoặc kết thúc bằng câu trả lời.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Kiến trúc tác nhân"
+      ],
+      "flowSteps": [
+        "Đọc lựa chọn của mô hình.",
+        "Hành động — Kiểm và thực thi hành động phù hợp.",
+        "Ghi quan sát hoặc chuyển câu cuối ra ngoài."
+      ],
+      "example": "Lời gọi get_weather chứa thành phố và ngày.",
+      "sourcePages": [
+        22,
+        24,
+        28,
+        31
+      ]
+    },
+    {
+      "id": "memory",
+      "label": "Bộ nhớ (memory)",
+      "quickExplanation": "Cơ chế giữ mục tiêu, dữ kiện hoặc lịch sử cho bước sau.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Kiến trúc tác nhân"
+      ],
+      "flowSteps": [
+        "Nhận sự kiện hữu ích.",
+        "Bộ nhớ — Ghi hoặc tra theo phạm vi được phép.",
+        "Dùng dữ kiện trong lượt xử lý tiếp."
+      ],
+      "example": "Giữ giá vé và mã hành trình để bước sau không phải hỏi lại.",
+      "sourcePages": [
+        9,
+        22,
+        23
+      ]
+    },
+    {
+      "id": "short-term-memory",
+      "label": "Bộ nhớ ngắn hạn (short-term memory)",
+      "quickExplanation": "Thông tin làm việc cho tác vụ đang chạy, thường được giữ trong ngữ cảnh.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Kiến trúc tác nhân"
+      ],
+      "flowSteps": [
+        "Nhận quan sát mới.",
+        "Bộ nhớ ngắn hạn — Giữ dữ kiện cần cho tác vụ hiện tại.",
+        "Cấp lại dữ kiện cho lượt mô hình kế tiếp."
+      ],
+      "example": "Giữ hai kết quả tra để tổng hợp cuối lượt.",
+      "sourcePages": [
+        22,
+        23,
+        30
+      ]
+    },
+    {
+      "id": "long-term-memory",
+      "label": "Bộ nhớ dài hạn (long-term memory)",
+      "quickExplanation": "Dữ liệu giữ ngoài ngữ cảnh giữa các tác vụ, có chính sách đọc và ghi.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Kiến trúc tác nhân"
+      ],
+      "flowSteps": [
+        "Chọn dữ kiện được phép lưu.",
+        "Bộ nhớ dài hạn — Ghi và truy xuất theo chính sách.",
+        "Cấp phần liên quan cho tác vụ phù hợp."
+      ],
+      "example": "Lưu sở thích người dùng trong kho dữ liệu rồi truy xuất sau khi kiểm quyền.",
+      "sourcePages": [
+        22,
+        23
+      ]
+    },
+    {
+      "id": "context-window",
+      "label": "Cửa sổ ngữ cảnh (context window)",
+      "quickExplanation": "Giới hạn số token mô hình có thể xử lý trong một lượt.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Kiến trúc tác nhân"
+      ],
+      "flowSteps": [
+        "Tập hợp lời nhắc và lịch sử cần thiết.",
+        "Cửa sổ ngữ cảnh — Chọn dữ liệu vừa phạm vi mô hình xử lý.",
+        "Mô hình nhận ngữ cảnh của lần gọi hiện tại."
+      ],
+      "example": "Khi lặp, mỗi kết quả công cụ đưa lại vào lịch sử có thể làm tăng số token vào.",
+      "sourcePages": [
+        22,
+        23,
+        30,
+        54
+      ]
+    },
+    {
+      "id": "agent-state",
+      "label": "Trạng thái tác nhân (agent state)",
+      "quickExplanation": "Dữ liệu mô tả tiến độ hiện tại, gồm mục tiêu, kết quả, lỗi và bộ đếm cần thiết.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Kiến trúc tác nhân"
+      ],
+      "flowSteps": [
+        "Khởi tạo mục tiêu và bộ đếm.",
+        "Trạng thái tác nhân — Thêm sự kiện sau mỗi lượt.",
+        "Truyền ảnh chụp trạng thái cho bước kế."
+      ],
+      "example": "Sau vòng một, trạng thái đã có giá vé nhưng vẫn thiếu thời tiết.",
+      "sourcePages": [
+        22,
+        23,
+        30,
+        45,
+        52
+      ]
+    },
+    {
+      "id": "tools",
+      "label": "Công cụ (tools)",
+      "quickExplanation": "Hàm hoặc dịch vụ bên ngoài mô hình được ứng dụng gọi để lấy dữ liệu hay thực hiện tác vụ.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Kiến trúc tác nhân"
+      ],
+      "flowSteps": [
+        "Nhận đề xuất gọi và tham số.",
+        "Công cụ — Thực thi khi ứng dụng đã kiểm đúng.",
+        "Trả kết quả hoặc lỗi cho vòng lặp."
+      ],
+      "example": "get_weather nhận ngày, thành phố và trả thông tin thời tiết giả lập.",
+      "sourcePages": [
+        24,
+        25,
+        26,
+        47,
+        60
+      ]
+    },
+    {
+      "id": "tool-definition",
+      "label": "Định nghĩa công cụ (tool definition)",
+      "quickExplanation": "Mô tả tên, mục đích, tham số, dữ liệu trả về và các lỗi dự kiến.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Kiến trúc tác nhân"
+      ],
+      "flowSteps": [
+        "Bắt đầu với công việc hàm thực hiện.",
+        "Định nghĩa công cụ — Đặc tả đầu vào, đầu ra và lỗi.",
+        "Cung cấp hợp đồng để mô hình đề xuất lời gọi phù hợp."
+      ],
+      "example": "Định nghĩa search_flights nêu giá theo VND và trường ngày với định dạng rõ.",
+      "sourcePages": [
+        24,
+        25,
+        26,
+        47
+      ]
+    },
+    {
+      "id": "tool-schema",
+      "label": "Lược đồ công cụ (tool schema)",
+      "quickExplanation": "Cấu trúc quy định tên trường, kiểu và điều kiện hợp lệ của dữ liệu công cụ.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Kiến trúc tác nhân"
+      ],
+      "flowSteps": [
+        "Nhận đối tượng tham số.",
+        "Lược đồ công cụ — Kiểm trường bắt buộc, kiểu và ràng buộc.",
+        "Cho tiếp tục hoặc trả lỗi xác thực."
+      ],
+      "example": "Kiểm max_price là số nguyên VND và date đúng định dạng.",
+      "sourcePages": [
+        25,
+        26,
+        43,
+        47
+      ]
+    },
+    {
+      "id": "tool-registry",
+      "label": "Danh mục công cụ (tool registry)",
+      "quickExplanation": "Tập công cụ được ứng dụng khai báo, có mô tả và ánh xạ đến phần thực thi.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Kiến trúc tác nhân"
+      ],
+      "flowSteps": [
+        "Nạp các công cụ được cấp quyền.",
+        "Danh mục công cụ — Tìm tên và đối chiếu hợp đồng.",
+        "Chuyển tham số đã kiểm tới phần thực thi."
+      ],
+      "example": "Registry chứa tra vé và thời tiết; ứng dụng từ chối tên lạ.",
+      "sourcePages": [
+        24,
+        26,
+        47,
+        50,
+        56
+      ]
+    },
+    {
+      "id": "react",
+      "label": "ReAct",
+      "quickExplanation": "Mẫu xen kẽ đánh giá bước tiếp theo, hành động và quan sát đến khi dừng.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Vòng lặp ReAct"
+      ],
+      "flowSteps": [
+        "Nhận mục tiêu và trạng thái.",
+        "ReAct — Lặp chọn bước, hành động, đọc kết quả.",
+        "Trả câu cuối hoặc lý do dừng."
+      ],
+      "example": "Tra vé, đọc kết quả, tra thời tiết rồi tổng hợp hai quan sát.",
+      "sourcePages": [
+        27,
+        28,
+        30,
+        31,
+        41,
+        45
+      ]
+    },
+    {
+      "id": "thought",
+      "label": "Lý do bước (Thought)",
+      "quickExplanation": "Nhãn trong trace minh họa điều còn thiếu hoặc lý do chọn bước có thể kiểm tra.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Vòng lặp ReAct"
+      ],
+      "flowSteps": [
+        "Đọc mục tiêu và dữ kiện đương thời.",
+        "Lý do bước — Ghi tóm tắt lý do của bước đã chọn.",
+        "Liên kết với hành động kế tiếp trong trace."
+      ],
+      "example": "Ghi “chưa có dự báo tại nơi đến” trước lời gọi công cụ.",
+      "sourcePages": [
+        28,
+        30,
+        31,
+        32,
+        62
+      ]
+    },
+    {
+      "id": "observation",
+      "label": "Quan sát (observation)",
+      "quickExplanation": "Kết quả thực thi công cụ, dữ kiện hoặc lỗi, được đưa về trạng thái để chọn bước sau.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Vòng lặp ReAct"
+      ],
+      "flowSteps": [
+        "Ứng dụng chạy công cụ hợp lệ.",
+        "Quan sát — Ghi lại dữ kiện hoặc lỗi trả về.",
+        "Cấp kết quả có nguồn cho quyết định tiếp."
+      ],
+      "example": "Tra thời tiết giả lập trả mức mưa 0,7.",
+      "sourcePages": [
+        24,
+        28,
+        30,
+        31,
+        33,
+        36
+      ]
+    },
+    {
+      "id": "trace",
+      "label": "Bản ghi thực thi (trace)",
+      "quickExplanation": "Bản ghi theo thứ tự về bước, công cụ, tham số, quan sát và lý do dừng.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Vòng lặp ReAct"
+      ],
+      "flowSteps": [
+        "Ghi sự kiện của từng bước.",
+        "Bản ghi thực thi — Gắn công cụ, kết quả và trạng thái theo lượt.",
+        "Dùng bản ghi để giải thích hoặc sửa luồng."
+      ],
+      "example": "Tìm ra chênh 1.750.000 so với 1.500.000 từ kết quả tra tới câu cuối.",
+      "sourcePages": [
+        30,
+        31,
+        37,
+        38,
+        59,
+        61,
+        62,
+        71
+      ]
+    },
+    {
+      "id": "grounding",
+      "label": "Căn cứ dữ liệu (grounding)",
+      "quickExplanation": "Mức mà khẳng định trong câu trả lời truy được về dữ kiện đang có.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Vòng lặp ReAct"
+      ],
+      "flowSteps": [
+        "Thu dữ liệu nguồn hoặc kết quả công cụ.",
+        "Căn cứ dữ liệu — So từng khẳng định với dữ liệu liên quan.",
+        "Giữ hoặc sửa câu theo căn cứ đã có."
+      ],
+      "example": "Giá 1.750.000 đồng đến từ quan sát tìm vé.",
+      "sourcePages": [
+        11,
+        33,
+        38,
+        54,
+        62,
+        69
+      ]
+    },
+    {
+      "id": "parallelization",
+      "label": "Chạy song song (parallelization)",
+      "quickExplanation": "Chạy các công việc độc lập trước khi gom kết quả.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Vòng lặp ReAct"
+      ],
+      "flowSteps": [
+        "Xác định đầu vào của từng việc.",
+        "Chạy song song — Chạy các nhánh không phải chờ đầu ra của nhau.",
+        "Hợp nhất dữ liệu sau khi các nhánh hoàn tất."
+      ],
+      "example": "Tra vé và dự báo đồng thời nếu cả hai đã có ngày và nơi đến, và đều cần thực hiện.",
+      "sourcePages": [
+        35
+      ]
+    },
+    {
+      "id": "chained-tools",
+      "label": "Chuỗi công cụ (chained tools)",
+      "quickExplanation": "Sắp các lời gọi theo phụ thuộc dữ liệu hoặc điều kiện nghiệp vụ.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Vòng lặp ReAct"
+      ],
+      "flowSteps": [
+        "Xác định thông tin bước sau cần.",
+        "Chuỗi công cụ — Chạy bước trước rồi truyền các trường liên quan.",
+        "Tiếp tục hoặc dừng theo kết quả."
+      ],
+      "example": "Dùng kết quả thời tiết làm tham số cho hàm gợi ý trang phục.",
+      "sourcePages": [
+        34,
+        35,
+        38,
+        60
+      ]
+    },
+    {
+      "id": "hallucination",
+      "label": "Hiện tượng bịa thông tin (hallucination)",
+      "quickExplanation": "Câu trả lời chứa dữ kiện sai hoặc thiếu căn cứ trong tình huống đang xét.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Vòng lặp ReAct"
+      ],
+      "flowSteps": [
+        "Mô hình sinh câu trả lời.",
+        "Hiện tượng bịa thông tin — Nhận diện khẳng định không khớp với quan sát.",
+        "Sửa theo nguồn hoặc nêu dữ liệu chưa có."
+      ],
+      "example": "Giá trong trace là 1.750.000 nhưng câu cuối báo 1.500.000 đồng.",
+      "sourcePages": [
+        9,
+        38,
+        54,
+        57,
+        62
+      ]
+    },
+    {
+      "id": "function-calling",
+      "label": "Gọi hàm (function calling)",
+      "quickExplanation": "Cơ chế cung cấp cách để mô hình đề xuất tên công cụ và tham số dưới dạng có cấu trúc.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Vòng lặp ReAct"
+      ],
+      "flowSteps": [
+        "Cấp định nghĩa công cụ cho mô hình.",
+        "Gọi hàm — Nhận yêu cầu gọi cấu trúc hóa.",
+        "Kiểm và thực thi qua ứng dụng rồi trả kết quả."
+      ],
+      "example": "Mô hình đề xuất get_weather; ứng dụng kiểm và chạy hàm.",
+      "sourcePages": [
+        40,
+        41,
+        42,
+        43
+      ]
+    },
+    {
+      "id": "text-parsing",
+      "label": "Phân tích văn bản (text parsing)",
+      "quickExplanation": "Bước đọc văn bản theo mẫu để rút dữ liệu có cấu trúc.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Vòng lặp ReAct"
+      ],
+      "flowSteps": [
+        "Nhận chuỗi đầu ra.",
+        "Phân tích văn bản — Đọc tên và tham số theo định dạng dự kiến.",
+        "Trả dữ liệu đã trích hoặc lỗi định dạng."
+      ],
+      "example": "Tìm tên công cụ từ dòng Action trong ví dụ text-based.",
+      "sourcePages": [
+        41,
+        42,
+        43
+      ]
+    },
+    {
+      "id": "structured-tool-call",
+      "label": "Yêu cầu gọi công cụ có cấu trúc (structured tool call)",
+      "quickExplanation": "Dữ liệu biểu diễn lời gọi bằng các trường riêng như tên và tham số để ứng dụng kiểm tra.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Vòng lặp ReAct"
+      ],
+      "flowSteps": [
+        "Nhận trường yêu cầu công cụ từ mô hình.",
+        "Yêu cầu gọi công cụ có cấu trúc — Đọc và kiểm từng trường.",
+        "Chuyển cho bộ thực thi khi hợp lệ."
+      ],
+      "example": "Lời gọi gồm tên get_weather và hai trường city, date.",
+      "sourcePages": [
+        41,
+        43,
+        48
+      ]
+    },
+    {
+      "id": "system-prompt",
+      "label": "Lời nhắc hệ thống (system prompt)",
+      "quickExplanation": "Chỉ dẫn ứng dụng cấp cho mô hình về vai trò, hành vi, giới hạn và đầu ra mong muốn.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Điều khiển và kiểm soát"
+      ],
+      "flowSteps": [
+        "Soạn mục tiêu, công cụ và định dạng.",
+        "Lời nhắc hệ thống — Gửi chỉ dẫn cùng lịch sử ở lượt mô hình.",
+        "Dùng đầu ra qua các bước xác thực của ứng dụng."
+      ],
+      "example": "Yêu cầu dùng công cụ để lấy giá và trả câu cuối khi đủ dữ kiện.",
+      "sourcePages": [
+        45,
+        46,
+        48,
+        49,
+        73
+      ]
+    },
+    {
+      "id": "max-iterations",
+      "label": "Trần số vòng (max iterations)",
+      "quickExplanation": "Giới hạn số vòng điều phối mà ứng dụng cho phép trước khi dừng.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Điều khiển và kiểm soát"
+      ],
+      "flowSteps": [
+        "Đọc bộ đếm trước một vòng.",
+        "Trần số vòng — So với trần đã định.",
+        "Chạy vòng tiếp hoặc trả trạng thái đã dừng."
+      ],
+      "example": "MAX_ITERATIONS bằng 5 trong scaffold.",
+      "sourcePages": [
+        45,
+        48,
+        50,
+        51,
+        73
+      ]
+    },
+    {
+      "id": "timeout",
+      "label": "Thời gian chờ tối đa (timeout)",
+      "quickExplanation": "Giới hạn chờ trước khi xem lời gọi chưa hoàn tất đúng hạn.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Điều khiển và kiểm soát"
+      ],
+      "flowSteps": [
+        "Khởi động lời gọi và thời hạn.",
+        "Thời gian chờ tối đa — Theo dõi đến khi có kết quả hoặc hết hạn.",
+        "Ghi kết quả hoặc lỗi chờ quá hạn."
+      ],
+      "example": "Hàm tìm vé trả lỗi sau 5 giây trong ví dụ nguồn.",
+      "sourcePages": [
+        25,
+        26,
+        36,
+        50,
+        51
+      ]
+    },
+    {
+      "id": "retry",
+      "label": "Thử lại (retry)",
+      "quickExplanation": "Lặp một thao tác lỗi theo điều kiện và số lần được phép.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Điều khiển và kiểm soát"
+      ],
+      "flowSteps": [
+        "Nhận lỗi và đếm lần đã thử.",
+        "Thử lại — Đối chiếu lỗi với quy tắc thử lại.",
+        "Thực thi lại hoặc chuyển dự phòng."
+      ],
+      "example": "Một lần thử lại với thao tác tra vé khi gặp timeout.",
+      "sourcePages": [
+        36,
+        49,
+        50,
+        51
+      ]
+    },
+    {
+      "id": "fallback",
+      "label": "Phương án dự phòng (fallback)",
+      "quickExplanation": "Đường xử lý thay thế khi nhánh chính không đáp ứng được.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Điều khiển và kiểm soát"
+      ],
+      "flowSteps": [
+        "Nhận lỗi hoặc phát hiện điều kiện dừng.",
+        "Phương án dự phòng — Chọn đường thay thế đã chuẩn bị.",
+        "Trả trạng thái hoặc chuyển việc theo đường thay thế."
+      ],
+      "example": "Sau hai timeout, báo không tra được và đưa lựa chọn kiểm tra thủ công.",
+      "sourcePages": [
+        36,
+        46,
+        49,
+        51,
+        65,
+        70
+      ]
+    },
+    {
+      "id": "conditional-edge",
+      "label": "Cạnh có điều kiện (conditional edge)",
+      "quickExplanation": "Liên kết trong đồ thị dẫn sang nhánh khác tùy giá trị của trạng thái.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Điều khiển và kiểm soát"
+      ],
+      "flowSteps": [
+        "Nhận trạng thái sau một bước.",
+        "Cạnh có điều kiện — Đọc điều kiện đã định.",
+        "Chọn nút hoặc điểm kết thúc."
+      ],
+      "example": "Sau Tool Node, nhánh continue về LLM và nhánh done sang câu cuối.",
+      "sourcePages": [
+        31,
+        52,
+        65
+      ]
+    },
+    {
+      "id": "langgraph",
+      "label": "LangGraph",
+      "quickExplanation": "Khung biểu diễn quy trình bằng trạng thái, nút và cạnh, được nguồn giới thiệu bằng sơ đồ.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Điều khiển và kiểm soát"
+      ],
+      "flowSteps": [
+        "Mô hình hóa dữ liệu phải mang giữa các bước.",
+        "LangGraph — Khai báo các nút và cạnh theo thiết kế.",
+        "Thực thi luồng theo trạng thái."
+      ],
+      "example": "Sơ đồ có LLM Node, Tool Node và nhánh tiếp tục hoặc dừng.",
+      "sourcePages": [
+        39,
+        52,
+        76
+      ]
+    },
+    {
+      "id": "token-budget",
+      "label": "Ngân sách token (token budget)",
+      "quickExplanation": "Giới hạn lượng token cho phép dùng trong một tác vụ hoặc lượt xử lý.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Điều khiển và kiểm soát"
+      ],
+      "flowSteps": [
+        "Ước tính đầu vào và phần cần sinh.",
+        "Ngân sách token — Đối chiếu hạn mức trước mỗi lượt.",
+        "Dùng ngữ cảnh đã rút gọn hoặc chọn điểm dừng."
+      ],
+      "example": "Dừng mở thêm vòng khi phần lịch sử và số token dự trù chạm trần.",
+      "sourcePages": [
+        30,
+        51,
+        53,
+        54
+      ]
+    },
+    {
+      "id": "guardrails",
+      "label": "Chốt kiểm soát (guardrails)",
+      "quickExplanation": "Điều kiện có thể kiểm ở ứng dụng để hạn chế dữ liệu, thao tác và hành vi đầu ra.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Điều khiển và kiểm soát"
+      ],
+      "flowSteps": [
+        "Xác định rủi ro theo bước.",
+        "Chốt kiểm soát — Đặt kiểm tra tại đầu vào, công cụ hoặc đầu ra.",
+        "Cho qua, từ chối hoặc chuyển người theo kết quả."
+      ],
+      "example": "Giới hạn số vòng và chỉ cho công cụ nằm trong registry.",
+      "sourcePages": [
+        39,
+        49,
+        50,
+        51,
+        56,
+        57
+      ]
+    },
+    {
+      "id": "prompt-injection",
+      "label": "Chèn chỉ dẫn (prompt injection)",
+      "quickExplanation": "Tình huống dữ liệu đầu vào chứa nội dung cố tác động tới chỉ dẫn điều khiển hệ thống.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Điều khiển và kiểm soát"
+      ],
+      "flowSteps": [
+        "Nhận dữ liệu bên ngoài.",
+        "Chèn chỉ dẫn — Xử lý dữ liệu theo ranh giới tin cậy và quy tắc ứng dụng.",
+        "Chỉ sử dụng nội dung phù hợp với tác vụ."
+      ],
+      "example": "Kết quả tài liệu có nội dung ngoài phạm vi. Ứng dụng chỉ lấy trường đã định và giữ nguyên kiểm quyền.",
+      "sourcePages": [
+        49,
+        56,
+        57
+      ]
+    },
+    {
+      "id": "allowlist",
+      "label": "Danh sách cho phép (allowlist)",
+      "quickExplanation": "Tập tên hoặc khả năng được cấp phép để bộ thực thi đối chiếu trước khi chạy.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Điều khiển và kiểm soát"
+      ],
+      "flowSteps": [
+        "Nhận tên công cụ được đề xuất.",
+        "Danh sách cho phép — So với quyền và tên đã đăng ký.",
+        "Cho qua kiểm tra tiếp hoặc từ chối."
+      ],
+      "example": "Cấu hình chỉ cho công cụ đọc chuyến bay và thời tiết.",
+      "sourcePages": [
+        47,
+        56,
+        57
+      ]
+    },
+    {
+      "id": "hitl",
+      "label": "Con người trong vòng kiểm soát (human-in-the-loop, HITL)",
+      "quickExplanation": "Điểm người có quyền xem xét hoặc xác nhận trước khi hệ thống tiếp tục.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Điều khiển và kiểm soát"
+      ],
+      "flowSteps": [
+        "Nhận đề xuất cùng bối cảnh.",
+        "Con người trong vòng kiểm soát — Đưa quyết định cho người có trách nhiệm.",
+        "Tiếp tục hoặc dừng theo quyết định."
+      ],
+      "example": "Người dùng xác nhận rõ trước một thao tác đặt vé.",
+      "sourcePages": [
+        48,
+        49,
+        51,
+        56,
+        57,
+        65
+      ]
+    },
+    {
+      "id": "input-token",
+      "label": "Token đầu vào (input token)",
+      "quickExplanation": "Token được đưa vào lượt gọi, ví dụ lời nhắc, lịch sử và quan sát đã chọn.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Chi phí và đánh giá"
+      ],
+      "flowSteps": [
+        "Gom dữ liệu gửi theo lượt.",
+        "Token đầu vào — Đếm token vào thành một nhóm riêng.",
+        "Nhân với đơn giá vào để tính phí."
+      ],
+      "example": "Agent trong ví dụ có tổng 3.600 token vào sau các lượt.",
+      "sourcePages": [
+        30,
+        54,
+        55
+      ]
+    },
+    {
+      "id": "output-token",
+      "label": "Token đầu ra (output token)",
+      "quickExplanation": "Token được ghi nhận ở phần sinh của mô hình.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Chi phí và đánh giá"
+      ],
+      "flowSteps": [
+        "Mô hình sinh đầu ra ở mỗi lượt.",
+        "Token đầu ra — Tổng hợp số token ra theo số liệu sử dụng.",
+        "Nhân số lượng với đơn giá ra."
+      ],
+      "example": "Agent dùng tổng 600 token ra trong ví dụ trang 54.",
+      "sourcePages": [
+        54,
+        55
+      ]
+    },
+    {
+      "id": "latency",
+      "label": "Độ trễ (latency)",
+      "quickExplanation": "Thời gian từ khi bắt đầu tác vụ tới mốc theo dõi, chẳng hạn lúc có phản hồi cuối.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Chi phí và đánh giá"
+      ],
+      "flowSteps": [
+        "Ghi thời điểm bắt đầu.",
+        "Độ trễ — Đo đến mốc đã chọn trên cả hai phương án.",
+        "Đối chiếu cùng loại mốc để so sánh."
+      ],
+      "example": "Ví dụ slide ước tính chatbot khoảng 1 giây và agent 4–6 giây.",
+      "sourcePages": [
+        16,
+        22,
+        39,
+        54,
+        64
+      ]
+    },
+    {
+      "id": "mock-tool",
+      "label": "Công cụ giả lập (mock tool)",
+      "quickExplanation": "Hàm thay dịch vụ thật bằng dữ liệu định trước để kiểm luồng lặp lại được.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Chi phí và đánh giá"
+      ],
+      "flowSteps": [
+        "Nhận tham số qua giao diện thử.",
+        "Công cụ giả lập — Trả dữ liệu hoặc lỗi đã chọn sẵn.",
+        "Dùng kết quả để kiểm đúng nhánh xử lý."
+      ],
+      "example": "get_weather trong demo trả cố định nhiệt độ 27–32°C.",
+      "sourcePages": [
+        59,
+        60,
+        73
+      ]
+    },
+    {
+      "id": "test-case",
+      "label": "Ca kiểm thử (test case)",
+      "quickExplanation": "Một đầu vào và hành vi mong đợi để so với kết quả thực tế.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Chi phí và đánh giá"
+      ],
+      "flowSteps": [
+        "Ghi đầu vào, dữ kiện và kỳ vọng.",
+        "Ca kiểm thử — Chạy trên các phương án cần so.",
+        "Đối chiếu kết quả, chi phí và lỗi."
+      ],
+      "example": "Cùng một câu hỏi hoàn vé được chạy trên chatbot và agent.",
+      "sourcePages": [
+        5,
+        62,
+        68,
+        69,
+        70,
+        71
+      ]
+    },
+    {
+      "id": "edge-case",
+      "label": "Trường hợp biên (edge case)",
+      "quickExplanation": "Tình huống bất thường hoặc gần ngưỡng dùng để kiểm điều kiện chuyển nhánh và xử lý lỗi.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Chi phí và đánh giá"
+      ],
+      "flowSteps": [
+        "Chọn một điều kiện biên hoặc lỗi.",
+        "Trường hợp biên — Dự đoán hành vi rồi chạy đúng trường hợp đó.",
+        "Ghi sai lệch hoặc xác nhận điều kiện đúng."
+      ],
+      "example": "Xác suất mưa đúng 0,5 kiểm quy tắc dùng dấu lớn hơn.",
+      "sourcePages": [
+        36,
+        60,
+        69,
+        71
+      ]
+    },
+    {
+      "id": "flowchart",
+      "label": "Sơ đồ luồng (flowchart)",
+      "quickExplanation": "Sơ đồ dùng nút và mũi tên để biểu diễn lựa chọn, dữ liệu và điểm dừng.",
+      "knowledgePath": [
+        "Ứng dụng mô hình ngôn ngữ",
+        "Chi phí và đánh giá"
+      ],
+      "flowSteps": [
+        "Liệt kê bước và rẽ nhánh.",
+        "Sơ đồ luồng — Vẽ hướng đi và ghi ý nghĩa cạnh.",
+        "Dùng sơ đồ để kiểm trace từng ca."
+      ],
+      "example": "Vẽ nhánh thiếu dữ liệu quay lại chọn công cụ và nhánh đủ đi đến câu cuối.",
+      "sourcePages": [
+        5,
+        31,
+        52,
+        65,
+        68,
+        70,
+        73
+      ]
+    }
+  ]
+}

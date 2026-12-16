@@ -1,0 +1,723 @@
+{
+  "day": 14,
+  "terms": [
+    {
+      "id": "precision",
+      "label": "Độ chính xác dương tính (precision)",
+      "quickExplanation": "Phần dự đoán dương đúng.",
+      "knowledgePath": [
+        "Đánh giá hệ thống AI",
+        "Thước đo nền"
+      ],
+      "flowSteps": [
+        "Nhận nhãn thật và dự đoán.",
+        "Độ chính xác dương tính — tính TP/(TP+FP).",
+        "Trả tỷ lệ đúng trong nhóm dự đoán dương."
+      ],
+      "example": "8/10=0,8.",
+      "sourcePages": [
+        9,
+        10
+      ]
+    },
+    {
+      "id": "recall",
+      "label": "Độ phủ dương tính (recall)",
+      "quickExplanation": "Phần ca thật sự dương được tìm thấy.",
+      "knowledgePath": [
+        "Đánh giá hệ thống AI",
+        "Thước đo nền"
+      ],
+      "flowSteps": [
+        "Nhận nhãn thật và dự đoán.",
+        "Độ phủ dương tính — tính TP/(TP+FN).",
+        "Trả tỷ lệ tìm được trong nhóm thật dương."
+      ],
+      "example": "8/12≈0,667.",
+      "sourcePages": [
+        9,
+        10
+      ]
+    },
+    {
+      "id": "f1-score",
+      "label": "Điểm F1 (F1 score)",
+      "quickExplanation": "Trung bình điều hòa của precision và recall.",
+      "knowledgePath": [
+        "Đánh giá hệ thống AI",
+        "Thước đo nền"
+      ],
+      "flowSteps": [
+        "Nhận P và R.",
+        "Điểm F1 — tính 2PR/(P+R).",
+        "Trả điểm kết hợp."
+      ],
+      "example": "P=0,8 và R=2/3 cho F1≈0,727.",
+      "sourcePages": [
+        10
+      ]
+    },
+    {
+      "id": "exact-match",
+      "label": "Khớp chính xác (exact match)",
+      "quickExplanation": "So hai chuỗi theo chuẩn hóa đã chốt để xem có trùng.",
+      "knowledgePath": [
+        "Đánh giá hệ thống AI",
+        "Thước đo nền"
+      ],
+      "flowSteps": [
+        "Nhận đầu ra và tham chiếu.",
+        "Khớp chính xác — chuẩn hóa rồi so.",
+        "Trả khớp hoặc không."
+      ],
+      "example": "Hai cách diễn đạt có thể cho 0.",
+      "sourcePages": [
+        10
+      ]
+    },
+    {
+      "id": "bleu",
+      "label": "Điểm BLEU (BLEU score)",
+      "quickExplanation": "Gộp precision n-gram có giới hạn khớp với phạt độ ngắn.",
+      "knowledgePath": [
+        "Đánh giá hệ thống AI",
+        "Thước đo nền"
+      ],
+      "flowSteps": [
+        "Nhận bản sinh và bản tham chiếu.",
+        "Điểm BLEU — đếm n-gram rồi nhân với hệ số độ ngắn.",
+        "Trả điểm trùng từ có phạt độ ngắn."
+      ],
+      "example": "Bản chỉ chép một cụm bị phạt vì quá ngắn.",
+      "sourcePages": [
+        12
+      ]
+    },
+    {
+      "id": "rouge",
+      "label": "Điểm ROUGE (ROUGE score)",
+      "quickExplanation": "Họ thước đo trùng lặp, thường dùng khi đo độ bao phủ văn bản tóm tắt.",
+      "knowledgePath": [
+        "Đánh giá hệ thống AI",
+        "Thước đo nền"
+      ],
+      "flowSteps": [
+        "Nhận tóm tắt và tham chiếu.",
+        "Điểm ROUGE — so n-gram hoặc chuỗi con chung.",
+        "Trả điểm theo biến thể."
+      ],
+      "example": "ROUGE-L giữ thứ tự và cho phép từ xen giữa.",
+      "sourcePages": [
+        13
+      ]
+    },
+    {
+      "id": "wer",
+      "label": "Tỷ lệ lỗi từ (word error rate)",
+      "quickExplanation": "Số thao tác sửa từ nhỏ nhất chia số từ tham chiếu.",
+      "knowledgePath": [
+        "Đánh giá hệ thống AI",
+        "Thước đo nền"
+      ],
+      "flowSteps": [
+        "Nhận hai chuỗi từ.",
+        "Tỷ lệ lỗi từ — tính thay, xóa và chèn tối thiểu.",
+        "Trả tỷ lệ lỗi từ."
+      ],
+      "example": "Thay 1 từ trên 4 cho 0,25.",
+      "sourcePages": [
+        14
+      ]
+    },
+    {
+      "id": "cosine-similarity",
+      "label": "Độ tương đồng cosine (cosine similarity)",
+      "quickExplanation": "Cosine của góc giữa hai vector khác 0.",
+      "knowledgePath": [
+        "Đánh giá hệ thống AI",
+        "Thước đo nền"
+      ],
+      "flowSteps": [
+        "Nhận hai vector.",
+        "Độ tương đồng cosine — chia tích vô hướng cho tích độ dài.",
+        "Trả số tương đồng góc."
+      ],
+      "example": "Vector gần nhau vẫn cần phép kiểm mâu thuẫn.",
+      "sourcePages": [
+        19,
+        20
+      ]
+    },
+    {
+      "id": "cohens-kappa",
+      "label": "Hệ số Kappa của Cohen (Cohen’s kappa)",
+      "quickExplanation": "Đồng thuận của hai người có điều chỉnh phần trùng dự kiến.",
+      "knowledgePath": [
+        "Đánh giá hệ thống AI",
+        "Thước đo nền"
+      ],
+      "flowSteps": [
+        "Nhận hai bộ nhãn.",
+        "Hệ số Kappa của Cohen — tính trùng quan sát và dự kiến từ biên.",
+        "Trả κ=(pₒ−pₑ)/(1−pₑ)."
+      ],
+      "example": "pₒ=0,8, pₑ=0,5 cho 0,6.",
+      "sourcePages": [
+        22,
+        23
+      ]
+    },
+    {
+      "id": "ragas",
+      "label": "Bộ thước đo Ragas (Ragas)",
+      "quickExplanation": "Khung thước đo tách chất lượng truy xuất và sinh trong bài.",
+      "knowledgePath": [
+        "Đánh giá hệ thống AI",
+        "Chất lượng sinh"
+      ],
+      "flowSteps": [
+        "Nhận câu hỏi, ngữ cảnh, đầu ra và tham chiếu tùy phép đo.",
+        "Bộ thước đo Ragas — chọn phép đo phù hợp từng thành phần.",
+        "Trả điểm theo cơ chế."
+      ],
+      "example": "Đo faithfulness và context recall riêng.",
+      "sourcePages": [
+        27,
+        28
+      ]
+    },
+    {
+      "id": "faithfulness",
+      "label": "Độ bám căn cứ (faithfulness)",
+      "quickExplanation": "Phần phát biểu của câu trả lời được ngữ cảnh cung cấp hỗ trợ.",
+      "knowledgePath": [
+        "Đánh giá hệ thống AI",
+        "Chất lượng sinh"
+      ],
+      "flowSteps": [
+        "Nhận câu trả lời và ngữ cảnh.",
+        "Độ bám căn cứ — tách phát biểu, kiểm căn cứ rồi chia.",
+        "Trả tỷ lệ được hỗ trợ."
+      ],
+      "example": "2 trên 3 phát biểu có căn cứ.",
+      "sourcePages": [
+        30,
+        31,
+        32,
+        33
+      ]
+    },
+    {
+      "id": "nli",
+      "label": "Suy luận ngôn ngữ tự nhiên (natural language inference)",
+      "quickExplanation": "Xác định quan hệ giữa tiền đề và giả thuyết.",
+      "knowledgePath": [
+        "Đánh giá hệ thống AI",
+        "Chất lượng sinh"
+      ],
+      "flowSteps": [
+        "Nhận ngữ cảnh và phát biểu.",
+        "Suy luận ngôn ngữ tự nhiên — chọn suy ra, mâu thuẫn hoặc trung lập.",
+        "Trả quan hệ cho từng phát biểu."
+      ],
+      "example": "Tài liệu nêu 7 ngày nên mâu thuẫn với 14 ngày.",
+      "sourcePages": [
+        31
+      ]
+    },
+    {
+      "id": "entailment",
+      "label": "Quan hệ suy ra (entailment)",
+      "quickExplanation": "Ngữ cảnh đủ để suy ra một phát biểu.",
+      "knowledgePath": [
+        "Đánh giá hệ thống AI",
+        "Chất lượng sinh"
+      ],
+      "flowSteps": [
+        "Nhận tiền đề và giả thuyết.",
+        "Quan hệ suy ra — kiểm quan hệ có căn cứ.",
+        "Trả nhãn hỗ trợ hoặc nhãn khác."
+      ],
+      "example": "Yêu cầu mã vé suy ra từ điều khoản ghi cần mã.",
+      "sourcePages": [
+        31,
+        32,
+        33
+      ]
+    },
+    {
+      "id": "answer-relevance",
+      "label": "Độ đúng trọng tâm (answer relevance)",
+      "quickExplanation": "Mức câu trả lời hướng vào điều người dùng hỏi.",
+      "knowledgePath": [
+        "Đánh giá hệ thống AI",
+        "Chất lượng sinh"
+      ],
+      "flowSteps": [
+        "Nhận câu hỏi và câu trả lời.",
+        "Độ đúng trọng tâm — tạo câu hỏi giả định và so vector.",
+        "Trả điểm trọng tâm."
+      ],
+      "example": "Trung bình hai độ tương đồng 0,9 và 0,5 là 0,7.",
+      "sourcePages": [
+        35,
+        36,
+        37
+      ]
+    },
+    {
+      "id": "context-recall",
+      "label": "Độ phủ ngữ cảnh (context recall)",
+      "quickExplanation": "Phần thông tin cần có đã được lấy vào ngữ cảnh.",
+      "knowledgePath": [
+        "Đánh giá hệ thống AI",
+        "Chất lượng truy xuất"
+      ],
+      "flowSteps": [
+        "Nhận căn cứ cần và đoạn truy xuất.",
+        "Độ phủ ngữ cảnh — đối chiếu căn cứ được tìm thấy.",
+        "Trả tỷ lệ căn cứ có mặt."
+      ],
+      "example": "2/2 tài liệu liên quan có mặt trong top 4.",
+      "sourcePages": [
+        39
+      ]
+    },
+    {
+      "id": "context-precision",
+      "label": "Độ chính xác ngữ cảnh (context precision)",
+      "quickExplanation": "Mức ngữ cảnh trả về có liên quan, với công thức tùy phép đo.",
+      "knowledgePath": [
+        "Đánh giá hệ thống AI",
+        "Chất lượng truy xuất"
+      ],
+      "flowSteps": [
+        "Nhận đoạn xếp hạng và nhãn liên quan.",
+        "Độ chính xác ngữ cảnh — đo phần liên quan hoặc vị trí theo phiên bản.",
+        "Trả thước đo chất lượng tập đoạn."
+      ],
+      "example": "Precision@4 trên 2 đoạn liên quan là 0,5.",
+      "sourcePages": [
+        27,
+        39,
+        40,
+        41,
+        42
+      ]
+    },
+    {
+      "id": "map",
+      "label": "Trung bình AP (mean average precision)",
+      "quickExplanation": "Trung bình AP qua nhiều truy vấn.",
+      "knowledgePath": [
+        "Đánh giá hệ thống AI",
+        "Chất lượng truy xuất"
+      ],
+      "flowSteps": [
+        "Nhận danh sách hạng và nhãn liên quan từng truy vấn.",
+        "Trung bình AP — tính AP tại các hạng có tài liệu liên quan rồi lấy trung bình.",
+        "Trả điểm MAP."
+      ],
+      "example": "AP 0,5 và 1 cho MAP 0,75.",
+      "sourcePages": [
+        41
+      ]
+    },
+    {
+      "id": "ndcg",
+      "label": "Độ lợi xếp hạng chuẩn hóa (normalized discounted cumulative gain)",
+      "quickExplanation": "Tỷ lệ điểm có giảm theo hạng so với thứ tự lý tưởng.",
+      "knowledgePath": [
+        "Đánh giá hệ thống AI",
+        "Chất lượng truy xuất"
+      ],
+      "flowSteps": [
+        "Nhận danh sách điểm liên quan và k.",
+        "Độ lợi xếp hạng chuẩn hóa — tính DCG, IDCG cùng quy ước rồi chia.",
+        "Trả nDCG."
+      ],
+      "example": "Thứ tự [1,3,0] có khoảng 0,797 với gain tuyến tính.",
+      "sourcePages": [
+        42
+      ]
+    },
+    {
+      "id": "gold-set",
+      "label": "Bộ ca chuẩn (gold set)",
+      "quickExplanation": "Ca kiểm chuẩn có tham chiếu và nhãn đã xác minh.",
+      "knowledgePath": [
+        "Đánh giá hệ thống AI",
+        "Tạo bộ chuẩn"
+      ],
+      "flowSteps": [
+        "Nhận câu hỏi, nguồn và kỳ vọng.",
+        "Bộ ca chuẩn — duyệt và đóng phiên bản.",
+        "Trả bộ kiểm dùng lặp lại."
+      ],
+      "example": "Giữ riêng ca dùng cho quyết định phát hành.",
+      "sourcePages": [
+        44,
+        45,
+        46,
+        47
+      ]
+    },
+    {
+      "id": "synthetic-test-data",
+      "label": "Dữ liệu kiểm thử tổng hợp (synthetic test data)",
+      "quickExplanation": "Ca thử được tạo theo phương pháp thay vì thu trực tiếp từ người dùng.",
+      "knowledgePath": [
+        "Đánh giá hệ thống AI",
+        "Tạo bộ chuẩn"
+      ],
+      "flowSteps": [
+        "Nhận tài liệu nguồn và nhóm tình huống.",
+        "Dữ liệu kiểm thử tổng hợp — sinh, lọc, đối chiếu.",
+        "Trả ca thử gắn nguồn."
+      ],
+      "example": "Tạo câu hỏi đa nguồn rồi xác minh cả hai đoạn.",
+      "sourcePages": [
+        44,
+        45,
+        46
+      ]
+    },
+    {
+      "id": "evol-instruct",
+      "label": "Biến đổi yêu cầu theo mức khó (Evol-Instruct)",
+      "quickExplanation": "Tạo biến thể câu hỏi bằng thay đổi độ khó hoặc cấu trúc.",
+      "knowledgePath": [
+        "Đánh giá hệ thống AI",
+        "Tạo bộ chuẩn"
+      ],
+      "flowSteps": [
+        "Nhận câu hỏi gốc và mục tiêu đa dạng.",
+        "Biến đổi yêu cầu theo mức khó — thêm điều kiện hoặc yêu cầu kết hợp có căn cứ.",
+        "Trả ca biến thể."
+      ],
+      "example": "Đổi hỏi hạn thành hỏi hạn và ngoại lệ.",
+      "sourcePages": [
+        45,
+        46
+      ]
+    },
+    {
+      "id": "provenance",
+      "label": "Nguồn gốc dữ liệu (provenance)",
+      "quickExplanation": "Thông tin cho biết dữ liệu và nhãn đến từ đâu.",
+      "knowledgePath": [
+        "Đánh giá hệ thống AI",
+        "Tạo bộ chuẩn"
+      ],
+      "flowSteps": [
+        "Nhận tài liệu, phiên bản và thao tác.",
+        "Nguồn gốc dữ liệu — ghi trang và cách tạo ca.",
+        "Trả dấu vết nguồn có thể kiểm."
+      ],
+      "example": "T2 dẫn A trang 2 và B trang 3.",
+      "sourcePages": [
+        44,
+        45,
+        46,
+        47
+      ]
+    },
+    {
+      "id": "trace",
+      "label": "Dấu vết thực thi (trace)",
+      "quickExplanation": "Chuỗi sự kiện liên kết theo phiên hoặc công việc.",
+      "knowledgePath": [
+        "Đánh giá hệ thống AI",
+        "Dấu vết tác nhân"
+      ],
+      "flowSteps": [
+        "Nhận trạng thái, hành động và quan sát.",
+        "Dấu vết thực thi — ghi thứ tự có ID.",
+        "Trả đường chẩn đoán."
+      ],
+      "example": "Xem công cụ gọi lặp sau lỗi.",
+      "sourcePages": [
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62
+      ]
+    },
+    {
+      "id": "trajectory-evaluation",
+      "label": "Đánh giá quỹ đạo (trajectory evaluation)",
+      "quickExplanation": "Đo những bước tác nhân đi qua để hoàn thành yêu cầu.",
+      "knowledgePath": [
+        "Đánh giá hệ thống AI",
+        "Dấu vết tác nhân"
+      ],
+      "flowSteps": [
+        "Nhận trace và chuẩn so.",
+        "Đánh giá quỹ đạo — kiểm tiến độ, lượt gọi và hiệu quả.",
+        "Trả lỗi theo bước."
+      ],
+      "example": "Luồng 2 bước chuẩn so với 5 bước thực thi.",
+      "sourcePages": [
+        54,
+        55,
+        56,
+        57,
+        58
+      ]
+    },
+    {
+      "id": "mdp",
+      "label": "Quá trình quyết định Markov (Markov decision process)",
+      "quickExplanation": "Mô hình trạng thái, hành động, chuyển tiếp và phần thưởng theo giả định Markov.",
+      "knowledgePath": [
+        "Đánh giá hệ thống AI",
+        "Dấu vết tác nhân"
+      ],
+      "flowSteps": [
+        "Nhận trạng thái hiện tại và hành động.",
+        "Quá trình quyết định Markov — mô tả chuyển tiếp và phần thưởng.",
+        "Trả trạng thái tiếp theo và phản hồi."
+      ],
+      "example": "Tra mã vé rồi cập nhật trạng thái.",
+      "sourcePages": [
+        51,
+        52
+      ]
+    },
+    {
+      "id": "tool-schema",
+      "label": "Lược đồ công cụ (tool schema)",
+      "quickExplanation": "Quy ước kiểu và trường cho phép trong lời gọi công cụ.",
+      "knowledgePath": [
+        "Đánh giá hệ thống AI",
+        "Dấu vết tác nhân"
+      ],
+      "flowSteps": [
+        "Nhận tên và payload.",
+        "Lược đồ công cụ — kiểm trường, kiểu và ràng buộc.",
+        "Trả lời gọi hợp cấu trúc hoặc lỗi."
+      ],
+      "example": "Mã vé là chuỗi nhưng còn cần so nguồn.",
+      "sourcePages": [
+        60,
+        61,
+        62
+      ]
+    },
+    {
+      "id": "dialog-state-tracking",
+      "label": "Theo dõi trạng thái hội thoại (dialog state tracking)",
+      "quickExplanation": "Ghi mục tiêu, ràng buộc và tiến độ qua nhiều lượt.",
+      "knowledgePath": [
+        "Đánh giá hệ thống AI",
+        "Dấu vết tác nhân"
+      ],
+      "flowSteps": [
+        "Nhận lượt mới và trạng thái trước.",
+        "Theo dõi trạng thái hội thoại — cập nhật slot theo lời người dùng.",
+        "Trả trạng thái phiên mới."
+      ],
+      "example": "Địa điểm, ngân sách, trạng thái đang tìm.",
+      "sourcePages": [
+        64,
+        65,
+        66,
+        67
+      ]
+    },
+    {
+      "id": "llm-as-a-judge",
+      "label": "Mô hình ngôn ngữ làm giám khảo (LLM-as-a-judge)",
+      "quickExplanation": "Dùng mô hình ngôn ngữ để đánh giá đầu ra với tiêu chí xác định.",
+      "knowledgePath": [
+        "Đánh giá hệ thống AI",
+        "Hiệu chuẩn đánh giá"
+      ],
+      "flowSteps": [
+        "Nhận bài cần kiểm, căn cứ và rubric.",
+        "Mô hình ngôn ngữ làm giám khảo — đánh giá và trích lý do ngắn.",
+        "Trả điểm hoặc lựa chọn kèm bằng chứng."
+      ],
+      "example": "So hai bản đáp theo căn cứ.",
+      "sourcePages": [
+        70,
+        71,
+        72,
+        73
+      ]
+    },
+    {
+      "id": "rubric",
+      "label": "Bảng tiêu chí đánh giá (rubric)",
+      "quickExplanation": "Mô tả tiêu chí và ý nghĩa quan sát được của từng mức.",
+      "knowledgePath": [
+        "Đánh giá hệ thống AI",
+        "Hiệu chuẩn đánh giá"
+      ],
+      "flowSteps": [
+        "Nhận mục tiêu và ví dụ đạt các mức.",
+        "Bảng tiêu chí đánh giá — diễn giải cách gán kết quả.",
+        "Trả quy ước dùng chung."
+      ],
+      "example": "Mức đạt cần có nguồn cho cả hai phát biểu.",
+      "sourcePages": [
+        71,
+        72
+      ]
+    },
+    {
+      "id": "order-bias",
+      "label": "Thiên kiến vị trí (order bias)",
+      "quickExplanation": "Giám khảo thay đổi lựa chọn theo thứ tự trình bày.",
+      "knowledgePath": [
+        "Đánh giá hệ thống AI",
+        "Hiệu chuẩn đánh giá"
+      ],
+      "flowSteps": [
+        "Nhận hai thứ tự của cùng cặp.",
+        "Thiên kiến vị trí — so lựa chọn theo ID gốc.",
+        "Trả dấu hiệu ưu ái vị trí."
+      ],
+      "example": "Phương án đứng đầu đều thắng.",
+      "sourcePages": [
+        75,
+        76
+      ]
+    },
+    {
+      "id": "swap-testing",
+      "label": "Kiểm thử hoán đổi (swap testing)",
+      "quickExplanation": "Đảo thứ tự cặp để kiểm tính ổn định đánh giá.",
+      "knowledgePath": [
+        "Đánh giá hệ thống AI",
+        "Hiệu chuẩn đánh giá"
+      ],
+      "flowSteps": [
+        "Nhận A/B và B/A.",
+        "Kiểm thử hoán đổi — chạy hai lần rồi quy kết quả về ID gốc.",
+        "Trả nhất quán hoặc bất nhất."
+      ],
+      "example": "3 trong 10 cặp đổi người thắng.",
+      "sourcePages": [
+        81
+      ]
+    },
+    {
+      "id": "elo",
+      "label": "Điểm xếp hạng Elo (Elo rating)",
+      "quickExplanation": "Cập nhật thứ hạng tương đối theo kết quả cặp và mức kỳ vọng.",
+      "knowledgePath": [
+        "Đánh giá hệ thống AI",
+        "Hiệu chuẩn đánh giá"
+      ],
+      "flowSteps": [
+        "Nhận hai điểm cũ, K và kết quả.",
+        "Điểm xếp hạng Elo — tính kỳ vọng rồi cộng K nhân sai khác.",
+        "Trả điểm mới."
+      ],
+      "example": "1.500 thắng đối thủ tương đương, K=32, lên 1.516.",
+      "sourcePages": [
+        88
+      ]
+    },
+    {
+      "id": "ttft",
+      "label": "Thời gian đến token đầu (time to first token)",
+      "quickExplanation": "Thời gian từ mốc gửi yêu cầu đến token đầu theo điểm quan sát.",
+      "knowledgePath": [
+        "Đánh giá hệ thống AI",
+        "Đánh giá khi phát hành"
+      ],
+      "flowSteps": [
+        "Nhận thời gian gửi và thời gian nhận token đầu.",
+        "Thời gian đến token đầu — lấy chênh lệch.",
+        "Trả độ trễ ban đầu."
+      ],
+      "example": "Token xuất hiện ở giây 0,7.",
+      "sourcePages": [
+        100
+      ]
+    },
+    {
+      "id": "tps",
+      "label": "Token mỗi giây (tokens per second)",
+      "quickExplanation": "Tốc độ phát token trong đoạn đang sinh.",
+      "knowledgePath": [
+        "Đánh giá hệ thống AI",
+        "Đánh giá khi phát hành"
+      ],
+      "flowSteps": [
+        "Nhận số token và thời gian phát.",
+        "Token mỗi giây — chia token cho số giây trong cửa sổ.",
+        "Trả tốc độ phát."
+      ],
+      "example": "60 token trong 5 giây bằng 12.",
+      "sourcePages": [
+        101
+      ]
+    },
+    {
+      "id": "quality-gate",
+      "label": "Cổng chất lượng (quality gate)",
+      "quickExplanation": "Điều kiện ngăn phát hành nếu thước đo không đạt mức đã đặt.",
+      "knowledgePath": [
+        "Đánh giá hệ thống AI",
+        "Đánh giá khi phát hành"
+      ],
+      "flowSteps": [
+        "Nhận điểm và ngưỡng đã chốt.",
+        "Cổng chất lượng — đối chiếu từng điều kiện.",
+        "Trả cho qua hoặc giữ bản."
+      ],
+      "example": "Điểm 0,83 trượt ngưỡng >0,85.",
+      "sourcePages": [
+        103,
+        104
+      ]
+    },
+    {
+      "id": "shadow-mode",
+      "label": "Chạy ngầm (shadow mode)",
+      "quickExplanation": "Chạy song song bản mới để quan sát cho cùng ca trong phạm vi kiểm soát.",
+      "knowledgePath": [
+        "Đánh giá hệ thống AI",
+        "Đánh giá khi phát hành"
+      ],
+      "flowSteps": [
+        "Nhận yêu cầu được chọn và hai bản.",
+        "Chạy ngầm — thu đầu ra song song.",
+        "Trả cặp so kết quả."
+      ],
+      "example": "Bản mới ghi kết quả nội bộ để kiểm sai lệch.",
+      "sourcePages": [
+        105,
+        106
+      ]
+    },
+    {
+      "id": "failure-clustering",
+      "label": "Phân cụm lỗi (failure clustering)",
+      "quickExplanation": "Gom ca lỗi theo đặc trưng để tìm nhóm có thể chung nguyên nhân.",
+      "knowledgePath": [
+        "Đánh giá hệ thống AI",
+        "Đánh giá khi phát hành"
+      ],
+      "flowSteps": [
+        "Nhận trace lỗi và đặc trưng.",
+        "Phân cụm lỗi — gom cụm rồi kiểm mẫu đại diện.",
+        "Trả giả thuyết về nhóm nguyên nhân."
+      ],
+      "example": "Nhóm câu hỏi giá thiếu trang PDF.",
+      "sourcePages": [
+        107,
+        108,
+        109
+      ]
+    }
+  ]
+}

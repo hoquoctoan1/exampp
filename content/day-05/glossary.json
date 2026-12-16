@@ -1,0 +1,742 @@
+{
+  "day": 5,
+  "terms": [
+    {
+      "id": "uncertainty",
+      "label": "Bất định (uncertainty)",
+      "quickExplanation": "Khả năng đầu vào, đầu ra hoặc quá trình biến đổi theo ca.",
+      "knowledgePath": [
+        "Thiết kế sản phẩm AI",
+        "Quản trị bất định"
+      ],
+      "flowSteps": [
+        "Nhận yêu cầu và bối cảnh.",
+        "Bất định — Xác định lớp dữ liệu hoặc hành vi chưa rõ.",
+        "Chọn làm rõ, giải thích hoặc chuyển tuyến."
+      ],
+      "example": "Cùng ý định, câu hỏi thiếu mã lớp cần hỏi lại.",
+      "sourcePages": [
+        7,
+        8,
+        18
+      ]
+    },
+    {
+      "id": "drift",
+      "label": "Dịch chuyển hành vi (drift)",
+      "quickExplanation": "Thay đổi phân phối dữ liệu hoặc đầu ra theo thời gian.",
+      "knowledgePath": [
+        "Thiết kế sản phẩm AI",
+        "Quản trị bất định"
+      ],
+      "flowSteps": [
+        "Giữ số đo baseline và phiên bản.",
+        "Dịch chuyển hành vi — Chạy lại ca đại diện khi dữ liệu hoặc mô hình đổi.",
+        "Phát hiện mức sai lệch."
+      ],
+      "example": "Chính sách mới làm bản trả lời cũ sai hạn.",
+      "sourcePages": [
+        8,
+        9
+      ]
+    },
+    {
+      "id": "version-log",
+      "label": "Nhật ký phiên bản (version log)",
+      "quickExplanation": "Dữ liệu ghi lại phiên bản mô hình, lời nhắc và nguồn liên quan đến một kết quả.",
+      "knowledgePath": [
+        "Thiết kế sản phẩm AI",
+        "Quản trị bất định"
+      ],
+      "flowSteps": [
+        "Nhận thông tin triển khai.",
+        "Nhật ký phiên bản — Ghi phiên bản cùng mốc và lần chạy.",
+        "Ghép kết quả kiểm với thay đổi."
+      ],
+      "example": "So kết quả trước và sau đổi tài liệu.",
+      "sourcePages": [
+        9,
+        11,
+        31
+      ]
+    },
+    {
+      "id": "error-routing",
+      "label": "Định tuyến lỗi (error routing)",
+      "quickExplanation": "Chọn đường xử lý khi hệ thống phát hiện thiếu dữ kiện hoặc lỗi.",
+      "knowledgePath": [
+        "Thiết kế sản phẩm AI",
+        "Quản trị bất định"
+      ],
+      "flowSteps": [
+        "Nhận trạng thái lỗi hoặc chưa chắc.",
+        "Định tuyến lỗi — Chọn đường theo điều kiện đã đặt.",
+        "Ghi kết quả phục hồi."
+      ],
+      "example": "Hỏi mã lớp, hoặc chuyển người nếu tài liệu hết hiệu lực.",
+      "sourcePages": [
+        10,
+        11,
+        20
+      ]
+    },
+    {
+      "id": "fallback",
+      "label": "Phương án dự phòng (fallback)",
+      "quickExplanation": "Đường thay thế khi luồng chính gặp lỗi hoặc thiếu dữ kiện.",
+      "knowledgePath": [
+        "Thiết kế sản phẩm AI",
+        "Quản trị bất định"
+      ],
+      "flowSteps": [
+        "Nhận lý do luồng chính chưa hoàn thành.",
+        "Phương án dự phòng — Chọn đường thay thế.",
+        "Trả kết quả hoặc trạng thái bàn giao."
+      ],
+      "example": "Dùng tra cứu thủ công khi nguồn AI không truy cập được.",
+      "sourcePages": [
+        7,
+        9,
+        11,
+        19,
+        27
+      ]
+    },
+    {
+      "id": "augmentation",
+      "label": "Tăng cường (augmentation)",
+      "quickExplanation": "AI cung cấp gợi ý, bản nháp hay dữ kiện để người dùng thực hiện quyết định.",
+      "knowledgePath": [
+        "Thiết kế sản phẩm AI",
+        "Quyền và con người"
+      ],
+      "flowSteps": [
+        "Nhận dữ kiện của tác vụ.",
+        "Tăng cường — Chuẩn bị đề xuất có thể sửa.",
+        "Người chịu trách nhiệm quyết định."
+      ],
+      "example": "AI soạn gợi ý gỡ lỗi, trợ giảng duyệt.",
+      "sourcePages": [
+        12,
+        13,
+        15,
+        24
+      ]
+    },
+    {
+      "id": "automation",
+      "label": "Tự động hóa (automation)",
+      "quickExplanation": "Hệ thống hoàn thành một bước và có thể thực thi hành động trong quyền đã đặt.",
+      "knowledgePath": [
+        "Thiết kế sản phẩm AI",
+        "Quyền và con người"
+      ],
+      "flowSteps": [
+        "Đọc điều kiện và dữ liệu.",
+        "Tự động hóa — Kiểm quyền rồi xử lý tác vụ.",
+        "Ghi kết quả và cho đường sửa."
+      ],
+      "example": "Trả tự động hạn nộp của lớp đã biết từ nguồn còn hiệu lực.",
+      "sourcePages": [
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "id": "task-boundary",
+      "label": "Ranh giới tác vụ (task boundary)",
+      "quickExplanation": "Phạm vi công việc cụ thể, gồm dữ kiện, hành động và điểm bàn giao.",
+      "knowledgePath": [
+        "Thiết kế sản phẩm AI",
+        "Quyền và con người"
+      ],
+      "flowSteps": [
+        "Chia workflow thành từng việc.",
+        "Ranh giới tác vụ — Đặt vai trò và giới hạn ở mỗi việc.",
+        "Đưa ranh giới vào đặc tả."
+      ],
+      "example": "Tự phân luồng phiếu, giao phản hồi cuối cho trợ giảng.",
+      "sourcePages": [
+        14,
+        19,
+        31
+      ]
+    },
+    {
+      "id": "accountability",
+      "label": "Trách nhiệm giải trình (accountability)",
+      "quickExplanation": "Xác định ai chịu trách nhiệm về quyết định, hành động và cách xử lý lỗi.",
+      "knowledgePath": [
+        "Thiết kế sản phẩm AI",
+        "Quyền và con người"
+      ],
+      "flowSteps": [
+        "Liệt kê các bước có ảnh hưởng.",
+        "Trách nhiệm giải trình — Gán người chịu trách nhiệm và quyền quyết.",
+        "Theo dõi việc sửa, chuyển và xác nhận."
+      ],
+      "example": "Người duyệt chốt trả lời gỡ lỗi chuyên sâu.",
+      "sourcePages": [
+        4,
+        5,
+        12,
+        14,
+        16
+      ]
+    },
+    {
+      "id": "hitl",
+      "label": "Con người trong vòng kiểm soát (human-in-the-loop, HITL)",
+      "quickExplanation": "Điểm đưa dữ kiện và quyền quyết định cho người ở bước cần thiết.",
+      "knowledgePath": [
+        "Thiết kế sản phẩm AI",
+        "Quyền và con người"
+      ],
+      "flowSteps": [
+        "Phát hiện điều kiện cần người.",
+        "Con người trong vòng kiểm soát — Đưa dữ liệu cho người đúng vai trò.",
+        "Tiếp tục theo kết quả duyệt."
+      ],
+      "example": "Trợ giảng duyệt nhóm phiếu AI chưa chắc.",
+      "sourcePages": [
+        11,
+        15,
+        16,
+        24,
+        27
+      ]
+    },
+    {
+      "id": "reviewer",
+      "label": "Người rà soát (reviewer)",
+      "quickExplanation": "Người kiểm đầu ra đề xuất và có quyền sửa, chấp nhận hoặc từ chối.",
+      "knowledgePath": [
+        "Thiết kế sản phẩm AI",
+        "Quyền và con người"
+      ],
+      "flowSteps": [
+        "Nhận bản nháp và tiêu chí.",
+        "Người rà soát — Rà soát căn cứ và nội dung.",
+        "Trả trạng thái chấp nhận, sửa hoặc từ chối."
+      ],
+      "example": "Kiểm bản nháp trợ giảng trước khi gửi.",
+      "sourcePages": [
+        16
+      ]
+    },
+    {
+      "id": "decider",
+      "label": "Người quyết định cuối (decider)",
+      "quickExplanation": "Người chọn phương án và chịu trách nhiệm về quyết định cuối.",
+      "knowledgePath": [
+        "Thiết kế sản phẩm AI",
+        "Quyền và con người"
+      ],
+      "flowSteps": [
+        "Nhận các lựa chọn và dữ kiện.",
+        "Người quyết định cuối — Chọn theo quy định và rủi ro.",
+        "Ghi quyết định và chuyển thực thi."
+      ],
+      "example": "Chọn hướng xử lý từ các phương án AI gợi ý.",
+      "sourcePages": [
+        13,
+        14,
+        16
+      ]
+    },
+    {
+      "id": "trainer",
+      "label": "Người tạo tín hiệu cải thiện (trainer)",
+      "quickExplanation": "Vai trò cung cấp nhãn, chỉnh sửa hoặc lý do để nhóm cải thiện cách đánh giá và vận hành.",
+      "knowledgePath": [
+        "Thiết kế sản phẩm AI",
+        "Quyền và con người"
+      ],
+      "flowSteps": [
+        "Nhận dự đoán và trường hợp thật.",
+        "Người tạo tín hiệu cải thiện — Ghi bản sửa hoặc ưu tiên.",
+        "Đưa vào xem xét cập nhật bộ kiểm."
+      ],
+      "example": "Ghi lý do sửa nhãn một phiếu.",
+      "sourcePages": [
+        16,
+        38
+      ]
+    },
+    {
+      "id": "rescuer",
+      "label": "Người can thiệp khi luồng gặp lỗi (rescuer)",
+      "quickExplanation": "Người tiếp nhận khi tự động hóa hết khả năng xử lý.",
+      "knowledgePath": [
+        "Thiết kế sản phẩm AI",
+        "Quyền và con người"
+      ],
+      "flowSteps": [
+        "Nhận tóm tắt và lý do chuyển.",
+        "Người can thiệp khi luồng gặp lỗi — Xử lý ngoài khả năng của luồng tự động.",
+        "Trả kết quả và ghi bài học cần theo dõi."
+      ],
+      "example": "Tiếp nhận phiếu thiếu chính sách hiện hành.",
+      "sourcePages": [
+        16,
+        27
+      ]
+    },
+    {
+      "id": "ai-requirement",
+      "label": "Yêu cầu sản phẩm AI (AI requirement)",
+      "quickExplanation": "Đặc tả kết quả, dữ liệu nguồn, ngưỡng và hành vi khi không chắc hoặc sai.",
+      "knowledgePath": [
+        "Thiết kế sản phẩm AI",
+        "Yêu cầu và đánh giá"
+      ],
+      "flowSteps": [
+        "Nhận mục tiêu và lỗi có thể xảy ra.",
+        "Yêu cầu sản phẩm AI — Viết điều kiện, đầu ra và nhánh dự phòng.",
+        "Suy ra ca kiểm thử và ngưỡng."
+      ],
+      "example": "Nếu thiếu tên lớp, hỏi lại rồi mới tra hạn.",
+      "sourcePages": [
+        18,
+        19,
+        20,
+        31
+      ]
+    },
+    {
+      "id": "evaluation",
+      "label": "Đánh giá (evaluation, eval)",
+      "quickExplanation": "So kết quả trên nhiều ca với chuẩn hoặc kỳ vọng để đo chất lượng và nguyên nhân sai.",
+      "knowledgePath": [
+        "Thiết kế sản phẩm AI",
+        "Yêu cầu và đánh giá"
+      ],
+      "flowSteps": [
+        "Chuẩn bị dữ liệu và tiêu chí.",
+        "Đánh giá — Chạy và ghi kết quả theo ca.",
+        "Tổng hợp tỷ lệ và chọn lớp cần sửa."
+      ],
+      "example": "Chạy ca đủ, thiếu và mơ hồ rồi phân loại lỗi.",
+      "sourcePages": [
+        18,
+        21,
+        22,
+        23,
+        31
+      ]
+    },
+    {
+      "id": "failure-mode",
+      "label": "Kiểu thất bại (failure mode)",
+      "quickExplanation": "Một cách cụ thể sản phẩm có thể sai trong điều kiện xác định.",
+      "knowledgePath": [
+        "Thiết kế sản phẩm AI",
+        "Yêu cầu và đánh giá"
+      ],
+      "flowSteps": [
+        "Ghi điều kiện kích hoạt và hành vi sai.",
+        "Kiểu thất bại — Định vị hậu quả và lớp phát sinh.",
+        "Đưa vào đặc tả và bộ thử."
+      ],
+      "example": "Dữ liệu cũ làm bot trả hạn sai.",
+      "sourcePages": [
+        20,
+        21,
+        29,
+        31
+      ]
+    },
+    {
+      "id": "decision-threshold",
+      "label": "Ngưỡng quyết định (decision threshold)",
+      "quickExplanation": "Điểm phân tách đường hành động hoặc điều kiện chấp nhận.",
+      "knowledgePath": [
+        "Thiết kế sản phẩm AI",
+        "Yêu cầu và đánh giá"
+      ],
+      "flowSteps": [
+        "Xác định kết quả và rủi ro.",
+        "Ngưỡng quyết định — Chọn tiêu chí hoặc ngưỡng theo bằng chứng.",
+        "Điều hướng qua nhánh đủ điều kiện hoặc dự phòng."
+      ],
+      "example": "Nhóm chỉ tự gửi FAQ khi đủ dữ liệu và nguồn còn hiệu lực.",
+      "sourcePages": [
+        7,
+        15,
+        18,
+        19,
+        24
+      ]
+    },
+    {
+      "id": "false-positive",
+      "label": "Báo nhầm (false positive, FP)",
+      "quickExplanation": "Hệ thống dự đoán dương khi nhãn thực tế âm.",
+      "knowledgePath": [
+        "Thiết kế sản phẩm AI",
+        "Yêu cầu và đánh giá"
+      ],
+      "flowSteps": [
+        "Có nhãn thật và dự đoán.",
+        "Báo nhầm — Đếm ca dự đoán có nhưng thực tế không.",
+        "Dùng số để đánh giá báo nhầm và độ tin cậy cảnh báo."
+      ],
+      "example": "Thư thật bị gắn là spam.",
+      "sourcePages": [
+        10,
+        22,
+        23,
+        24,
+        25
+      ]
+    },
+    {
+      "id": "false-negative",
+      "label": "Bỏ sót (false negative, FN)",
+      "quickExplanation": "Hệ thống dự đoán âm khi nhãn thực tế dương.",
+      "knowledgePath": [
+        "Thiết kế sản phẩm AI",
+        "Yêu cầu và đánh giá"
+      ],
+      "flowSteps": [
+        "Có nhãn thật và dự đoán.",
+        "Bỏ sót — Đếm ca dự đoán không nhưng thực tế có.",
+        "Dùng số để đánh giá mức bỏ sót."
+      ],
+      "example": "Spam lọt hộp thư đến.",
+      "sourcePages": [
+        10,
+        22,
+        23,
+        24,
+        25
+      ]
+    },
+    {
+      "id": "precision",
+      "label": "Độ chính xác của cảnh báo (precision)",
+      "quickExplanation": "Tỷ lệ dự đoán dương đúng trong tất cả dự đoán dương.",
+      "knowledgePath": [
+        "Thiết kế sản phẩm AI",
+        "Yêu cầu và đánh giá"
+      ],
+      "flowSteps": [
+        "Đếm TP và FP.",
+        "Độ chính xác của cảnh báo — Chia TP cho TP + FP khi mẫu số dương.",
+        "Đọc tỷ lệ cùng khối lượng phải rà soát."
+      ],
+      "example": "30 đúng trong 40 cảnh báo là 75%.",
+      "sourcePages": [
+        22,
+        23,
+        24,
+        25
+      ]
+    },
+    {
+      "id": "recall",
+      "label": "Độ bao phủ (recall)",
+      "quickExplanation": "Tỷ lệ ca dương thực tế được phát hiện.",
+      "knowledgePath": [
+        "Thiết kế sản phẩm AI",
+        "Yêu cầu và đánh giá"
+      ],
+      "flowSteps": [
+        "Đếm TP và FN.",
+        "Độ bao phủ — Chia TP cho TP + FN khi mẫu số dương.",
+        "Đọc tỷ lệ cùng hậu quả ca bị bỏ sót."
+      ],
+      "example": "Bắt 30 trong 50 ca thật là 60%.",
+      "sourcePages": [
+        22,
+        23,
+        24,
+        25
+      ]
+    },
+    {
+      "id": "ux",
+      "label": "Trải nghiệm người dùng (user experience, UX)",
+      "quickExplanation": "Cách người dùng quan sát, sử dụng và sửa kết quả của hệ thống.",
+      "knowledgePath": [
+        "Thiết kế sản phẩm AI",
+        "Trải nghiệm và phục hồi"
+      ],
+      "flowSteps": [
+        "Nhận trạng thái của hệ thống và ý định người dùng.",
+        "Trải nghiệm người dùng — Hiện đường xử lý tương ứng.",
+        "Người dùng xác nhận, sửa hoặc thoát."
+      ],
+      "example": "Hiển thị tiến độ, bản nháp sửa được và cách chuyển người.",
+      "sourcePages": [
+        18,
+        26,
+        27,
+        28,
+        31,
+        37
+      ]
+    },
+    {
+      "id": "graceful-failure",
+      "label": "Phục hồi có kiểm soát (graceful failure)",
+      "quickExplanation": "Cách giảm thiệt hại và giúp người dùng phục hồi khi kết quả sai hoặc bị gián đoạn.",
+      "knowledgePath": [
+        "Thiết kế sản phẩm AI",
+        "Trải nghiệm và phục hồi"
+      ],
+      "flowSteps": [
+        "Nhận lỗi và phần việc đã làm.",
+        "Phục hồi có kiểm soát — Đưa lựa chọn phục hồi cùng thông tin cần thiết.",
+        "Tiếp tục trên đường người dùng chọn."
+      ],
+      "example": "Cho sửa nhãn, hoàn tác hoặc chuyển người.",
+      "sourcePages": [
+        26,
+        27,
+        31,
+        37
+      ]
+    },
+    {
+      "id": "undo",
+      "label": "Hoàn tác (undo)",
+      "quickExplanation": "Quay một thao tác đã áp dụng về trạng thái trước đó khi còn có thể.",
+      "knowledgePath": [
+        "Thiết kế sản phẩm AI",
+        "Trải nghiệm và phục hồi"
+      ],
+      "flowSteps": [
+        "Giữ dữ liệu trước thao tác.",
+        "Hoàn tác — Nhận yêu cầu phục hồi và khôi phục.",
+        "Xác nhận trạng thái đã phục hồi."
+      ],
+      "example": "Đưa thư bị gắn nhầm khỏi thư mục spam.",
+      "sourcePages": [
+        10,
+        11,
+        15,
+        27,
+        36,
+        37
+      ]
+    },
+    {
+      "id": "failure-taxonomy",
+      "label": "Phân loại lỗi (failure taxonomy)",
+      "quickExplanation": "Bộ lớp để định vị nơi vấn đề phát sinh, như kỳ vọng, ý định, dữ liệu và UX.",
+      "knowledgePath": [
+        "Thiết kế sản phẩm AI",
+        "Trải nghiệm và phục hồi"
+      ],
+      "flowSteps": [
+        "Nhận hành vi quan sát được.",
+        "Phân loại lỗi — Xác định lớp và tác động.",
+        "Chọn trường đặc tả và ca thử cần bổ sung."
+      ],
+      "example": "Hiểu sai ‘linh tinh’ nằm ở ý định và đường sửa.",
+      "sourcePages": [
+        21,
+        29,
+        30,
+        31
+      ]
+    },
+    {
+      "id": "product-spec",
+      "label": "Đặc tả sản phẩm (product spec)",
+      "quickExplanation": "Tài liệu mô tả hành vi cần xây, giới hạn, nhánh và cách kiểm.",
+      "knowledgePath": [
+        "Thiết kế sản phẩm AI",
+        "Trải nghiệm và phục hồi"
+      ],
+      "flowSteps": [
+        "Thu thập bằng chứng, mục tiêu và ràng buộc.",
+        "Đặc tả sản phẩm — Viết hành vi theo ca và kết quả quan sát được.",
+        "Dùng để dựng và nghiệm thu bản thử."
+      ],
+      "example": "Với câu mơ hồ, hỏi lại tiêu chí rồi hiện phương án sửa.",
+      "sourcePages": [
+        18,
+        19,
+        30,
+        31,
+        36,
+        37
+      ]
+    },
+    {
+      "id": "user-evidence",
+      "label": "Bằng chứng từ người dùng (user evidence)",
+      "quickExplanation": "Dữ liệu quan sát được từ tác vụ, lời kể, ảnh hoặc nhóm đánh giá.",
+      "knowledgePath": [
+        "Thiết kế sản phẩm AI",
+        "Nghiên cứu và đặc tả"
+      ],
+      "flowSteps": [
+        "Quan sát và phỏng vấn trong bối cảnh.",
+        "Bằng chứng từ người dùng — Lưu dữ kiện cùng nguồn và điều kiện.",
+        "Dùng để kiểm giả thuyết về vấn đề."
+      ],
+      "example": "Ghi ba lần trợ giảng phải hỏi lại tên lớp.",
+      "sourcePages": [
+        2,
+        33,
+        34,
+        35
+      ]
+    },
+    {
+      "id": "insight",
+      "label": "Nhận định từ bằng chứng (insight)",
+      "quickExplanation": "Giải thích một mẫu vấn đề có căn cứ từ nhiều quan sát.",
+      "knowledgePath": [
+        "Thiết kế sản phẩm AI",
+        "Nghiên cứu và đặc tả"
+      ],
+      "flowSteps": [
+        "Gom nhiều quan sát liên quan.",
+        "Nhận định từ bằng chứng — Tìm mẫu hình và giới hạn của cách giải thích.",
+        "Đặt giả thuyết để kiểm tiếp."
+      ],
+      "example": "Thời gian chờ có thể đến từ thiếu trường tên lớp.",
+      "sourcePages": [
+        2,
+        34,
+        35
+      ]
+    },
+    {
+      "id": "opportunity",
+      "label": "Cơ hội cải thiện (opportunity)",
+      "quickExplanation": "Bước mà thay đổi có thể tạo lợi ích dựa trên vấn đề đã thấy.",
+      "knowledgePath": [
+        "Thiết kế sản phẩm AI",
+        "Nghiên cứu và đặc tả"
+      ],
+      "flowSteps": [
+        "Nhận insight và vấn đề ưu tiên.",
+        "Cơ hội cải thiện — Tạo phương án AI, quy tắc hoặc thủ công.",
+        "So phương án theo lợi ích và khả thi."
+      ],
+      "example": "Bổ sung hỏi đúng trường còn thiếu lúc nhận phiếu.",
+      "sourcePages": [
+        32,
+        34,
+        35
+      ]
+    },
+    {
+      "id": "build-slice",
+      "label": "Phần tối thiểu cần dựng (build slice)",
+      "quickExplanation": "Một luồng đủ nhỏ để kiểm giả thuyết giá trị nhưng vẫn có nhánh lỗi.",
+      "knowledgePath": [
+        "Thiết kế sản phẩm AI",
+        "Nghiên cứu và đặc tả"
+      ],
+      "flowSteps": [
+        "Chọn vấn đề và điểm can thiệp.",
+        "Phần tối thiểu cần dựng — Giới hạn người dùng, tác vụ, quyết định và đường lỗi.",
+        "Dựng bản thử có tiêu chí kiểm."
+      ],
+      "example": "Một nhóm người dùng, một bước phân phiếu và cách sửa nhãn.",
+      "sourcePages": [
+        2,
+        34,
+        35,
+        36
+      ]
+    },
+    {
+      "id": "product-canvas",
+      "label": "Khung sản phẩm AI (AI Product Canvas)",
+      "quickExplanation": "Bản một trang về giá trị, tin cậy, khả thi và tín hiệu học của sản phẩm.",
+      "knowledgePath": [
+        "Thiết kế sản phẩm AI",
+        "Nghiên cứu và đặc tả"
+      ],
+      "flowSteps": [
+        "Thu bằng chứng, rủi ro và chi phí.",
+        "Khung sản phẩm AI — Điền các mặt quyết định sản phẩm.",
+        "Dùng để chọn chỉ tiêu và ưu tiên dựng."
+      ],
+      "example": "Ghi ai dùng, cách hoàn tác và số lần sửa nhãn cần đo.",
+      "sourcePages": [
+        35,
+        36,
+        37,
+        38
+      ]
+    },
+    {
+      "id": "learning-signal",
+      "label": "Tín hiệu cải thiện (learning signal)",
+      "quickExplanation": "Dữ liệu hành vi hoặc chỉnh sửa dùng để đánh giá và cải thiện sản phẩm.",
+      "knowledgePath": [
+        "Thiết kế sản phẩm AI",
+        "Nghiên cứu và đặc tả"
+      ],
+      "flowSteps": [
+        "Ghi sự kiện sau khi người dùng thao tác.",
+        "Tín hiệu cải thiện — Tổng hợp rồi kiểm chất lượng và thiên lệch của tín hiệu.",
+        "Dùng để chỉnh đặc tả, dữ liệu hoặc cách đo."
+      ],
+      "example": "Tỷ lệ sửa nhãn và thời gian xử lý sau đề xuất.",
+      "sourcePages": [
+        11,
+        12,
+        15,
+        16,
+        36,
+        38
+      ]
+    },
+    {
+      "id": "correction-log",
+      "label": "Nhật ký chỉnh sửa (correction log)",
+      "quickExplanation": "Bản ghi thay đổi mà người dùng thực hiện cùng thông tin cần thiết để phân tích.",
+      "knowledgePath": [
+        "Thiết kế sản phẩm AI",
+        "Nghiên cứu và đặc tả"
+      ],
+      "flowSteps": [
+        "Nhận thao tác chỉnh sửa.",
+        "Nhật ký chỉnh sửa — Ghi dữ kiện trong đúng phạm vi cần thiết.",
+        "Xem xét bổ sung ca đánh giá hoặc quy tắc."
+      ],
+      "example": "Ghi nhãn AI đề xuất, nhãn đã sửa và lý do.",
+      "sourcePages": [
+        15,
+        16,
+        27,
+        37,
+        38
+      ]
+    },
+    {
+      "id": "prototype",
+      "label": "Mẫu thử (prototype)",
+      "quickExplanation": "Phiên bản đủ để kiểm một giả thuyết sản phẩm trên tình huống cụ thể.",
+      "knowledgePath": [
+        "Thiết kế sản phẩm AI",
+        "Nghiên cứu và đặc tả"
+      ],
+      "flowSteps": [
+        "Chọn giả thuyết và giới hạn.",
+        "Mẫu thử — Dựng luồng chính và nhánh lỗi.",
+        "Thu bằng chứng về lợi ích và chi phí."
+      ],
+      "example": "Thử một màn hình phân tuyến phiếu với đường sửa.",
+      "sourcePages": [
+        2,
+        9,
+        11,
+        21,
+        24,
+        34
+      ]
+    }
+  ]
+}

@@ -1,0 +1,456 @@
+{
+  "day": 2,
+  "title": "Xác định bài toán cho AI",
+  "sourcePdf": "materials/5-day02-lecture-slides-v2.pdf",
+  "overview": "Biến yêu cầu xây chatbot thành một bài toán có người bị ảnh hưởng, quy trình quan sát được và chỉ số có thể đo. Dùng báo cáo tuần và ca hỗ trợ trợ giảng để lựa chọn cấp giải pháp, đặt ranh giới và quyết định bước tiếp theo.",
+  "objectives": [
+    "Viết lại yêu cầu mơ hồ thành một vấn đề gắn với người dùng và bằng chứng cần thu.",
+    "Điền thẻ bài toán, vẽ luồng hiện tại và tính thời gian từ từng công đoạn.",
+    "Lần theo cây quyết định để chọn Rule, Workflow hoặc Agent và giải thích ai kiểm soát bước tiếp theo.",
+    "Điền phát biểu bài toán 9 trường và tạo ca kiểm thử, ngưỡng đo cùng ranh giới.",
+    "Ghi quyết định Go, Not Yet hoặc No-Go kèm căn cứ và điều kiện xem lại."
+  ],
+  "sections": [
+    {
+      "id": "problem-discovery",
+      "title": "Tìm đúng vấn đề từ một yêu cầu mơ hồ",
+      "blocks": [
+        {
+          "id": "discover-brief",
+          "type": "paragraph",
+          "text": "“Làm chatbot AI” có thể dẫn đến hai công việc khác nhau. Khách hàng muốn biết chính sách đổi hàng. Trợ giảng muốn xử lý nhanh câu hỏi thiếu thông tin. Trước khi chọn giải pháp, hãy xác định ai bị ảnh hưởng, họ đang làm bước nào và điều gì khiến họ phải chờ hoặc làm lại."
+        },
+        {
+          "id": "discover-diamonds",
+          "type": "flow",
+          "text": "Đọc mô hình kim cương kép (Double Diamond) trang 12 theo mũi tên thời gian từ trái sang phải. Hình mở rộng khi có thêm khả năng, thu hẹp khi chọn lọc.",
+          "steps": [
+            "Discover mở rộng: quan sát, phỏng vấn và đọc nhật ký để thu nhiều giả thuyết về điểm đau.",
+            "Define thu hẹp: gom bằng chứng theo người và công đoạn, rồi viết vấn đề cụ thể.",
+            "Develop mở rộng: nghĩ nhiều cách xử lý, kể cả mẫu biểu, chỉnh quy trình và dùng AI.",
+            "Deliver thu hẹp: thử phương án, quan sát hiệu quả và chọn phương án đáp ứng mục tiêu."
+          ]
+        },
+        {
+          "id": "discover-hcd",
+          "type": "paragraph",
+          "text": "Trang 14 đặt vòng thiết kế lấy con người làm trung tâm (HCD) bên cạnh hai kim cương. Mũi tên trong hình đi từ Empathize qua Define, Ideate, Prototype và Test, rồi quay lại Empathize. Cột chữ mô tả quan sát, tạo ý tưởng, tạo mẫu thử, kiểm tra và lặp lại. Khi thử mẫu, hãy quan sát cách người trong nhóm mục tiêu dùng nó và dùng kết quả để sửa."
+        },
+        {
+          "id": "discover-two-tickets",
+          "type": "workedExample",
+          "text": "Minh họa bổ sung cho trang 8 và 18–20. Hai học viên cùng nói “em nộp không được”.",
+          "steps": [
+            "Ở ca thứ nhất, người học gửi yêu cầu với ảnh lỗi nhưng thiếu tên bài. Trợ giảng mất một lượt hỏi lại để xác định điểm đến.",
+            "Ở ca thứ hai, tên bài đã rõ nhưng người học không tìm thấy quy định định dạng. Thời gian mất ở bước tìm hướng dẫn.",
+            "Gom ca thứ nhất vào nhóm thiếu ngữ cảnh, ca thứ hai vào nhóm khó tìm tài liệu. Hỏi bên liên quan số lần xảy ra và thời gian mất ở từng nhóm.",
+            "Thử phát biểu vấn đề cho một nhóm, chẳng hạn trợ giảng phải hỏi lại tên bài trước khi mở đúng màn hình hỗ trợ. Dữ liệu cần bổ sung là tần suất và số phút chờ."
+          ]
+        }
+      ],
+      "sourcePages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "termIds": [
+        "problem-discovery",
+        "pain-point",
+        "stakeholder",
+        "double-diamond",
+        "divergence",
+        "convergence",
+        "hcd",
+        "prototype"
+      ]
+    },
+    {
+      "id": "problem-card-metrics",
+      "title": "Viết thẻ bài toán và đo hiện trạng",
+      "blocks": [
+        {
+          "id": "card-purpose",
+          "type": "paragraph",
+          "text": "Một thẻ bài toán nhanh (Quick Problem Card) giúp giữ bằng chứng và giả thuyết trên cùng một trang. Sáu mục ở trang 22 gồm câu nêu vấn đề, đối tượng ảnh hưởng, quy trình hiện tại, nút thắt kèm tác động, chỉ số thành công và định hướng giải pháp. Có thể để định hướng ở trạng thái chưa xác định trong lúc thu dữ liệu."
+        },
+        {
+          "id": "card-weekly-report",
+          "type": "workedExample",
+          "text": "Ví dụ nguồn trang 23. Đọc thẻ báo cáo tuần theo thứ tự để tách bước chậm khỏi toàn bộ quy trình.",
+          "steps": [
+            "Đối tượng là PM làm báo cáo hằng tuần. Quy trình bắt đầu từ Jira, Sheets và Slack, tiếp đến tổng hợp, viết phần diễn giải, rà soát và gửi.",
+            "Nút thắt là viết diễn giải, mất khoảng 25 phút. Toàn bộ báo cáo mất khoảng 90 phút mỗi PM mỗi tuần.",
+            "Nếu 3 PM đều có cùng mức thời gian, tổng là 90 × 3 = 270 phút công mỗi tuần. Đây là tổng công của ba người.",
+            "Đặt mục tiêu dưới 30 phút mỗi báo cáo và theo dõi số câu mà người nhận phải hỏi lại để kiểm tra chất lượng."
+          ]
+        },
+        {
+          "id": "card-metric-design",
+          "type": "flow",
+          "text": "Trang 25–26 đi từ hiện trạng đến mục tiêu và cách đo. Minh họa bổ sung dùng cùng một định nghĩa thời lượng cho cả hai phương án.",
+          "steps": [
+            "Hiện trạng đo được (baseline): ghi từ lúc bắt đầu thu dữ liệu đến lúc gửi báo cáo, theo phút mỗi báo cáo.",
+            "Ngưỡng mục tiêu (target): dùng cùng mốc thời gian, so với dưới 30 phút, và theo dõi số câu hỏi lại sau mỗi báo cáo.",
+            "Chỉ số đầu ra (output metric): thời lượng hoàn thành và số câu hỏi lại. Chỉ số đầu vào (input metric): thời gian PM sửa bản nháp hoặc tỷ lệ dữ liệu được kéo đúng.",
+            "Thử xác định điều cần kiểm nếu thời gian sửa nháp giảm mà tổng thời gian hoàn thành giữ nguyên."
+          ]
+        }
+      ],
+      "sourcePages": [
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "termIds": [
+        "quick-problem-card",
+        "actor",
+        "workflow",
+        "bottleneck",
+        "impact",
+        "baseline",
+        "target",
+        "measurement",
+        "input-metric",
+        "output-metric"
+      ]
+    },
+    {
+      "id": "ai-fit-system",
+      "title": "Đánh giá có cần AI và mô hình nằm ở đâu",
+      "blocks": [
+        {
+          "id": "fit-alternative",
+          "type": "paragraph",
+          "text": "Một yêu cầu thiếu tên bài có thể xử lý bằng biểu mẫu bắt buộc điền. Câu mô tả tự do, dùng nhiều lối diễn đạt, có thể phù hợp với AI để gợi ý hỏi lại. Năm câu hỏi ở trang 32 kiểm tra nhu cầu xử lý ngôn ngữ hoặc tri thức, lượng ngữ cảnh, chỉ số, hậu quả khi sai và phương án thay thế đơn giản hơn."
+        },
+        {
+          "id": "fit-system-diagram",
+          "type": "flow",
+          "text": "Sơ đồ trang 35 có bộ điều phối ở giữa, nối hai chiều với bốn phần. Đọc mỗi cạnh như một lượt trao đổi dữ liệu hoặc quyết định.",
+          "steps": [
+            "Ở trên, bộ điều phối gửi yêu cầu sang mô hình. Mô hình trả phân loại, bản nháp hoặc đề xuất. Theo dõi khả năng bịa thông tin và chi phí.",
+            "Ở bên trái, bộ điều phối yêu cầu ngữ cảnh từ truy xuất hoặc bộ nhớ và nhận dữ liệu về. Tài liệu lấy sai có thể dẫn tới trả lời sai.",
+            "Ở dưới, bộ điều phối trao đổi với khâu lập kế hoạch về bước và quy tắc đi tiếp. Vòng lặp cần có điều kiện dừng.",
+            "Ở bên phải, bộ điều phối gọi công cụ bằng tham số và nhận kết quả. Hành động có thể tạo thay đổi thực, nên quyền và điểm duyệt cần được định nghĩa."
+          ]
+        },
+        {
+          "id": "fit-ux",
+          "type": "paragraph",
+          "text": "Trang 37 ghép tình huống với phản hồi UX từ trái sang phải. Độ tin cậy thấp dẫn tới xin xác nhận, rủi ro cao dẫn tới chỉ đề xuất, câu trả lời dài có thể tách thành lựa chọn hoặc tóm tắt, thiếu ngữ cảnh dẫn tới hỏi đúng chỗ."
+        },
+        {
+          "id": "fit-form-versus-ai",
+          "type": "workedExample",
+          "text": "Minh họa bổ sung cho trang 29–34. So biểu mẫu với phương án thêm một bước AI.",
+          "steps": [
+            "Trường tên bài còn trống: biểu mẫu nhắc điền bằng quy tắc kiểm tra đơn giản.",
+            "Trường đã có nhưng mô tả chỉ ghi “không chạy”: thử dùng AI đề xuất câu hỏi về bước và thông báo lỗi, dựa trên mẫu hỗ trợ đã được xác thực.",
+            "So với biểu mẫu hiện tại bằng cùng tập yêu cầu và cùng cách đo thời gian. Thử cả ca thiếu dữ kiện. Chốt ai rà soát và khi nào quay về quy trình thủ công."
+          ]
+        },
+        {
+          "id": "fit-release-vendor",
+          "type": "paragraph",
+          "text": "Trang 30 phân biệt mua giải pháp sẵn có (Buy), tăng cường giải pháp hoặc mô hình có sẵn bằng dữ liệu hay điều chỉnh (Boost), và tự xây (Build). Trang 33 đi từ lên kế hoạch, đặt kỳ vọng, chọn mô hình, phát triển kiến trúc, đánh giá đến giám sát. Đường nét đứt đưa dữ liệu phản hồi về khâu xây dựng tập dữ liệu. Trang 34 yêu cầu đối chứng, kiểm thử, phương án dự phòng, quay lui và người phụ trách khi cân nhắc vận hành."
+        }
+      ],
+      "sourcePages": [
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37
+      ],
+      "termIds": [
+        "build-boost-buy",
+        "orchestrator",
+        "context",
+        "planning",
+        "tools",
+        "ux",
+        "pilot",
+        "fallback",
+        "rollback"
+      ]
+    },
+    {
+      "id": "rule-workflow-agent",
+      "title": "Chọn Rule, Workflow hoặc Agent",
+      "blocks": [
+        {
+          "id": "level-ta-process",
+          "type": "paragraph",
+          "text": "Trang 40 mô tả quy trình trợ giảng từ trái sang phải. Học viên gặp vướng mắc → gửi yêu cầu → trợ giảng đọc ngữ cảnh → phản hồi hoặc chuyển tiếp → học viên hiệu chỉnh. Muốn giảm thời gian chờ, hãy xem bao nhiêu yêu cầu bị gửi lại vì thiếu dữ kiện và bước nào trợ giảng đang tốn nhiều công."
+        },
+        {
+          "id": "level-tree",
+          "type": "flow",
+          "text": "Đầu vào của cây quyết định trang 49 là một bài toán đã được mô tả. Các nhánh cho lựa chọn sơ bộ để đối chiếu với chi phí và rủi ro ở trang 48.",
+          "steps": [
+            "Từ ô bài toán đi xuống câu hỏi về khối lượng và tần suất. Nhánh Không rẽ trái đến xử lý thủ công trước. Nhánh Có đi xuống kiểm logic và đầu vào.",
+            "Nếu logic rõ và đầu vào ổn định, nhánh Có rẽ trái đến Rule hoặc script. Nhánh Không đi xuống kiểm nhu cầu nhiều bước, nhiều công cụ và trạng thái thay đổi.",
+            "Ở nút cuối, nhánh Không đi sang LLM Feature + Human Review. Nhánh Có đi sang Agent + Controls. Với rủi ro cao, hình chỉ ra điểm người duyệt, phương án quay lui và phê duyệt.",
+            "Kiểm hồ sơ chi phí, khả năng đánh giá và mức tự thích ứng theo trang 48. Dừng ở cấp đơn giản nhất đáp ứng mục tiêu."
+          ]
+        },
+        {
+          "id": "level-three-options",
+          "type": "workedExample",
+          "text": "Ví dụ trang 41–44 cùng tình huống hỗ trợ học viên. Minh họa bổ sung ở phần dữ liệu đi qua từng bước.",
+          "steps": [
+            "Rule nhận loại yêu cầu có cấu trúc như “lịch nộp” và trả link cố định theo điều kiện.",
+            "Workflow nhận Problem Card. AI trả danh sách mục thiếu, hệ thống yêu cầu bổ sung và chuyển ca phức tạp cho trợ giảng duyệt theo luồng có sẵn.",
+            "Agent nhận mục tiêu tìm nhóm đang bị kẹt. Tùy tín hiệu, nó có thể chọn tra bài nộp hoặc cuộc thảo luận, rồi chuẩn bị đề xuất cho trợ giảng duyệt.",
+            "Hãy chỉ ra ai quyết định bước tiếp theo ở mỗi phương án. Khi công việc chỉ là rà Problem Card với luồng đã rõ, hãy thử phương án Workflow trước."
+          ]
+        }
+      ],
+      "sourcePages": [
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        48,
+        49,
+        50,
+        51
+      ],
+      "termIds": [
+        "rule",
+        "workflow",
+        "agent",
+        "decision-tree",
+        "hitl",
+        "boundary"
+      ]
+    },
+    {
+      "id": "workflow-patterns",
+      "title": "Đọc các mẫu luồng AI theo đầu vào và đầu ra",
+      "blocks": [
+        {
+          "id": "patterns-basic",
+          "type": "flow",
+          "text": "Theo các mũi tên trang 46, cả ba mẫu đều bắt đầu từ In và kết thúc ở Out hoặc Exit, với cách chuyển dữ liệu khác nhau.",
+          "steps": [
+            "Chuỗi lời nhắc (prompt chaining): In → lần gọi 1 → chốt kiểm tra (gate). Nhánh Pass đi tiếp qua lần gọi 2, lần gọi 3 rồi Out. Nhánh Fail đi tới Exit.",
+            "Phân luồng (routing): In → bộ định tuyến → nhánh xử lý chuyên biệt đã chọn → Out. Các đường tới nhánh khác biểu diễn lựa chọn.",
+            "Chạy song song (parallelization): In rẽ vào các xử lý song song. Các đầu ra hội tụ ở bộ tổng hợp, rồi đi tới Out."
+          ]
+        },
+        {
+          "id": "patterns-advanced",
+          "type": "flow",
+          "text": "Trang 47 minh họa phân việc động, vòng sửa bản nháp và vòng tương tác môi trường.",
+          "steps": [
+            "Điều phối–thực thi (orchestrator-workers): In đi vào bộ điều phối. Bộ điều phối xác định các việc con từ đầu vào, giao sang các worker, rồi bộ tổng hợp nhận kết quả và tạo Out.",
+            "Đánh giá–tối ưu (evaluator-optimizer): In vào bộ sinh. Bản đề xuất đi sang bộ đánh giá. Accepted đi ra Out, Rejected + Feedback quay về bộ sinh để sửa.",
+            "Tác nhân AI (AI agent): người dùng đưa mục tiêu vào vòng xử lý. Mũi tên hành động đi từ mô hình ra môi trường. Phản hồi môi trường quay lại mô hình để chọn bước tiếp hoặc dừng."
+          ]
+        },
+        {
+          "id": "patterns-ticket-trace",
+          "type": "workedExample",
+          "text": "Minh họa bổ sung để tự chạy chuỗi có chốt trang 46.",
+          "steps": [
+            "Đầu vào A có tên bài và thông báo lỗi. Bước 1 rút trích hai mục. Chốt thấy đủ cả hai và trả Pass.",
+            "Bước 2 ở nhánh Pass tra hướng dẫn theo tên bài. Bước 3 tạo bản nháp có nguồn để trợ giảng xem.",
+            "Đầu vào B chỉ có “không chạy được”. Bước 1 trả hai mục còn trống. Chốt trả Fail, chuyển về yêu cầu bổ sung thay vì chạy tiếp bước soạn nháp.",
+            "Nếu mục tiêu là chọn một bộ xử lý cho phiếu lỗi cài đặt hay câu hỏi lịch nộp, dùng routing. Nếu cần đồng thời kiểm nội dung và tra hướng dẫn rồi ghép hai kết quả, xét chạy song song."
+          ]
+        },
+        {
+          "id": "patterns-report-trace",
+          "type": "workedExample",
+          "text": "Minh họa bổ sung cho trang 46–47. Dùng cùng một báo cáo tuần để thấy bộ điều phối, bộ tổng hợp và bộ đánh giá xử lý dữ liệu nào.",
+          "steps": [
+            "Đầu vào có ba bản ghi Jira và một Slack recap nêu hai vấn đề cần theo dõi. Với công việc đã chia sẵn, có thể đọc Jira và Slack song song.",
+            "Nếu nguồn và yêu cầu thay đổi mỗi tuần, bộ điều phối đọc yêu cầu rồi lập danh sách việc cho tuần này, chẳng hạn kiểm số việc đã hoàn thành và tìm báo cáo sự cố. Hai bộ thực thi trả kết quả của từng việc.",
+            "Bộ tổng hợp nhận hai kết quả, gắn nguồn Jira hoặc Slack cho từng ý và tạo bản tóm tắt chung.",
+            "Nếu dùng mẫu đánh giá–tối ưu, bộ sinh chuyển bản nháp sang bộ đánh giá với tiêu chí mỗi số liệu có nguồn. Bản nháp có một số liệu thiếu nguồn bị trả lại kèm lý do. Sau khi kiểm đạt, bộ đánh giá chuyển bản cuối ra đầu ra."
+          ]
+        }
+      ],
+      "sourcePages": [
+        45,
+        46,
+        47
+      ],
+      "termIds": [
+        "prompt-chaining",
+        "gate",
+        "routing",
+        "router",
+        "parallelization",
+        "aggregator",
+        "orchestrator-workers",
+        "evaluator-optimizer",
+        "evaluator",
+        "agent"
+      ]
+    },
+    {
+      "id": "problem-statement-eval",
+      "title": "Từ phát biểu bài toán đến kế hoạch đánh giá",
+      "blocks": [
+        {
+          "id": "eval-nine-fields",
+          "type": "paragraph",
+          "text": "Trang 53 dùng sáu trường cốt lõi gồm đối tượng ảnh hưởng, quy trình, nút thắt, tác động, chỉ số thành công và ranh giới. Ba trường quyết định bổ sung điểm AI can thiệp, cấp độ giải pháp và rủi ro kèm điểm con người duyệt. Trong ví dụ Lab Coach ở trang 54, workflow can thiệp ngay sau khi học viên gửi yêu cầu, nhận mô tả hoặc Problem Card và trả gợi ý làm rõ. Trợ giảng duyệt ca chuyên sâu trước khi phản hồi."
+        },
+        {
+          "id": "eval-page56",
+          "type": "flow",
+          "text": "Đọc sơ đồ trang 56 theo các mũi tên ngang từ trái sang phải. Các mũi tên dọc chấm dưới mỗi ô nối khái niệm với ví dụ cụ thể.",
+          "steps": [
+            "Phát biểu bài toán (Problem Statement) xác định ai bị ảnh hưởng và bước cần kiểm. Từ đó suy ra ca kiểm thử (test case) với dữ liệu và hành vi mong đợi.",
+            "Ca kiểm thử dẫn đến chỉ số đánh giá (eval metric) và ngưỡng, chẳng hạn độ chính xác, độ trễ, chi phí hoặc mức hài lòng.",
+            "Chỉ số và tình huống được đối chiếu với ranh giới kiến trúc (architecture boundary), gồm quyền truy cập, điểm duyệt và cách quay lui. Sơ đồ là luồng lập kế hoạch."
+          ]
+        },
+        {
+          "id": "eval-ten-tickets",
+          "type": "workedExample",
+          "text": "Minh họa bổ sung cho trang 55–56. Đây là phép tính trên dữ liệu giả định để thử một Eval Plan.",
+          "steps": [
+            "Đầu vào gồm 10 phiếu. Một ca bình thường đủ tên bài và lỗi phải sinh bản nháp có dẫn tài liệu. Một ca thiếu tên bài phải hỏi lại. Một ca vượt phạm vi phải chuyển trợ giảng.",
+            "Giả sử 8 trong 10 phiếu đi đúng nhánh. Tỷ lệ định tuyến đúng là 8 ÷ 10 = 80%.",
+            "Giả sử ngưỡng thử nghiệm là ít nhất 80% và toàn bộ ca vượt phạm vi phải chuyển người. Nếu có một ca vượt phạm vi nhận phản hồi tự gửi, phần định tuyến đạt ngưỡng số nhưng thử nghiệm chưa đạt điều kiện ranh giới.",
+            "Tách số liệu quy trình như thời gian chờ khỏi phép kiểm hành vi từng ca. Ghi lại ca sai cùng bước cần sửa trước khi thử lại."
+          ]
+        }
+      ],
+      "sourcePages": [
+        52,
+        53,
+        54,
+        55,
+        56
+      ],
+      "termIds": [
+        "problem-statement",
+        "success-metric",
+        "boundary",
+        "eval-plan",
+        "test-case",
+        "edge-case",
+        "eval-metric",
+        "architecture-boundary",
+        "hitl"
+      ]
+    },
+    {
+      "id": "go-decision",
+      "title": "Chốt Go, Not Yet hoặc No-Go",
+      "blocks": [
+        {
+          "id": "decision-three-states",
+          "type": "workedExample",
+          "text": "Minh họa bổ sung cho khung trang 57. Đầu vào là bằng chứng về bài toán, phép đo, điểm AI can thiệp và rủi ro. Đầu ra là quyết định có phạm vi và lý do.",
+          "steps": [
+            "Go: dữ liệu hỗ trợ đã đủ, có đối chứng, nơi can thiệp rõ và trợ giảng có thể duyệt. Tiến hành pilot giới hạn để đo lợi ích trước khi cân nhắc phát hành.",
+            "Not Yet: phản hồi tự do có thể được cải thiện nhưng thiếu nhật ký về thời gian chờ. Thu dữ liệu và thống nhất thời điểm bắt đầu, kết thúc đo trước khi đánh giá lại.",
+            "No-Go: chỉ cần gửi link cố định theo một trường rõ ràng, và quy tắc đạt mục tiêu với chi phí thấp. Chọn quy tắc cho bài toán hiện tại."
+          ]
+        },
+        {
+          "id": "decision-evidence",
+          "type": "paragraph",
+          "text": "Khi viết quyết định, ghi bước tiếp theo và dữ liệu có thể làm đổi quyết định. Ví dụ từ Not Yet, thu nhật ký của một nhóm đại diện để xác định bao nhiêu yêu cầu bị chuyển lại do thiếu ngữ cảnh. Trang 34 đặt mục tiêu buổi học ở xác định tính khả thi."
+        }
+      ],
+      "sourcePages": [
+        32,
+        34,
+        48,
+        57,
+        64
+      ],
+      "termIds": [
+        "go",
+        "not-yet",
+        "no-go"
+      ]
+    },
+    {
+      "id": "day02-lab",
+      "title": "Vẽ quy trình trước và sau rồi bàn giao",
+      "blocks": [
+        {
+          "id": "lab-deliverables",
+          "type": "flow",
+          "text": "Lab trang 58–63 đi từ cá nhân sang nhóm rồi trở lại cá nhân. Có thể làm thử trên giấy khi tự học.",
+          "steps": [
+            "Liệt kê ít nhất 5 vấn đề từ trải nghiệm thật, chọn 3 để làm Problem Card và phác quy trình trước/sau.",
+            "Nhóm phản biện, chốt một vấn đề, kiểm chứng dữ liệu, khảo sát giải pháp đã có và viết phát biểu bài toán qua hai phiên bản.",
+            "Vẽ quy trình hiện tại và tương lai, nêu lý do chọn Rule, Workflow hoặc Agent rồi ghi quyết định Go / Not Yet / No-Go.",
+            "Viết phản tư cá nhân về phần bạn đóng góp, cách dùng AI và điều sẽ thay đổi. Theo nguồn, phần phản biện và bài phản tư do người học tự thực hiện."
+          ]
+        },
+        {
+          "id": "lab-swimlanes",
+          "type": "paragraph",
+          "text": "Ở trang 61, mũi tên đi theo luồng công việc. Khi đi qua ranh giới hai làn, ghi nhận bàn giao (handoff) giữa người hoặc hệ thống. Mỗi hộp ghi người thực hiện, thời gian, đầu vào và đầu ra. Đánh dấu nút thắt và cộng tổng thời lượng theo đường đã chọn."
+        },
+        {
+          "id": "lab-weekly-calculation",
+          "type": "workedExample",
+          "text": "Ví dụ nguồn trang 62. Trước khi đọc phép tính, hãy dự đoán bước chậm nhất sau khi thêm AI.",
+          "steps": [
+            "Hiện tại: xuất Jira 10, lấy số liệu 10, đọc Slack 15, tổng hợp 15, viết diễn giải 25, rà soát 10 và gửi 5 phút. Tổng là 90 phút.",
+            "Đề xuất: kéo dữ liệu tự động 2, AI cấu trúc 1, AI soạn nháp 1, PM xem và sửa 15, PM gửi 2 phút. Tổng theo đường thông thường là 21 phút.",
+            "Chênh lệch dự kiến 90 − 21 = 69 phút, tức 69 ÷ 90 × 100 ≈ 76,7%. Nút thắt chuyển từ viết diễn giải sang PM xem và sửa.",
+            "Đường nét đứt dự phòng ở trang 62 đi từ bước AI soạn nháp sang PM tự viết khi bản nháp lỗi, rồi trở lại bước duyệt. Nguồn chưa có thời gian của nhánh dự phòng. Đo cả nhánh này trong pilot trước khi kết luận lợi ích trung bình."
+          ]
+        }
+      ],
+      "sourcePages": [
+        3,
+        23,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64
+      ],
+      "termIds": [
+        "current-state",
+        "future-state",
+        "handoff",
+        "fallback",
+        "reflection"
+      ]
+    }
+  ]
+}

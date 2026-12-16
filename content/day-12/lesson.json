@@ -1,0 +1,332 @@
+{
+  "day": 12,
+  "title": "Đưa tác nhân lên môi trường chạy thật",
+  "sourcePdf": "materials/day12-deployment-dua-agent-len-cloud.pdf",
+  "overview": "Trên máy bạn, tiến trình dùng tệp cấu hình và địa chỉ quen thuộc. Đưa lên môi trường thật đòi hỏi đóng gói phụ thuộc, gắn cấu hình theo môi trường và chọn nơi chạy vòng lặp tác nhân. Mất phản hồi có thể xảy ra sau khi thao tác đã thành công. Lần gọi lại cần nhận diện cùng hành động nghiệp vụ. Nhật ký thực thi lưu kết quả bước đã xong để phục hồi có kiểm tra.",
+  "objectives": [
+    "Chỉ ra tiến trình, cấu hình, bí mật và phụ thuộc nằm ở đâu.",
+    "Giải thích image, container, quá trình build và vai trò Compose.",
+    "Chọn đồng bộ, SSE hoặc tác vụ bất đồng bộ theo ngân sách thời gian.",
+    "Vẽ cổng API và tính dự toán trước khi gọi model.",
+    "Tách ba kiểm tra sức khỏe, đặt cổng đánh giá và chuyển lưu lượng.",
+    "Mô phỏng thực thi lại và bù trừ khi có tác dụng phụ."
+  ],
+  "sections": [
+    {
+      "id": "deployment-boundary",
+      "title": "Vẽ nơi tác nhân chạy và nơi giữ cấu hình",
+      "sourcePages": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "termIds": [
+        "deployment",
+        "production",
+        "dependency",
+        "environment-variable",
+        "secret"
+      ],
+      "blocks": [
+        {
+          "id": "deployment-boundary-situation",
+          "type": "paragraph",
+          "text": "Trên máy bạn, tiến trình dùng tệp cấu hình và địa chỉ quen thuộc. Đưa lên môi trường thật đòi hỏi đóng gói phụ thuộc, gắn cấu hình theo môi trường và chọn nơi chạy vòng lặp tác nhân."
+        },
+        {
+          "id": "deployment-boundary-flow",
+          "type": "flow",
+          "text": "Đầu vào là yêu cầu từ giao diện. Đầu ra là kết quả hoặc trạng thái công việc. Mỗi mũi tên cần ghi giao thức, danh tính và điểm có thể lỗi.",
+          "steps": [
+            "Trình duyệt gửi yêu cầu qua HTTPS tới backend. Backend giữ bí mật và gọi mô hình hoặc công cụ theo quyền.",
+            "Backend ghi phiên làm việc vào kho trạng thái ngoài tiến trình nếu cần nhiều bản sao. Mô hình bên ngoài là phụ thuộc có độ trễ và giới hạn.",
+            "Chọn vị trí chạy dựa trên quyền, dữ liệu, độ trễ và vận hành. Các bậc dịch vụ trong PDF là ví dụ theo bối cảnh."
+          ]
+        },
+        {
+          "id": "deployment-boundary-example",
+          "type": "workedExample",
+          "text": "Ví dụ bổ sung từ trang 8–14, 29–39.",
+          "steps": [
+            "Vẽ UI → API → model giả và API ↔ kho trạng thái. Ghi APP_MODE ở cấu hình lúc chạy và khóa thử ở backend.",
+            "Mô phỏng model trả lỗi tạm thời. Ghi trạng thái đang thử lại hoặc kết thúc có lý do trước khi phản hồi."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "container-package",
+      "title": "Đóng gói một phiên bản có thể chạy lại",
+      "sourcePages": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        70,
+        71,
+        72,
+        73,
+        76,
+        77
+      ],
+      "termIds": [
+        "container",
+        "container-image",
+        "dockerfile",
+        "compose",
+        "sbom"
+      ],
+      "blocks": [
+        {
+          "id": "container-package-situation",
+          "type": "paragraph",
+          "text": "Image đóng gói chương trình và phụ thuộc. Container là một tiến trình cô lập được tạo từ image với cấu hình lúc chạy. Tệp Dockerfile mô tả cách tạo image, còn Compose dùng để mô tả các dịch vụ phối hợp."
+        },
+        {
+          "id": "container-package-flow",
+          "type": "flow",
+          "text": "Đầu vào là mã nguồn, khóa phiên bản phụ thuộc và tệp build. Đầu ra là image định danh được và cấu hình chạy.",
+          "steps": [
+            "Giai đoạn build cài phụ thuộc theo bản khóa. Giai đoạn runtime chỉ mang phần cần để chạy service.",
+            "Đặt cấu hình và bí mật ngoài image. Dùng người dùng ít quyền và xem bảng thành phần phần mềm (SBOM) cùng kết quả quét image.",
+            "Chạy image với cấu hình giả và thử endpoint kiểm sức khỏe. Lưu định danh image để tái tạo cùng phiên bản."
+          ]
+        },
+        {
+          "id": "container-package-example",
+          "type": "workedExample",
+          "text": "Ví dụ bổ sung từ trang 15–21 và 71–77.",
+          "steps": [
+            "Đặt service giả và kho trạng thái trong sơ đồ Compose. Đưa kiểm thử, công cụ build vào stage build; đưa mã chạy và phụ thuộc runtime vào stage cuối.",
+            "Đổi MODE từ sandbox sang staging bằng cấu hình khi khởi chạy. So image ID trước và sau, rồi ghi vì sao vẫn dùng được cùng image."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "long-running-agent",
+      "title": "Chọn trả đồng bộ, luồng từng phần hay tác vụ nền",
+      "sourcePages": [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "termIds": [
+        "timeout",
+        "sse",
+        "async-job",
+        "job-queue",
+        "concurrency"
+      ],
+      "blocks": [
+        {
+          "id": "long-running-agent-situation",
+          "type": "paragraph",
+          "text": "Vòng lặp agent có thể chờ nhiều lần gọi mô hình và công cụ. Khi đợi quá lâu, người dùng cần trạng thái hữu ích và ứng dụng cần khả năng tiếp tục theo dõi."
+        },
+        {
+          "id": "long-running-agent-flow",
+          "type": "flow",
+          "text": "Đầu vào là thời gian chờ, khả năng trả phần đầu sớm và yêu cầu tồn tại qua mất kết nối. Đầu ra là kiểu phục vụ và dữ liệu cần lưu.",
+          "steps": [
+            "Đồng bộ trả một kết quả khi xong. Sự kiện do máy chủ gửi (SSE) trả các sự kiện một chiều trên kết nối mở.",
+            "Trang 25 nối client POST → API → hàng đợi → worker. API trả job_id ngược về client. Client dùng API trạng thái hoặc nhận thông báo khi hoàn tất.",
+            "Lưu mã job, tiến độ, người sở hữu và kết quả ngoài worker. Quy định rõ chính sách khi ngắt kết nối và khi thử lại."
+          ]
+        },
+        {
+          "id": "long-running-agent-example",
+          "type": "workedExample",
+          "text": "Ví dụ bổ sung từ trang 23–27.",
+          "steps": [
+            "Một câu mất 500 ms thì trả đồng bộ. Một bài có đoạn đầu ở giây 2 và cần hiển thị dần thì thử SSE nếu hạ tầng chấp nhận cửa sổ kết nối.",
+            "Báo cáo mất khoảng 120 giây, còn yêu cầu giả giới hạn 30 giây. API trả J-42 ở giây 1, client thấy queued → running → done ở endpoint trạng thái."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "protected-api",
+      "title": "Kiểm quyền và ngân sách trước lượt gọi",
+      "sourcePages": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        67,
+        68,
+        69,
+        74
+      ],
+      "termIds": [
+        "api-gateway",
+        "authentication",
+        "rate-limit",
+        "admission-control",
+        "least-privilege",
+        "mcp"
+      ],
+      "blocks": [
+        {
+          "id": "protected-api-situation",
+          "type": "paragraph",
+          "text": "Trang 43 vẽ client → xác thực → giới hạn tần suất → kiểm đầu vào và ngân sách → agent. Xác thực và giới hạn tần suất có nhánh từ chối. Quyền công cụ và kênh gọi ra ngoài còn được kiểm ở phía thực thi."
+        },
+        {
+          "id": "protected-api-flow",
+          "type": "flow",
+          "text": "Đầu vào là danh tính, yêu cầu, giới hạn và dự toán chi phí. Đầu ra là chấp nhận hoặc từ chối kèm lý do.",
+          "steps": [
+            "Xác thực, kiểm hạn mức người dùng và kiểm dữ liệu đầu vào. Xác định hành động được phép ở lớp thực thi.",
+            "Tính dự toán từ token đầu vào, trần đầu ra và giá giả định. Tính cả số lượt gọi và công cụ khi dùng kiểm cho toàn lượt.",
+            "Giữ phần ngân sách đã chấp nhận trước khi chạy, rồi đối soát số thực tế. Tách MCP tiến trình cục bộ và HTTP từ xa theo đường vận chuyển và mô hình quyền."
+          ]
+        },
+        {
+          "id": "protected-api-example",
+          "type": "workedExample",
+          "text": "Ví dụ bổ sung từ trang 43–46 và 74.",
+          "steps": [
+            "Với giá giả 2 USD/triệu token vào và 8 USD/triệu token ra, 2.000 token vào cộng trần 1.000 token ra dự toán 0,004 + 0,008 = 0,012 USD.",
+            "Ngân sách còn 0,010 USD thì cổng từ chối lượt gọi giả. Ghi rejected_budget và số cuộc gọi mô hình bằng 0."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "operate-and-release",
+      "title": "Kiểm sức khỏe và chuyển lưu lượng",
+      "sourcePages": [
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        71
+      ],
+      "termIds": [
+        "startup-probe",
+        "liveness-probe",
+        "readiness-probe",
+        "graceful-shutdown",
+        "eval-gate",
+        "rollback"
+      ],
+      "blocks": [
+        {
+          "id": "operate-and-release-situation",
+          "type": "paragraph",
+          "text": "Kiểm khởi động cho tiến trình thời gian lên. Kiểm còn sống xác định tiến trình cần khởi động lại. Kiểm sẵn sàng quyết định replica có nhận tải."
+        },
+        {
+          "id": "operate-and-release-flow",
+          "type": "flow",
+          "text": "Đầu vào là image mới, kết quả kiểm thử, probe và tải đang chạy. Đầu ra là tiếp tục phát hành hoặc quay về bản ổn định.",
+          "steps": [
+            "Chạy kiểm cơ bản và bộ đánh giá hành vi trên bản dựng trong môi trường thử. So với ngưỡng trước khi mở tải thật theo pipeline minh họa trang 60.",
+            "Trang 50 đi từ bật v2 → kiểm sức khỏe đạt → chuyển tải sang v2 → cho v1 xử lý xong rồi dừng.",
+            "Thiết lập đường lùi, lưu định danh bản cũ và theo dõi số tác vụ đang chạy. Dùng phần phục vụ GPU trang 54–58 như đọc thêm."
+          ]
+        },
+        {
+          "id": "operate-and-release-example",
+          "type": "workedExample",
+          "text": "Ví dụ bổ sung từ trang 48–52, 60.",
+          "steps": [
+            "v2 đã sống nhưng chưa kết nối kho dữ liệu nên chưa sẵn sàng. v1 nhận tải trong lúc chờ.",
+            "Khi v2 đạt sức khỏe và đánh giá, chuyển yêu cầu mới sang v2. Nếu v1 còn 2 job, chờ chúng kết thúc hoặc chuyển theo chính sách đã thử.",
+            "Ghi số replica sẵn sàng và đánh dấu thời điểm có thể quay về v1."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "retry-and-recovery",
+      "title": "Làm lại có kiểm soát khi một bước đã ghi dữ liệu",
+      "sourcePages": [
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        76,
+        77,
+        78
+      ],
+      "termIds": [
+        "idempotency-key",
+        "durable-execution",
+        "checkpoint",
+        "saga"
+      ],
+      "blocks": [
+        {
+          "id": "retry-and-recovery-situation",
+          "type": "paragraph",
+          "text": "Mất phản hồi có thể xảy ra sau khi thao tác đã thành công. Lần gọi lại cần nhận diện cùng hành động nghiệp vụ. Nhật ký thực thi lưu kết quả bước đã xong để phục hồi có kiểm tra."
+        },
+        {
+          "id": "retry-and-recovery-flow",
+          "type": "flow",
+          "text": "Đầu vào là mã thao tác nghiệp vụ, bản ghi các bước và trạng thái của hệ thống thực thi. Đầu ra là tiếp tục từ điểm phù hợp, trả kết quả cũ hoặc bù trừ.",
+          "steps": [
+            "Ràng buộc mã thao tác với người dùng, hành động và tham số nghiệp vụ đã xác nhận. Dùng cùng mã khi gửi lại.",
+            "Lưu nhật ký kết quả và xác nhận việc thao tác đã xảy ra. Nếu trạng thái không rõ, tra hệ thống thực thi trước khi thử lại.",
+            "Với saga, bước đã xong có hành động bù trừ phù hợp. Đặt bước khó hoàn tác sau các điều kiện kiểm và xác nhận còn hiệu lực."
+          ]
+        },
+        {
+          "id": "retry-and-recovery-example",
+          "type": "workedExample",
+          "text": "Ví dụ bổ sung từ trang 63–66.",
+          "steps": [
+            "Giữ chỗ giả R7 thành công nhưng client không thấy phản hồi. Gửi lại R7, hệ thống trả mã giữ chỗ H1 đã ghi. Nhật ký chỉ có 1 lần giữ chỗ.",
+            "Nếu bước xác nhận kế tiếp hết hạn và H1 còn có thể bỏ, thực hiện bù trừ giải phóng H1. Ghi trạng thái sau phục hồi và số giữ chỗ đang hoạt động bằng 0."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,346 @@
+{
+  "day": 7,
+  "title": "Truy xuất và kỹ thuật ngữ cảnh",
+  "sourcePdf": "materials/DAY07-Lecture-Slide-H210-NTD.pdf",
+  "overview": "Tách lỗi dữ liệu, tìm kiếm, đóng gói và tổng hợp bằng một ca hỗ trợ giả lập. Kết nối RAG, MCP, skill và memory theo đúng vai trò.",
+  "objectives": [
+    "Vẽ hai hàng xử lý của một hệ thống RAG.",
+    "Tính điểm tìm kiếm và chỉ số đánh giá đơn giản.",
+    "Đặt quyền và định nghĩa giao diện MCP chỉ đọc.",
+    "Thiết kế skill, luồng bộ nhớ và trace cho một ca tích hợp."
+  ],
+  "sections": [
+    {
+      "id": "agent-context-map",
+      "title": "Đưa đúng dữ kiện vào lượt xử lý",
+      "sourcePages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "termIds": [
+        "rag",
+        "context-engineering"
+      ],
+      "blocks": [
+        {
+          "id": "context-hook",
+          "type": "paragraph",
+          "text": "Ca R-204 ở trang 3–5 hỏi hoàn phí sau khi đã lấy hàng. Hãy tách điều mô hình cần biết: điều khoản áp dụng, trạng thái đơn, thứ tự nghiệp vụ và lịch sử đã trao đổi."
+        },
+        {
+          "id": "context-four",
+          "type": "flow",
+          "text": "Ở trang 6, câu hỏi đi xuống agent và phản hồi đi lên người dùng. Các khối hai bên cung cấp công việc hoặc dữ kiện cho agent.",
+          "steps": [
+            "RAG tìm văn bản có căn cứ. MCP nối với dữ liệu đang chạy như trạng thái đơn.",
+            "Skill hướng dẫn thứ tự thao tác. Memory giữ dữ kiện và tiến độ đã xác minh.",
+            "Kỹ thuật ngữ cảnh chọn phần cần cho mỗi lượt. Trang 10 đi từ Retrieve → Augment → Generate. So với đưa cả tài liệu vào một lượt hoặc tinh chỉnh theo nhu cầu ở trang 12."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rag-build-index",
+      "title": "Chuẩn bị tài liệu để tìm đúng và dẫn đúng",
+      "sourcePages": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "termIds": [
+        "chunking",
+        "overlap",
+        "contextual-header",
+        "search-index"
+      ],
+      "blocks": [
+        {
+          "id": "build-rag",
+          "type": "flow",
+          "text": "Hai hàng trang 13 đều đi từ trái sang phải. Hàng trên chuẩn bị kho trước khi có câu hỏi. Hàng dưới xử lý mỗi câu hỏi.",
+          "steps": [
+            "Thu nguồn → parse → chunk → làm giàu metadata → lập chỉ mục.",
+            "Khi hỏi: hiểu câu hỏi và điều kiện → tìm → xếp hạng lại → đóng gói ngữ cảnh → sinh câu trả lời có nguồn.",
+            "Khi thay phiên bản, cập nhật index và giữ metadata hiệu lực, nguồn, trang và quyền. Khi đổi không gian embedding, lập lại vector tương thích."
+          ]
+        },
+        {
+          "id": "build-chunk-example",
+          "type": "workedExample",
+          "text": "Minh họa bổ sung cho trang 14–18. Điều khoản 4.2 có cả điều kiện đã lấy hàng và phần phí chưa phát sinh.",
+          "steps": [
+            "Nếu chia theo độ dài làm hai ý rơi vào hai chunk khác nhau, có thể trả sai dù tìm đúng một đoạn.",
+            "Thử một chunk theo điều khoản, thêm tiêu đề ngữ cảnh, ID và trang nguồn. Nếu dùng parent–child, tìm đoạn nhỏ rồi đưa đoạn cha còn đủ điều kiện vào context.",
+            "Dùng tập câu hỏi đo cấu hình. Mốc 200–500 token và 10–20% overlap trong nguồn là điểm khởi đầu."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rag-ranking",
+      "title": "Tìm theo từ, theo nghĩa và kết hợp thứ hạng",
+      "sourcePages": [
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "termIds": [
+        "bm25",
+        "idf",
+        "embedding",
+        "cosine-similarity",
+        "rrf",
+        "rerank"
+      ],
+      "blocks": [
+        {
+          "id": "rank-numbers",
+          "type": "workedExample",
+          "text": "Ví dụ bổ sung cho trang 19–20. Đầu vào là thống kê từ hoặc hai vector. Đầu ra là điểm để sắp tài liệu.",
+          "steps": [
+            "BM25 với một từ có IDF = 2, k₁ = 1,2, b = 0,75, tần suất 2 và độ dài bằng trung bình. Hệ số độ dài là 1. Tử số là 2 × 2 × 2,2 = 8,8, mẫu số là 2 + 1,2 = 3,2. Điểm là 2,75.",
+            "Cosine nhận q = [1,0] và d = [1,1]. Tích vô hướng là 1, chuẩn lần lượt là 1 và √2, điểm xấp xỉ 0,7071.",
+            "Trang 21: X hạng 1 ở một danh sách nhận 1/61, Y hạng 3 ở cả hai nhận 2/63, nên Y đứng trên. Hai bộ tìm từ khóa gộp lại vẫn là tìm từ khóa."
+          ]
+        },
+        {
+          "id": "rank-rerank",
+          "type": "paragraph",
+          "text": "Có thể viết lại truy vấn và rút bộ lọc khi câu hỏi dựa lịch sử. Sau bước tìm lấy rộng, cross-encoder chấm chung cặp câu hỏi và đoạn để sắp lại ứng viên. Nếu đoạn đúng còn nằm ngoài ứng viên, cần sửa bước tạo kho hoặc tìm trước. Trang 26 nêu các mở rộng theo thời gian, tìm nhiều bước, đồ thị hoặc truy vấn cấu trúc."
+        }
+      ]
+    },
+    {
+      "id": "rag-context-eval",
+      "title": "Kiểm quyền, ngân sách và bằng chứng sau khi đóng gói",
+      "sourcePages": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        68
+      ],
+      "termIds": [
+        "acl",
+        "context-packing",
+        "hit-at-k",
+        "mrr",
+        "evidence-hit",
+        "faithfulness"
+      ],
+      "blocks": [
+        {
+          "id": "pack-budget-example",
+          "type": "workedExample",
+          "text": "Trang 27–31. Chạy tay ca đã lấy hàng, đoạn đúng C như hình trang 28.",
+          "steps": [
+            "Từ tài khoản đã xác thực, giới hạn tập ứng viên theo quyền và phiên bản. Index, cache và memory phải thực thi phạm vi riêng phù hợp.",
+            "Đóng gói bỏ trùng theo ID, xếp đoạn, tính cả nhãn nguồn và bỏ qua đoạn không vừa. Demo 400 ký tự giữ A và B, đã dùng 344. C bị bỏ, nên lỗi ở pack. Lab dùng 800 ký tự.",
+            "Giữ nhãn nguồn trong câu trả lời. Nếu đoạn còn lại chưa đủ chứng minh loại phí của ca này, nêu còn thiếu dữ liệu nào.",
+            "Hãy thử đưa C lên trước trong bản giả lập và đối chiếu đoạn còn lại trong context."
+          ]
+        },
+        {
+          "id": "pack-metrics-example",
+          "type": "workedExample",
+          "text": "Ví dụ nguồn trang 30. Hạng đúng đầu tiên cho năm truy vấn là 1, 3, không có, 2 và 1.",
+          "steps": [
+            "Hit@1 = 2/5 = 40%, Hit@3 = 4/5 = 80%.",
+            "MRR = (1 + 1/3 + 0 + 1/2 + 1)/5 ≈ 0,5667.",
+            "Đo thêm đoạn đúng sau khi pack. Khi đoạn còn đó, kiểm từng khẳng định có được hỗ trợ, và đoạn trích có chứa dữ kiện đúng hay không."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcp-tool-design",
+      "title": "Kết nối hệ thống bằng MCP có phạm vi quyền",
+      "sourcePages": [
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43
+      ],
+      "termIds": [
+        "mcp",
+        "mcp-host",
+        "mcp-client",
+        "mcp-server",
+        "tool-schema",
+        "least-privilege"
+      ],
+      "blocks": [
+        {
+          "id": "mcp-arrows",
+          "type": "flow",
+          "text": "Hình trang 37 đặt host chứa client ở trái, server giữa và tài nguyên ở phải. Client trao đổi với server; server bọc hệ thống nguồn.",
+          "steps": [
+            "Host quản lý việc kết nối và chốt xác nhận. Client duy trì kết nối với server.",
+            "Server công bố công cụ, tài nguyên hoặc mẫu lời nhắc như trang 38. Host đưa phần cần thiết vào ngữ cảnh.",
+            "Mô hình đề xuất gọi. Ứng dụng và server kiểm quyền trước khi thực thi, sau đó kết quả đi về client tới host rồi vào lượt mô hình."
+          ]
+        },
+        {
+          "id": "mcp-readonly",
+          "type": "workedExample",
+          "text": "Minh họa bổ sung cho trang 41–43. orders_get_status chỉ tra một đơn đã định danh.",
+          "steps": [
+            "Đầu vào order_id đúng định dạng. Quyền đọc đơn lấy từ phiên đăng nhập do hệ thống xác minh.",
+            "Đầu ra chỉ giữ trạng thái và thời điểm lấy hàng. Ca không có quyền nhận từ chối rõ ràng trước bước đọc.",
+            "Ứng dụng coi nội dung kết quả là dữ liệu và kiểm quyền lại ở server. Ghi dấu vết cần thiết trong phạm vi cho phép."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "agent-skills",
+      "title": "Đóng gói quy trình dùng lại được",
+      "sourcePages": [
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53
+      ],
+      "termIds": [
+        "agent-skill",
+        "progressive-disclosure"
+      ],
+      "blocks": [
+        {
+          "id": "skill-loading",
+          "type": "flow",
+          "text": "Trang 47–49 mô tả thư mục skill với SKILL.md, tham khảo, script và tài nguyên mẫu. Nạp phần cần theo từng mức.",
+          "steps": [
+            "Tên và mô tả giúp nhận diện việc cần dùng.",
+            "Khi đúng phạm vi, nạp hướng dẫn gồm các bước, điều kiện và phản hồi khi thiếu dữ kiện.",
+            "Khi một bước cần tài nguyên, đọc đúng tệp hoặc lấy kết quả script đã được duyệt và có quyền."
+          ]
+        },
+        {
+          "id": "skill-match",
+          "type": "workedExample",
+          "text": "Minh họa từ trang 49–53. Cách kiểm một skill về hoàn phí.",
+          "steps": [
+            "Đặt mô tả dùng cho hủy đơn hoặc hoàn phí vận chuyển. Ca chất lượng hàng đi luồng khác.",
+            "Câu R-204 và câu “Hủy đơn thì mất gì?” đi vào phạm vi gợi ý. Ca hàng vỡ thuộc phạm vi khiếu nại riêng.",
+            "Quy trình hỏi mã nếu thiếu, đọc trạng thái, tìm phiên bản đúng, lấy dữ kiện cần tính rồi trả căn cứ và phần còn thiếu."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "agent-memory",
+      "title": "Chọn dữ kiện để lưu và đọc lại",
+      "sourcePages": [
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62
+      ],
+      "termIds": [
+        "memory",
+        "short-term-memory",
+        "long-term-memory",
+        "compaction"
+      ],
+      "blocks": [
+        {
+          "id": "memory-routes",
+          "type": "flow",
+          "text": "Trang 57–58 tách dữ kiện ngắn hạn trong phiên và bộ nhớ dài hạn về sở thích, sự kiện hoặc quy trình. Hình trang 58 có hai hàng trái sang phải.",
+          "steps": [
+            "Ghi: sự kiện mới → trích dữ kiện → đối chiếu thêm/sửa/xóa/bỏ qua → lưu kèm chủ thể, nguồn, thời điểm, hạn.",
+            "Đọc: câu hỏi mới → tìm theo khóa hoặc nghĩa → lọc quyền và hạn → đưa dữ kiện cùng nguồn vào context.",
+            "Nhiều tác nhân có thể dùng trạng thái chung hoặc bàn giao bản tóm tắt. Quyền ghi và đọc được xác định theo vai trò."
+          ]
+        },
+        {
+          "id": "memory-conflict",
+          "type": "workedExample",
+          "text": "Ví dụ trang 59–62. Bản nhớ cũ nói được hoàn toàn bộ phí, chính sách hiện hành có điều kiện.",
+          "steps": [
+            "Tra chính sách hiện hành để quyết định điều khoản. Tra hệ thống đơn để xác minh trạng thái thực tế.",
+            "Sửa hoặc xóa bản nhớ cũ theo chính sách lưu. Chỉ giữ phần thực sự cần, có nguồn và hạn.",
+            "Khi nén lịch sử, giữ mục tiêu, dữ kiện đã xác minh, quyết định và việc dở. Đọc lại tóm tắt thử xem có tiếp tục được không."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "integrated-agent-eval",
+      "title": "Ghép bốn thành phần và đo từng bước",
+      "sourcePages": [
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70
+      ],
+      "termIds": [
+        "trace",
+        "context-engineering",
+        "evaluation"
+      ],
+      "blocks": [
+        {
+          "id": "integrated-run",
+          "type": "flow",
+          "text": "Trang 64 có tám hộp đọc theo từng hàng từ trái sang phải, hàng trên trước, hàng dưới sau.",
+          "steps": [
+            "Nhận câu hỏi R-204 → nạp chỉ dẫn → đọc bộ nhớ liên quan → chọn skill.",
+            "Tra trạng thái qua MCP → tìm nguồn đủ quyền, xếp lại và đóng gói → trả căn cứ và việc còn thiếu → ghi trạng thái và nhật ký.",
+            "Nếu thiếu dữ liệu chi phí, nêu giới hạn và yêu cầu kiểm thêm. Theo dõi thời gian, ID, nguồn và kết quả từng bước."
+          ]
+        },
+        {
+          "id": "integrated-lab",
+          "type": "paragraph",
+          "text": "Trang 67–68 yêu cầu một thiết kế có RAG, MCP, skill và memory. Lab dùng ít nhất 20 câu, ví dụ 15 dev và 5 test. Thử một thay đổi trên dev, dùng bộ test sau khi chốt và lưu riêng kết quả truy xuất, sau pack và câu trả lời."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "day": 6,
+  "questions": [
+    {
+      "id": "d06-trace-cascade",
+      "prompt": "Trợ lý của một phòng gym trả lời: “Gói tháng giá 400.000 đồng” và có dẫn nguồn. Giá đúng hiện nay là 550.000 đồng. Kho tài liệu có bốn tệp: một bảng giá mới ghi 550.000 đồng và ba bản chụp bảng giá cũ ghi 400.000 đồng. Không tệp nào có ngày hiệu lực. Nhật ký hệ thống ghi mọi bước đều OK.\n\n1. Giả sử bốn tệp có cùng khả năng được chọn và chỉ chọn một tệp. Tính xác suất lấy phải giá cũ.\n2. Lỗi bắt đầu ở tầng nào? Vì sao nhật ký vẫn ghi OK?\n3. Một bạn đề xuất thay mô hình mạnh hơn. Vì sao cách này chưa chữa được lỗi?\n4. Nêu cách chặn lỗi trước khi tài liệu đến được trợ lý.",
+      "sampleAnswer": "1. Ba trong bốn tệp ghi giá cũ nên xác suất là 3 ÷ 4 = 75%.\n2. Lỗi bắt đầu từ lúc nạp dữ liệu: các tệp được đưa vào ngang hàng mà không có ngày hiệu lực hay phiên bản. Nhật ký ghi OK vì nó chỉ báo từng bước đã chạy xong, không kiểm nội dung còn hiệu lực hay không.\n3. Mô hình mạnh hơn vẫn nhận cùng tài liệu cũ và không có dữ kiện để biết bản nào đang áp dụng.\n4. Khi nạp, bắt buộc có mã tài liệu, phiên bản và ngày hiệu lực. Tệp thiếu thì chặn lại. Chỉ đưa bản hiện hành sang tầng mà trợ lý đọc.",
+      "keyPoints": [
+        "Xác suất lấy phải giá cũ là 75%",
+        "Lỗi bắt đầu từ khâu nạp dữ liệu hoặc dữ liệu nguồn vì thiếu phiên bản hay ngày hiệu lực",
+        "Nhật ký OK chỉ cho biết bước đã chạy xong, không cho biết nội dung đúng",
+        "Đổi mô hình không giúp được vì mô hình vẫn nhận tài liệu cũ và thiếu thông tin hiệu lực",
+        "Nêu cách chặn trước khi phục vụ, như bắt buộc ngày hiệu lực hoặc chỉ cho bản hiện hành đi qua"
+      ],
+      "sectionIds": [
+        "data-cascade"
+      ],
+      "sourcePages": [
+        2,
+        13,
+        14,
+        16
+      ]
+    },
+    {
+      "id": "d06-version-lookup",
+      "prompt": "Chính sách bảo hành có mã BH-LAP và hai phiên bản:\n- v1: bảo hành 12 tháng, hiệu lực từ 01/01/2024 đến hết 31/03/2025.\n- v2: bảo hành 24 tháng, hiệu lực từ 01/04/2025.\nThời hạn bảo hành áp dụng theo ngày mua.\n\n1. Chạy lệnh nạp cả hai phiên bản ba lần. Bảng có bao nhiêu dòng nếu dùng append? Bao nhiêu nếu merge theo khóa (mã tài liệu, phiên bản)?\n2. Một khách mua ngày 15/03/2025, một khách mua ngày 10/04/2025. Mỗi khách được bảo hành bao lâu?\n3. Năm 2026 có người tải lại đúng tệp v1, nội dung từng byte giữ nguyên, chỉ đổi tên thành “bao-hanh-moi-nhat.pdf”. Mã băm SHA-256 có đổi không? Có nên coi đây là phiên bản mới nhất không? Vì sao?",
+      "sampleAnswer": "1. Append: 2 × 3 = 6 dòng. Merge: 2 dòng, vì lần nạp sau cập nhật đúng dòng có cùng khóa.\n2. Mua 15/03/2025 thuộc v1: 12 tháng. Mua 10/04/2025 thuộc v2: 24 tháng.\n3. Mã băm không đổi vì mã này tính từ nội dung byte, không tính tên tệp. Không phải phiên bản mới nhất. Tên tệp và ngày tải lên không quyết định hiệu lực. Nội dung vẫn là v1, đã hết hiệu lực từ sau 31/03/2025.",
+      "keyPoints": [
+        "Append cho 6 dòng",
+        "Merge theo khóa cho 2 dòng",
+        "Khách mua 15/03/2025 được 12 tháng và khách mua 10/04/2025 được 24 tháng",
+        "Mã băm không đổi vì nội dung byte giữ nguyên",
+        "Không coi là bản mới nhất vì tên tệp hoặc ngày tải lên không quyết định hiệu lực"
+      ],
+      "sectionIds": [
+        "data-identity-pipeline"
+      ],
+      "sourcePages": [
+        18,
+        19,
+        23
+      ]
+    },
+    {
+      "id": "d06-parser-recall",
+      "prompt": "Nhóm bạn có danh sách 8 dữ kiện đã được người duyệt từ một bộ hợp đồng: 4 dữ kiện nằm ở bản scan, 4 ở bản Word. So hai cách đọc tài liệu:\n- Cách A: lấy đúng 4 dữ kiện Word và 0 dữ kiện scan.\n- Cách B: lấy đúng 3 dữ kiện Word và 4 dữ kiện scan.\nCả hai chạy xong và không báo lỗi.\n\n1. Tính recall chung của mỗi cách.\n2. Recall theo từng loại tài liệu cho thấy điều gì mà recall chung chưa nói rõ? Nêu một nguyên nhân có thể khiến cách A lấy được 0 dữ kiện từ bản scan.\n3. Chữ “tiền” xuất hiện trong cả hai chuỗi và nhìn giống hệt nhau, nhưng máy so sánh lại báo khác nhau. Nêu nguyên nhân có thể và cách xử lý trước khi so.",
+      "sampleAnswer": "1. Cách A: 4 ÷ 8 = 50%. Cách B: 7 ÷ 8 = 87,5%.\n2. Cách A đọc Word đủ 4/4 nhưng hỏng hoàn toàn với scan 0/4. Cách B đọc scan đủ nhưng sót 1 dữ kiện Word. Vì vậy có thể chọn cách đọc theo từng loại tài liệu. Cách A lấy được 0 vì bản scan là ảnh, không có lớp chữ, cần nhận dạng ký tự quang học (OCR).\n3. Hai chuỗi có thể dùng dạng Unicode khác nhau: một bên là chữ có dấu dựng sẵn (NFC), bên kia tách chữ và dấu (NFD). Chuẩn hóa cả hai về NFC rồi mới so.",
+      "keyPoints": [
+        "Recall của cách A là 50%",
+        "Recall của cách B là 87,5%",
+        "Nhận ra mỗi cách mạnh yếu khác nhau theo loại, như A hỏng hoàn toàn ở bản scan",
+        "Giải thích bản scan là ảnh không có lớp chữ hoặc cần OCR",
+        "Nguyên nhân là hai dạng Unicode khác nhau, xử lý bằng cách chuẩn hóa về cùng dạng như NFC"
+      ],
+      "sectionIds": [
+        "extraction-quality"
+      ],
+      "sourcePages": [
+        34,
+        78
+      ]
+    },
+    {
+      "id": "d06-quality-gate",
+      "prompt": "Hợp đồng dữ liệu cho bảng học phí quy định:\n- Nghiêm trọng (critical), chặn cả lô: thiếu ngày hiệu lực, hoặc một mã có số bản hiện hành khác 1.\n- Cảnh báo (warning), cho qua kèm báo cáo: bản gần trùng đã được đánh dấu.\n\nBa lô dữ liệu:\nLô 1: mã HP-01 có hai bản cùng ghi là hiện hành. Mọi trường đều đúng kiểu, học phí là số dương.\nLô 2: mọi mã có đúng một bản hiện hành, có một bản gần trùng đã đánh dấu.\nLô 3: một bản ghi bỏ trống ngày hiệu lực.\n\n1. Mỗi lô đi theo nhánh nào? Vì sao?\n2. Một bạn nói lô 1 hợp lệ vì “đúng kiểu hết”. Lô 1 vi phạm chiều chất lượng nào?\n3. Người ta cài sẵn 12 lỗi nghiêm trọng để thử, bộ kiểm bắt được 9. Tính tỷ lệ bắt được và số lỗi lọt. Có thể kết luận bộ kiểm đã đủ an toàn chưa?",
+      "sampleAnswer": "1. Lô 1 bị chặn vì HP-01 có hai bản hiện hành. Lô 2 được cho qua kèm báo cáo vì chỉ có cảnh báo gần trùng. Lô 3 bị chặn vì thiếu ngày hiệu lực.\n2. Lô 1 vi phạm tính nhất quán (consistency). Đúng kiểu chỉ nói lên tính hợp lệ (validity), không cho biết hai bản ghi có mâu thuẫn nhau.\n3. 9 ÷ 12 = 75%, còn 3 lỗi lọt. Chưa đủ, vì mỗi lỗi nghiêm trọng lọt qua có thể làm trợ lý trả lời sai. Cần xem ba lỗi này thuộc kiểm nào rồi bổ sung.",
+      "keyPoints": [
+        "Lô 1 bị chặn vì một mã có hai bản hiện hành",
+        "Lô 2 được cho qua kèm báo cáo vì chỉ có cảnh báo",
+        "Lô 3 bị chặn vì thiếu ngày hiệu lực",
+        "Lô 1 vi phạm tính nhất quán dù đúng kiểu",
+        "Bắt được 75%, lọt 3 lỗi, nên chưa thể coi là đủ an toàn"
+      ],
+      "sectionIds": [
+        "data-contract-gate"
+      ],
+      "sourcePages": [
+        38,
+        39,
+        41
+      ]
+    },
+    {
+      "id": "d06-rrf-version",
+      "prompt": "Câu hỏi: “Nghỉ phép năm được mấy ngày?”. Công thức RRF: mỗi lần một tài liệu xuất hiện với hạng r thì cộng 1 ÷ (60 + r).\nTìm theo từ khóa: hạng 1 CU-2023, hạng 2 MOI-2026.\nTìm theo vector: hạng 1 CU-2023, hạng 2 MOI-2026.\nCU-2023 đã hết hiệu lực. MOI-2026 đang áp dụng.\n\n1. Tính điểm RRF của hai tài liệu, làm tròn 4 chữ số thập phân. Tài liệu nào đứng đầu?\n2. Vì sao tài liệu đứng đầu vẫn có thể cho câu trả lời sai?\n3. Nên lọc phiên bản trước hay sau khi xếp hạng? Sau khi lọc đúng cách và đánh hạng lại, MOI-2026 được bao nhiêu điểm?\n4. Với hai câu hỏi sau, chọn cách tìm phù hợp: (a) “Đơn nghỉ phép mã NP-18 đã duyệt chưa?” (b) “Tôi muốn nghỉ để chăm con ốm thì theo quy định nào?”. Giải thích.",
+      "sampleAnswer": "1. CU-2023: 1/61 + 1/61 ≈ 0,0328. MOI-2026: 1/62 + 1/62 ≈ 0,0323. CU-2023 đứng đầu.\n2. RRF chỉ dùng thứ hạng liên quan, không biết tài liệu còn hiệu lực hay không. Bản cũ giống câu hỏi vẫn được điểm cao.\n3. Lọc trước khi xếp hạng để bản cũ không chiếm chỗ. Khi đó MOI-2026 lên hạng 1 ở cả hai danh sách, điểm là 1/61 + 1/61 ≈ 0,0328.\n4. (a) Tra bảng dữ liệu theo mã, vì cần trạng thái chính xác của một bản ghi. (b) Tìm theo nghĩa bằng vector hoặc tìm kết hợp, vì cách hỏi có thể khác chữ trong quy định.",
+      "keyPoints": [
+        "Điểm CU-2023 khoảng 0,0328 và MOI-2026 khoảng 0,0323, CU-2023 đứng đầu",
+        "Giải thích RRF chỉ dùng thứ hạng, không xét hiệu lực hoặc phiên bản",
+        "Lọc phiên bản trước khi xếp hạng",
+        "Sau khi lọc, MOI-2026 được khoảng 0,0328",
+        "Câu (a) tra bảng theo mã, câu (b) tìm theo nghĩa hoặc tìm kết hợp, có giải thích"
+      ],
+      "sectionIds": [
+        "storage-and-ranking"
+      ],
+      "sourcePages": [
+        47,
+        51,
+        57
+      ]
+    },
+    {
+      "id": "d06-lineage-privacy",
+      "prompt": "Trợ lý nhân sự trả lời: “Phụ cấp ăn trưa là 35.000 đồng mỗi ngày.” Một nhân viên nghi ngờ con số này.\n\n1. Sắp xếp các mục sau thành đường truy vết từ câu trả lời về tới nguồn: điều khoản PC-2.1 trong tài liệu, tệp gốc kèm mã băm, câu trả lời, đoạn văn bản (chunk) được dùng, bản ghi tài liệu kèm phiên bản và ngày hiệu lực.\n2. Mã băm của tệp gốc khớp với mã đã lưu. Điều này xác nhận được gì và chưa xác nhận được gì?\n3. Trước khi đưa email khiếu nại vào kho, một bạn chỉ xóa tên người gửi. Email còn câu: “Tôi là bảo vệ ca đêm duy nhất ở kho Long Biên.” Vì sao vẫn có thể lộ danh tính? Nên xử lý thế nào?\n4. Trợ lý chỉ cần trả lời về chính sách. Nên cấp cho nó quyền gì?",
+      "sampleAnswer": "1. Câu trả lời → đoạn văn bản được dùng → bản ghi tài liệu kèm phiên bản, ngày hiệu lực → điều khoản PC-2.1 → tệp gốc kèm mã băm.\n2. Xác nhận tệp đang giữ giống từng byte với tệp đã lưu. Chưa xác nhận điều khoản ghi đúng 35.000 đồng, còn hiệu lực hay áp dụng cho người này. Phải mở điều khoản ra đối chiếu.\n3. Chức danh, ca làm và địa điểm ghép lại chỉ ra đúng một người. Nên bỏ hoặc viết chung những chi tiết không cần, ví dụ “một nhân viên kho”, và giới hạn người được đọc.\n4. Chỉ quyền đọc phần chính sách hiện hành. Không có quyền ghi, không đọc hồ sơ cá nhân hay dữ liệu thô.",
+      "keyPoints": [
+        "Đường truy vết đi từ câu trả lời qua đoạn văn bản, bản ghi có phiên bản, điều khoản và kết thúc ở tệp gốc",
+        "Mã băm khớp chỉ xác nhận tệp không thay đổi so với bản đã lưu",
+        "Nêu còn phải kiểm nội dung điều khoản hoặc hiệu lực",
+        "Giải thích chức danh, ca làm và địa điểm kết hợp vẫn chỉ ra một người, kèm cách cắt bớt hoặc khái quát",
+        "Cấp quyền tối thiểu, chỉ đọc chính sách cần dùng"
+      ],
+      "sectionIds": [
+        "lineage-governance"
+      ],
+      "sourcePages": [
+        63,
+        68
+      ]
+    },
+    {
+      "id": "d06-kappa",
+      "prompt": "Hai người độc lập gán nhãn “đạt” hoặc “không đạt” cho cùng 40 câu trả lời:\n- Cả hai cùng ghi đạt: 20 câu.\n- A ghi đạt, B ghi không đạt: 5 câu.\n- A ghi không đạt, B ghi đạt: 5 câu.\n- Cả hai cùng ghi không đạt: 10 câu.\n\nCông thức: κ = (p_o − p_e) ÷ (1 − p_e). p_o là tỷ lệ đồng ý quan sát được. p_e là tỷ lệ đồng ý kỳ vọng do ngẫu nhiên, tính từ tỷ lệ ghi đạt và không đạt của mỗi người.\n\n1. Tính p_o, p_e và κ. Làm tròn κ hai chữ số thập phân.\n2. Vì sao báo cáo “đồng ý 75%” chưa đủ?\n3. Phần lớn bất đồng là các câu đúng nội dung nhưng thiếu nguồn. Nên làm gì trước khi gán nhãn tiếp?",
+      "sampleAnswer": "1. p_o = (20 + 10) ÷ 40 = 0,75. A ghi đạt 25 và không đạt 15. B cũng ghi đạt 25 và không đạt 15. p_e = (25 × 25 + 15 × 15) ÷ 40² = 850 ÷ 1.600 = 0,53125. κ = (0,75 − 0,53125) ÷ (1 − 0,53125) ≈ 0,47.\n2. Vì hai người có thể trùng nhãn do ngẫu nhiên. Ở đây riêng phần ngẫu nhiên đã khoảng 53%. κ trừ phần đó ra. Nên báo κ kèm bảng đếm và số mẫu.\n3. Bổ sung hướng dẫn gán nhãn: quy định rõ câu đúng nhưng thiếu nguồn là đạt hay không đạt. Sau đó hai người gán lại độc lập rồi tính lại κ.",
+      "keyPoints": [
+        "p_o là 0,75",
+        "p_e khoảng 0,53",
+        "κ khoảng 0,47",
+        "Giải thích tỷ lệ đồng ý có phần do ngẫu nhiên nên cần κ",
+        "Làm rõ hướng dẫn cho trường hợp thiếu nguồn rồi gán lại hoặc đo lại"
+      ],
+      "sectionIds": [
+        "gold-set-kappa"
+      ],
+      "sourcePages": [
+        71,
+        72,
+        75
+      ]
+    }
+  ]
+}

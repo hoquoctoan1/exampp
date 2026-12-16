@@ -1,0 +1,19 @@
+{
+  "1": ["Token", "Transformer", "Cửa sổ ngữ cảnh"],
+  "2": ["Kim cương kép", "Quy trình", "Người kiểm soát"],
+  "3": ["ReAct", "Tác nhân AI", "Gọi công cụ"],
+  "4": ["System prompt", "Few-shot", "JSON Schema"],
+  "5": ["Sự bất định", "Precision, recall", "Cách dự phòng"],
+  "6": ["Nạp dữ liệu", "Embedding", "Tìm kiếm lai"],
+  "7": ["RAG", "Chia đoạn", "MCP"],
+  "8": ["Luồng điều khiển", "Mức tự chủ", "Checkpoint"],
+  "9": ["Bộ giám sát", "MCP và A2A", "Bản ghi thực thi"],
+  "10": ["Gate 1", "Pilot", "Điều kiện dừng"],
+  "11": ["Rào chắn", "Prompt injection", "Người duyệt"],
+  "12": ["Container", "Rate limit", "Rollback"],
+  "13": ["Chi phí mỗi việc", "pass@k", "Nhóm đối chứng"],
+  "14": ["Faithfulness", "LLM chấm điểm", "Bộ mẫu chuẩn"],
+  "15": ["Retrospective", "Bằng chứng", "Khoảng trống"],
+  "16": ["Reflexion", "Harness", "Tìm kiếm LATS"],
+  "17": ["Bộ nhớ ngắn hạn", "Bộ nhớ dài hạn", "Nén ngữ cảnh"]
+}

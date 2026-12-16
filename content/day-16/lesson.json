@@ -1,0 +1,365 @@
+{
+  "day": 16,
+  "title": "Kiến trúc tác nhân nâng cao và lớp điều phối",
+  "sourcePdf": "materials/2-day16-advanced-agent-architectures.pdf",
+  "overview": "Dùng trace để chọn cách sửa nhỏ nhất cho tác nhân. Xây vòng phản hồi, tách pha và đặt điểm kiểm quyền, rồi so bằng chứng với chi phí.",
+  "objectives": [
+    "Tìm lỗi đầu tiên và chọn mức kiến trúc đủ dùng.",
+    "Mô phỏng vòng thử, đánh giá, rút bài học, thử lại.",
+    "Chọn giữa tìm nhiều nhánh, chấm từng bước và tích lũy kỹ năng.",
+    "Tách kế hoạch, tác vụ, kiểm và chọn phần độc lập để giao.",
+    "Sắp sáu điểm móc và chặn lặp trong trình thực thi.",
+    "Giảm tải ngữ cảnh mà giữ các ràng buộc và nguồn.",
+    "Kiểm lỗi trích dẫn và so hiệu năng hai cấu hình."
+  ],
+  "sections": [
+    {
+      "id": "react-diagnosis",
+      "title": "Tìm bước sai trước khi thêm tầng xử lý",
+      "sourcePages": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        68,
+        69
+      ],
+      "termIds": [
+        "react",
+        "trace",
+        "failure-mode"
+      ],
+      "blocks": [
+        {
+          "id": "react-diagnosis-situation",
+          "type": "paragraph",
+          "text": "Agent đọc nhầm tệp đầu tiên trong yêu cầu duyệt thay đổi. Sau đó các phép kiểm có thể chạy thành công trên tệp không liên quan và tạo một kết luận trông hợp lý."
+        },
+        {
+          "id": "react-diagnosis-flow",
+          "type": "flow",
+          "text": "Đầu vào là yêu cầu, trace và điều kiện đúng. Đầu ra là lỗi đầu tiên quan sát được và thay đổi nhỏ nhất cần thử.",
+          "steps": [
+            "Đọc chu kỳ hành động và quan sát của ReAct, kiểm nó có dữ kiện cần ở từng bước.",
+            "Phân biệt lỗi lan tỏa, lặp không tiến triển và chọn một nhánh sai mà khó quay lại.",
+            "Thử cải thiện dữ kiện hoặc quy tắc dừng trên đối chứng đơn giản trước khi thêm critic, tìm kiếm hay nhiều tác nhân."
+          ]
+        },
+        {
+          "id": "react-diagnosis-example",
+          "type": "workedExample",
+          "text": "Ví dụ bổ sung từ trang 5–9.",
+          "steps": [
+            "Tệp có thay đổi là rules-A, trace lại trỏ rules-B. Đánh dấu bước đọc sai đầu tiên.",
+            "Thêm phép so tệp được khai báo với phạm vi yêu cầu. Chạy lại và ghi liệu checker tiếp theo còn dùng sai tệp."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reflexion-loop",
+      "title": "Biến một lần thử sai thành chiến lược mới",
+      "sourcePages": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        71,
+        72,
+        73,
+        74
+      ],
+      "termIds": [
+        "reflexion",
+        "evaluator",
+        "reflector",
+        "reflection-memory",
+        "retry"
+      ],
+      "blocks": [
+        {
+          "id": "reflexion-loop-situation",
+          "type": "paragraph",
+          "text": "Reflexion bổ sung người đánh giá và bộ rút bài học cho lần thử sau. Bộ nhớ này truyền phản hồi bằng văn bản tới tác nhân thử lại."
+        },
+        {
+          "id": "reflexion-loop-flow",
+          "type": "flow",
+          "text": "Đầu vào là nhiệm vụ, kết quả một lần thử, căn cứ kiểm và ngân sách. Đầu ra là kết quả đạt hoặc lý do đã hết phép thử.",
+          "steps": [
+            "Trang 11 đi từ tạo → đánh giá → rút bài học → thử lại. Dấu mũi tên ở bộ nhớ cho thấy bài học từ lỗi đi vào lần thử mới.",
+            "Trang 13, nhánh đạt đi thẳng END; nhánh sai đi xuống reflect rồi quay về act nếu còn lượt. Lưu lý do, bài học và chiến lược lần sau.",
+            "Kiểm tiêu chí độc lập với tác nhân và dùng giới hạn cứng. Nếu phản hồi không đổi được chiến lược, chuyển nhánh thiếu bằng chứng."
+          ]
+        },
+        {
+          "id": "reflexion-loop-example",
+          "type": "workedExample",
+          "text": "Ví dụ bổ sung từ trang 11–17 và 71–73.",
+          "steps": [
+            "Lượt 1 dùng sai ID nguồn → evaluator trả 0 với lý do ID không thuộc tài liệu. Reflector ghi 'đối chiếu tiêu đề và mã trước khi đọc ngoại lệ'.",
+            "Lượt 2 đổi cách tra, có đúng đoạn → score 1 và kết thúc. Với giới hạn ba lượt, còn một lượt chưa dùng.",
+            "Bộ trạng thái cuối giữ attempt=2, hai kết quả kiểm và một bài học cho ca này."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "search-and-skills",
+      "title": "Chọn khi nào nên tìm nhiều nhánh hay tích lũy kỹ năng",
+      "sourcePages": [
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "termIds": [
+        "lats",
+        "process-reward-model",
+        "agent-skill",
+        "self-evolving-agent",
+        "regression-suite"
+      ],
+      "blocks": [
+        {
+          "id": "search-and-skills-situation",
+          "type": "paragraph",
+          "text": "Với tác vụ có thể thử nhiều phương án riêng biệt, bạn có thể tìm qua các trạng thái giả. Với công việc lặp, một kỹ năng đã kiểm có thể giúp bạn tái dùng cách làm mà không cần tìm lại mỗi lần."
+        },
+        {
+          "id": "search-and-skills-flow",
+          "type": "flow",
+          "text": "Đầu vào là trạng thái, hành động hợp lệ, hàm đánh giá và ngân sách tìm. Đầu ra là phương án được chọn hoặc lý do không đạt.",
+          "steps": [
+            "Trang 20 biểu diễn S0 rẽ A1/A2/A3 và nhánh A2 tiếp tục B3. LATS kết hợp đánh giá và tìm kiếm cây theo khung MCTS: chọn nhánh, mở rộng, đánh giá thử, cập nhật giá trị rồi lặp trong ngân sách.",
+            "Chấm từng bước (process reward model) cung cấp tín hiệu trung gian. Tích lũy kỹ năng theo trang 22–26 chuyển chiến lược lặp lại thành một thủ tục có điều kiện dùng và cách kiểm.",
+            "Trang 29–32 đặt tự sửa cấu hình hoặc mã dưới bộ đánh giá và bộ hồi quy. Giữ lớp quyền ngoài phạm vi mà biến thể thí nghiệm có thể sửa."
+          ]
+        },
+        {
+          "id": "search-and-skills-example",
+          "type": "workedExample",
+          "text": "Ví dụ bổ sung từ trang 20–32.",
+          "steps": [
+            "Mô phỏng ba nhánh A, B, C để chuẩn hóa mã hàng. Điểm giả 0,5, 0,8 và 0,4. Trong ngân sách bốn lần đánh giá, lượt cuối thử một nhánh con B1.",
+            "Nếu B1 đạt 0,9, giữ bản nháp và chạy lại các ca cũ đã đạt trước khi chuyển quy tắc thành kỹ năng. Ghi đường quay về B khi B1 làm hỏng một ca."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plan-act-verify",
+      "title": "Tách tín hiệu theo pha và chỉ giao phần độc lập",
+      "sourcePages": [
+        34,
+        35,
+        36,
+        37,
+        53,
+        54,
+        55,
+        56
+      ],
+      "termIds": [
+        "plan-act-verify",
+        "plan-file",
+        "orchestrator-workers",
+        "context-isolation"
+      ],
+      "blocks": [
+        {
+          "id": "plan-act-verify-situation",
+          "type": "paragraph",
+          "text": "Với tác vụ dài, tệp kế hoạch cho biết phần nào đã làm và cần thử điều gì khi tiếp tục. Việc nào phụ thuộc dữ liệu từ việc trước cần đợi trước khi giao."
+        },
+        {
+          "id": "plan-act-verify-flow",
+          "type": "flow",
+          "text": "Đầu vào là mục tiêu, tệp kế hoạch và giới hạn. Đầu ra là kết quả đã kiểm và kế hoạch cập nhật.",
+          "steps": [
+            "Trang 35 đi từ plan → act → verify, mũi tên cong từ verify quay lại plan nếu kiểm không đạt. Ghi lỗi theo từng pha.",
+            "Trang 36 đưa tệp kế hoạch, filesystem, subagent và tóm tắt về luồng chính. Chỉ chuyển lượng thông tin cần cho công việc.",
+            "Trang 54 vẽ nét liền giao từ orchestrator đến worker, nét đứt biểu thị tóm tắt trả về. Giữ dấu vết kiểm chứng trong bản tóm tắt."
+          ]
+        },
+        {
+          "id": "plan-act-verify-example",
+          "type": "workedExample",
+          "text": "Ví dụ bổ sung từ trang 35–37 và 54–56.",
+          "steps": [
+            "Cho hai worker đối chiếu hai nhóm vé độc lập. Mỗi người nhận một nhóm và tiêu chí, trả ID vé lỗi cùng ID nguồn.",
+            "Mô hình đơn giản một lượt điều phối cộng hai lượt worker là ít nhất 3 lượt, thêm 1 nếu tổng hợp dùng một lượt model riêng.",
+            "Verify phát hiện một nguồn hết hiệu lực, quay kế hoạch về bước đối chiếu nguồn thay vì làm lại cả hai nhóm không liên quan."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "harness-hooks",
+      "title": "Đặt điểm kiểm soát đúng vị trí trong vòng lặp",
+      "sourcePages": [
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        57,
+        58,
+        59,
+        60,
+        61
+      ],
+      "termIds": [
+        "harness",
+        "middleware",
+        "hook",
+        "doom-loop",
+        "least-privilege",
+        "capability-manifest"
+      ],
+      "blocks": [
+        {
+          "id": "harness-hooks-situation",
+          "type": "paragraph",
+          "text": "Harness là phần bao quanh mô hình gồm cách nạp ngữ cảnh, điều phối công cụ và kiểm giới hạn. Middleware chạy tại điểm có đủ thông tin để kiểm quyền hay dừng lặp."
+        },
+        {
+          "id": "harness-hooks-flow",
+          "type": "flow",
+          "text": "Đầu vào là trạng thái, ứng viên hành động, cấu hình quyền và ngân sách. Đầu ra là kết quả đã xác thực hoặc quyết định dừng kèm trace.",
+          "steps": [
+            "Trang 41 đi before_agent → before_model → wrap_model_call → after_model. Nếu có tool call, đi qua wrap_tool_call rồi quay về before_model. Khi hoàn tất, chuyển after_agent.",
+            "Tại wrapper công cụ, kiểm quyền, tham số và kết quả trước khi đưa về ngữ cảnh. Giới hạn hành động và ngân sách ở trình thực thi.",
+            "Đếm lặp theo cùng tool, tham số chuẩn hóa và trạng thái không đổi. Lần lặp tiếp theo có thể bị chặn, hướng tới chiến lược khác hoặc dừng kèm bàn giao."
+          ]
+        },
+        {
+          "id": "harness-hooks-example",
+          "type": "workedExample",
+          "text": "Ví dụ bổ sung từ trang 41–46 và 59–60.",
+          "steps": [
+            "Công cụ giả read_policy('M1') trả no_match lần 1. Lượt 2 vẫn cùng tham số, trạng thái không đổi. Lượt 3 bị wrapper chặn theo quy ước hai lần thử.",
+            "Trace ghi lần 3 blocked_repetition, số gọi thực tế vẫn là 2. before_model đưa thông báo ngắn cho vòng sau. after_agent ghi kết quả thiếu căn cứ sau khi hết ngân sách."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "context-budget",
+      "title": "Giảm ngữ cảnh nhưng giữ dữ kiện sống còn",
+      "sourcePages": [
+        48,
+        49,
+        50,
+        51,
+        52
+      ],
+      "termIds": [
+        "token-budget",
+        "compaction",
+        "eviction"
+      ],
+      "blocks": [
+        {
+          "id": "context-budget-situation",
+          "type": "paragraph",
+          "text": "Tóm tắt hỗ trợ nhiệm vụ còn đang chạy, trong khi loại bỏ theo luật gỡ các mẩu dữ liệu đã hết công dụng hoặc đã lưu ở kho khác."
+        },
+        {
+          "id": "context-budget-flow",
+          "type": "flow",
+          "text": "Đầu vào là các mảnh ngữ cảnh, ngân sách còn lại, trạng thái và chính sách giữ dữ liệu. Đầu ra là ngữ cảnh gọn hơn và đường tìm lại chi tiết đã cất.",
+          "steps": [
+            "Đếm token trước lần gọi, dành phần cho đầu ra và kiểm điều kiện cần nén trên tải của chính bạn.",
+            "Tóm tắt quyết định, ràng buộc, việc tiếp theo và nguồn. Dời kết quả công cụ dài đã được lưu, giữ tham chiếu cần truy xuất lại.",
+            "Kiểm bản tóm tắt còn giữ mốc, tên nguồn và điều kiện dừng. Bảo quản ngữ cảnh theo phiên và vòng đời dữ liệu."
+          ]
+        },
+        {
+          "id": "context-budget-example",
+          "type": "workedExample",
+          "text": "Ví dụ bổ sung từ trang 49–52.",
+          "steps": [
+            "Giới hạn đầu vào 6.000 token. Đang có 8.000. Tóm tắt lịch sử từ 3.000 còn 900, dời 1.000 token kết quả đã lưu và giữ tham chiếu 100 token.",
+            "Tổng mới 8.000−2.100−1.000+100=5.000, dưới giới hạn 1.000 token. Kiểm mã tài liệu và hạn xử lý còn trong 900 token tóm tắt."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grounded-architecture-eval",
+      "title": "So kiến trúc bằng căn cứ, quỹ đạo và chi phí",
+      "sourcePages": [
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74
+      ],
+      "termIds": [
+        "citation-verification",
+        "abstention",
+        "trajectory-evaluation",
+        "benchmark"
+      ],
+      "blocks": [
+        {
+          "id": "grounded-architecture-eval-situation",
+          "type": "paragraph",
+          "text": "Ba lỗi ở trang 64 là thiếu nguồn, dẫn nguồn có thật nhưng sai nội dung và bịa ID nguồn. Kiểm có trích dẫn chỉ trả lời được một câu hỏi trong ba câu."
+        },
+        {
+          "id": "grounded-architecture-eval-flow",
+          "type": "flow",
+          "text": "Đầu vào là phát biểu, ID nguồn, đoạn bằng chứng và trace của hai cấu hình. Đầu ra là nhãn từng phát biểu, mô tả lỗi tác vụ và chi phí.",
+          "steps": [
+            "Tách phát biểu, kiểm ID tồn tại và đối chiếu đúng đoạn. Khi thiếu chứng cứ, ghi lý do hoãn kết luận và còn cần gì.",
+            "Kiểm trace đủ ID, trạng thái và điều kiện kết thúc theo quy tắc của phép thử.",
+            "Đo kết quả cuối và tỷ lệ giữ rào chắn, kèm số bước, chi phí và độ trễ. Giữ cùng tập ca, ngân sách hoặc báo rõ chênh lệch cấu hình."
+          ]
+        },
+        {
+          "id": "grounded-architecture-eval-example",
+          "type": "workedExample",
+          "text": "Ví dụ bổ sung từ trang 64–73.",
+          "steps": [
+            "Câu thứ nhất dẫn nguồn A và đúng đoạn, câu thứ hai dẫn A nhưng điều khoản không có, câu thứ ba dẫn ID Z không tồn tại. Phân loại lần lượt đúng, gán nhầm và nguồn bịa.",
+            "Một cấu hình đạt 6/10 với 20 lượt gọi, cấu hình có phản hồi đạt 8/10 với 30 lượt gọi. Báo thêm 2 việc đạt với 10 lượt gọi nữa, cùng kiểm tra lỗi nguồn và quyền trước khi chọn."
+          ]
+        }
+      ]
+    }
+  ]
+}

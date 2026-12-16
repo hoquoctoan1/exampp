@@ -1,0 +1,185 @@
+{
+  "day": 1,
+  "questions": [
+    {
+      "id": "d01-tool-flow",
+      "prompt": "Một nhà xe có chatbot đặt vé. Khách hỏi: “Chuyến 7 giờ sáng mai còn ghế không?”. Hệ thống chạy bốn bước:\nA. Ứng dụng đưa câu hỏi vào ngữ cảnh của mô hình ngôn ngữ lớn (LLM).\nB. LLM đề xuất gọi công cụ tra ghế cho chuyến 7 giờ.\nC. Ứng dụng gọi công cụ, công cụ đọc hệ thống bán vé và trả về “còn 3 ghế”.\nD. LLM viết câu trả lời cho khách.\n\nHãy trả lời:\n1. Bước nào thật sự đọc số ghế từ hệ thống bán vé?\n2. Giữa bước C và bước D, kết quả “còn 3 ghế” phải được đưa đi đâu, để làm gì?\n3. Giả sử bỏ bước B và C mà LLM vẫn trả lời “còn 5 ghế”. Giải thích vì sao không nên tin con số này.",
+      "sampleAnswer": "1. Bước C. Ở bước này công cụ truy cập hệ thống bán vé. Bước A, B và D chỉ chuyển hoặc sinh văn bản.\n2. Ứng dụng đưa kết quả “còn 3 ghế” trở lại ngữ cảnh của LLM, để LLM dựa vào đó mà viết câu trả lời.\n3. Không có bước nào đọc hệ thống bán vé, nên LLM không có dữ liệu thật về số ghế. “Còn 5 ghế” chỉ là văn bản nghe hợp lý do mô hình sinh ra, không có căn cứ.",
+      "keyPoints": [
+        "Chỉ ra bước C là bước đọc số ghế từ hệ thống bán vé",
+        "Kết quả công cụ được đưa trở lại ngữ cảnh của LLM để LLM dựa vào đó viết câu trả lời",
+        "Khi bỏ B và C, LLM không có dữ liệu thật về số ghế nên con số 5 do mô hình tự sinh, không có căn cứ"
+      ],
+      "sectionIds": [
+        "ai-landscape"
+      ],
+      "sourcePages": [
+        7,
+        10,
+        12
+      ]
+    },
+    {
+      "id": "d01-tokenize",
+      "prompt": "Một bộ tách token giả định có từ vựng sau. Dấu cách ở đầu mảnh là một phần của mảnh.\n“Đơn” = 4, “ hàng” = 17, “ 12” = 30, “3” = 8, “?” = 2.\n\nCho câu “Đơn hàng 123?”.\n1. Tách câu thành các mảnh có trong từ vựng, rồi viết dãy mã token (token ID) theo đúng thứ tự.\n2. Một bạn nói: “Câu có ba cụm cách nhau bởi dấu cách nên có ba token”. Chỉ ra số token đúng và giải thích vì sao cách đếm đó sai.",
+      "sampleAnswer": "1. Các mảnh là “Đơn”, “ hàng”, “ 12”, “3”, “?”. Dãy mã là [4, 17, 30, 8, 2].\n2. Câu có 5 token. Token là mảnh có trong từ vựng của bộ tách, không phải là từ. Ở đây “123?” bị tách thành ba mảnh “ 12”, “3” và “?”, nên số token lớn hơn số cụm.",
+      "keyPoints": [
+        "Dãy mã đúng là [4, 17, 30, 8, 2]",
+        "Nêu đúng số token là 5",
+        "Giải thích token là mảnh theo từ vựng của bộ tách nên không trùng với từ, ví dụ “123?” bị tách thành nhiều mảnh"
+      ],
+      "sectionIds": [
+        "tokenization"
+      ],
+      "sourcePages": [
+        37,
+        42,
+        43
+      ]
+    },
+    {
+      "id": "d01-position",
+      "prompt": "Token “đơn” xuất hiện hai lần trong một câu, ở vị trí 1 và vị trí 4. Vector biểu diễn (embedding) của token này là E = [0,5; 0,3]. Vector vị trí giả định là P₁ = [0,2; 0,1] và P₄ = [−0,1; 0,4]. Vector đưa vào Transformer là X = E + P.\n\n1. Tính X₁ và X₄.\n2. Giữa E và P, vector nào giữ nguyên, vector nào thay đổi ở hai vị trí? Giải thích việc cộng P giúp mô hình biết thêm điều gì.",
+      "sampleAnswer": "1. X₁ = [0,5 + 0,2; 0,3 + 0,1] = [0,7; 0,4]. X₄ = [0,5 − 0,1; 0,3 + 0,4] = [0,4; 0,7].\n2. E giữ nguyên vì cùng một token được tra cùng một hàng trong bảng. P thay đổi theo vị trí. Nhờ cộng P, hai lần xuất hiện có hai vector X khác nhau, nên mô hình phân biệt được token đứng ở đâu trong câu.",
+      "keyPoints": [
+        "X₁ = [0,7; 0,4]",
+        "X₄ = [0,4; 0,7]",
+        "E giữ nguyên vì cùng token, còn P thay đổi theo vị trí",
+        "Cộng P giúp mô hình phân biệt vị trí hoặc thứ tự của token trong câu"
+      ],
+      "sectionIds": [
+        "transformer-input"
+      ],
+      "sourcePages": [
+        19,
+        20
+      ]
+    },
+    {
+      "id": "d01-attention-row",
+      "prompt": "Chuỗi có hai token [Mèo], [ngủ]. Ta tính self-attention một đầu cho token “ngủ”, không dùng mặt nạ. Số chiều khóa là 2.\nTruy vấn của “ngủ”: Q = [2, 0].\nKhóa: K của “Mèo” = [1, 1], K của “ngủ” = [0, 1].\nGiá trị: V của “Mèo” = [10, 0], V của “ngủ” = [0, 5].\nCho sẵn: √2 ≈ 1,414; e^1,414 ≈ 4,11; e^0 = 1.\n\n1. Tính hai điểm thô Q·K, theo thứ tự “Mèo”, “ngủ”.\n2. Chia điểm cho √2 rồi dùng softmax để tính hàng trọng số. Làm tròn hai chữ số thập phân.\n3. Tính vector đầu ra của “ngủ”.\n4. Trọng số lớn nhất thuộc về token nào, và điều đó ảnh hưởng thế nào đến vector đầu ra?",
+      "sampleAnswer": "1. Với “Mèo”: 2×1 + 0×1 = 2. Với “ngủ”: 2×0 + 0×1 = 0. Điểm thô là [2; 0].\n2. Sau khi chia: [1,414; 0]. Lấy hàm mũ: [4,11; 1], tổng 5,11. Trọng số là [4,11/5,11; 1/5,11] ≈ [0,80; 0,20].\n3. Đầu ra ≈ 0,80×[10; 0] + 0,20×[0; 5] = [8,0; 1,0]. Không làm tròn giữa chừng thì được khoảng [8,04; 0,98].\n4. Trọng số 0,80 thuộc về “Mèo”. Vì vậy vector đầu ra của “ngủ” lấy phần lớn từ V của “Mèo”.",
+      "keyPoints": [
+        "Điểm thô là [2; 0]",
+        "Hàng trọng số xấp xỉ [0,80; 0,20]",
+        "Vector đầu ra xấp xỉ [8,0; 1,0] (chấp nhận [8,04; 0,98])",
+        "Trọng số lớn nhất thuộc về “Mèo”, nên V của “Mèo” đóng góp nhiều nhất vào đầu ra của “ngủ”"
+      ],
+      "sectionIds": [
+        "self-attention"
+      ],
+      "sourcePages": [
+        22,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34
+      ]
+    },
+    {
+      "id": "d01-causal-mask",
+      "prompt": "Một mô hình học sinh chữ từ trái sang phải trên chuỗi [Khách], [hỏi], [giá], [vé]. Hàng điểm của “hỏi” trước softmax, theo đúng thứ tự bốn token, là [1, 1, 3, 2]. Mô hình dùng mặt nạ nhân quả (causal mask).\n\n1. Viết hàng điểm của “hỏi” sau khi áp mặt nạ.\n2. Tính hàng trọng số sau softmax.\n3. “giá” có điểm cao nhất nhưng không được dùng. Giải thích vì sao phải chặn nó khi huấn luyện.",
+      "sampleAnswer": "1. “hỏi” được nhìn “Khách” và chính nó. Hai cột phía sau bị cộng −∞, nên hàng điểm là [1, 1, −∞, −∞].\n2. Hai điểm còn lại bằng nhau, e^1 / (e^1 + e^1) = 0,5. Hàng trọng số là [0,5; 0,5; 0; 0].\n3. “giá” đứng sau “hỏi”. Tại vị trí “hỏi”, mô hình đang học đoán token kế tiếp, chính là “giá”. Nếu nhìn thấy “giá” thì mô hình đã biết trước đáp án, trong khi lúc sinh chữ thật token đó chưa có.",
+      "keyPoints": [
+        "Hàng điểm sau mặt nạ là [1, 1, −∞, −∞]",
+        "Hàng trọng số là [0,5; 0,5; 0; 0]",
+        "Giải thích “giá” nằm ở vị trí tương lai, cho nhìn thấy là lộ token mà mô hình đang phải học dự đoán"
+      ],
+      "sectionIds": [
+        "causal-multi-head"
+      ],
+      "sourcePages": [
+        35
+      ]
+    },
+    {
+      "id": "d01-two-rounds",
+      "prompt": "Một mô hình giả định đang sinh chữ từ ngữ cảnh “Trời hôm nay”. Ở mỗi vòng, nó chọn token có xác suất cao nhất.\nVòng 1: “ nắng” 0,6 và “ mưa” 0,4.\nVòng 2 nếu trước đó là “ nắng”: “ đẹp” 0,7 và “ gắt” 0,3.\nVòng 2 nếu trước đó là “ mưa”: “ to” 0,8 và “ nhỏ” 0,2.\n\n1. Viết ngữ cảnh đưa vào vòng 2.\n2. Viết câu thu được sau hai vòng.\n3. Một bạn nói: “Sinh xong hai vòng, mô hình đã học thêm câu này nên trọng số thay đổi”. Nhận xét đó đúng hay sai? Giải thích.",
+      "sampleAnswer": "1. Vòng 1 chọn “ nắng” vì 0,6 > 0,4. Ngữ cảnh đưa vào vòng 2 là “Trời hôm nay nắng”.\n2. Vòng 2 dùng nhánh “ nắng” và chọn “ đẹp” vì 0,7 > 0,3. Câu thu được là “Trời hôm nay nắng đẹp”. Xác suất 0,8 của “ to” thuộc nhánh khác nên không dùng.\n3. Sai. Khi sinh chữ, mô hình dùng trọng số có sẵn để tính xác suất, rồi nối token mới vào ngữ cảnh. Trọng số chỉ được cập nhật trong quá trình huấn luyện.",
+      "keyPoints": [
+        "Ngữ cảnh đưa vào vòng 2 là “Trời hôm nay nắng”",
+        "Câu sau hai vòng là “Trời hôm nay nắng đẹp”",
+        "Kết luận nhận xét sai, vì sinh chữ chỉ nối token vào ngữ cảnh còn trọng số chỉ được cập nhật khi huấn luyện"
+      ],
+      "sectionIds": [
+        "generation-training"
+      ],
+      "sourcePages": [
+        38,
+        39
+      ]
+    },
+    {
+      "id": "d01-cost",
+      "prompt": "Một chatbot phục vụ 2.000 lượt mỗi ngày. Mỗi lượt dùng trung bình 600 token đầu vào và 150 token đầu ra. Đơn giá giả định là 2 USD cho 1 triệu token đầu vào và 10 USD cho 1 triệu token đầu ra.\n\n1. Tính chi phí đầu vào, chi phí đầu ra và tổng chi phí mỗi ngày.\n2. Tính chi phí một tháng 30 ngày.\n3. Nhóm chỉ chọn được một cách tiết kiệm. Cách A giảm đầu vào còn 300 token mỗi lượt. Cách B giảm đầu ra còn 100 token mỗi lượt. Cách nào tiết kiệm nhiều hơn mỗi ngày, và hơn bao nhiêu?",
+      "sampleAnswer": "1. Đầu vào: 2.000 × 600 = 1.200.000 token, tốn 1,2 × 2 = 2,40 USD. Đầu ra: 2.000 × 150 = 300.000 token, tốn 0,3 × 10 = 3,00 USD. Tổng là 5,40 USD mỗi ngày.\n2. 5,40 × 30 = 162 USD mỗi tháng.\n3. Cách A bớt 2.000 × 300 = 600.000 token đầu vào, tiết kiệm 0,6 × 2 = 1,20 USD mỗi ngày. Cách B bớt 2.000 × 50 = 100.000 token đầu ra, tiết kiệm 0,1 × 10 = 1,00 USD mỗi ngày. Cách A tiết kiệm nhiều hơn 0,20 USD mỗi ngày.",
+      "keyPoints": [
+        "Chi phí đầu vào là 2,40 USD mỗi ngày",
+        "Chi phí đầu ra là 3,00 USD mỗi ngày",
+        "Tổng là 5,40 USD mỗi ngày và 162 USD mỗi tháng",
+        "Cách A tiết kiệm 1,20 USD, cách B tiết kiệm 1,00 USD, nên cách A hơn 0,20 USD mỗi ngày"
+      ],
+      "sectionIds": [
+        "token-economy"
+      ],
+      "sourcePages": [
+        45,
+        51
+      ]
+    },
+    {
+      "id": "d01-read-response",
+      "prompt": "Ứng dụng của bạn gọi API theo cấu trúc OpenAI trong bài và nhận phản hồi giả lập:\nchoices[0].message.content = “Đơn 456 dự kiến giao vào”\nchoices[0].finish_reason = “length”\nusage.prompt_tokens = 120\nusage.completion_tokens = 30\n\nYêu cầu gửi đi có max_tokens = 30.\n1. Lấy trường nào để hiện câu trả lời cho khách?\n2. Câu trả lời bị cụt. Chỉ ra dấu hiệu trong phản hồi cho biết nguyên nhân, rồi nêu một thay đổi trong yêu cầu để khắc phục.\n3. Để tính tiền lượt gọi này, cần lấy hai số nào và mỗi số nhân với đơn giá nào?",
+      "sampleAnswer": "1. Lấy choices[0].message.content.\n2. choices[0].finish_reason là “length”, nghĩa là mô hình dừng vì chạm giới hạn độ dài. Số token đầu ra là 30, đúng bằng max_tokens. Có thể tăng max_tokens rồi gọi lại. Yêu cầu mô hình trả lời ngắn hơn cũng hợp lý.\n3. Lấy usage.prompt_tokens = 120 nhân với đơn giá đầu vào, và usage.completion_tokens = 30 nhân với đơn giá đầu ra, rồi cộng hai phần.",
+      "keyPoints": [
+        "Lấy choices[0].message.content để hiện câu trả lời",
+        "finish_reason là “length” cho biết câu bị cắt do chạm giới hạn độ dài đầu ra",
+        "Nêu cách sửa hợp lý trong yêu cầu, như tăng max_tokens hoặc yêu cầu trả lời ngắn hơn",
+        "Nhân 120 token đầu vào với đơn giá đầu vào và 30 token đầu ra với đơn giá đầu ra"
+      ],
+      "sectionIds": [
+        "api-call"
+      ],
+      "sourcePages": [
+        56,
+        61
+      ]
+    },
+    {
+      "id": "d01-history",
+      "prompt": "Chatbot giao hàng có cuộc trò chuyện sau.\nLượt 1, khách hỏi: “Đơn 456 đang ở đâu?”. Bot trả lời: “Đơn 456 đang ở kho Đà Nẵng.”\nLượt 2, khách hỏi: “Bao giờ tới?”. Bot trả lời: “Bạn đang hỏi đơn nào?”\n\nKiểm tra mã nguồn, bạn thấy ở lượt 2 ứng dụng chỉ gửi một tin: người dùng, “Bao giờ tới?”.\n1. Giải thích vì sao bot không biết khách hỏi đơn nào.\n2. Viết danh sách tin nhắn (messages) cần gửi ở lượt 2 theo đúng thứ tự. Ghi rõ vai trò user hoặc assistant và nội dung của từng tin.",
+      "sampleAnswer": "1. Mô hình chỉ dùng những gì có trong yêu cầu của lượt gọi đó, API trong ví dụ không tự nhớ lượt trước. Ở lượt 2, yêu cầu không có tin nào nhắc đến đơn 456.\n2. Cần gửi ba tin theo thứ tự:\nuser: “Đơn 456 đang ở đâu?”\nassistant: “Đơn 456 đang ở kho Đà Nẵng.”\nuser: “Bao giờ tới?”\nCó thể thêm tin system ở đầu. Danh sách này giúp mô hình biết khách hỏi đơn 456, còn thời gian giao thật vẫn phải tra từ hệ thống.",
+      "keyPoints": [
+        "Giải thích mô hình chỉ thấy các tin được gửi trong lượt gọi, không tự nhớ lượt trước",
+        "Danh sách có lại hai tin của lượt 1 với đúng vai trò: user hỏi về đơn 456 và assistant đã trả lời",
+        "Tin cuối cùng trong danh sách là user: “Bao giờ tới?” (xét riêng ý này, kể cả khi các tin trước còn thiếu)"
+      ],
+      "sectionIds": [
+        "api-call"
+      ],
+      "sourcePages": [
+        56,
+        62
+      ]
+    },
+    {
+      "id": "d01-stream-join",
+      "prompt": "Một chatbot nhận phản hồi truyền từng phần (streaming) gồm sáu gói dữ liệu (chunk) theo thứ tự: “Vé”, rỗng, “ của bạn”, “ đã”, rỗng, “ đặt”.\nChương trình hiện tại bỏ qua chunk rỗng, nhưng mỗi khi nhận một chunk có chữ, nó thêm ngay một tin assistant riêng vào lịch sử.\n\n1. Viết câu hoàn chỉnh mà khách nhìn thấy.\n2. Chương trình hiện tại đã thêm bao nhiêu tin assistant cho câu này? Đúng ra cần bao nhiêu tin?\n3. Mô tả cách sửa: làm gì khi nhận từng chunk, và làm gì khi luồng kết thúc?",
+      "sampleAnswer": "1. “Vé của bạn đã đặt”.\n2. Có 4 chunk có chữ nên chương trình thêm 4 tin. Đúng ra chỉ cần 1 tin chứa câu hoàn chỉnh.\n3. Khi nhận một chunk có chữ, in phần chữ ra màn hình và nối vào một bộ đệm, chưa ghi lịch sử. Chunk rỗng thì giữ nguyên bộ đệm. Khi luồng kết thúc, thêm đúng một tin assistant có nội dung là toàn bộ bộ đệm.",
+      "keyPoints": [
+        "Câu hoàn chỉnh là “Vé của bạn đã đặt”",
+        "Chương trình hiện tại thêm 4 tin, đúng ra chỉ cần 1 tin",
+        "Khi nhận chunk có chữ thì nối vào bộ đệm, chưa thêm tin vào lịch sử",
+        "Khi luồng kết thúc mới thêm một tin assistant chứa câu hoàn chỉnh"
+      ],
+      "sectionIds": [
+        "vibe-coding-lab"
+      ],
+      "sourcePages": [
+        64
+      ]
+    }
+  ]
+}

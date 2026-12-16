@@ -1,0 +1,190 @@
+{
+  "day": 16,
+  "questions": [
+    {
+      "id": "d16-first-wrong-step",
+      "prompt": "Yêu cầu: \"Kiểm hóa đơn tháng 5 của kho Bắc.\" Trace của agent:\n1. Mở tệp hoadon_thang5_kho_nam.csv\n2. Cộng tiền các dòng: 120 triệu\n3. So với sổ kho Bắc: 90 triệu\n4. Kết luận: \"Kho Bắc lệch 30 triệu, cần điều tra.\"\n\n1. Bước nào sai đầu tiên? Dấu hiệu nào trong trace cho thấy điều đó?\n2. Bước 2 cộng đúng số trong tệp. Vì sao kết luận vẫn sai?\n3. Một bạn đề nghị thêm hai agent phản biện. Nêu một thay đổi nhỏ hơn nên thử trước.\n4. Làm sao biết thay đổi đó có tác dụng?",
+      "sampleAnswer": "1. Bước 1. Yêu cầu nói kho Bắc nhưng tệp mở ra là kho Nam.\n2. Lỗi ở bước 1 lan xuống các bước sau. Phép cộng đúng trên dữ liệu không liên quan vẫn cho kết luận sai.\n3. Thêm phép kiểm: tên kho và tháng trong tệp phải khớp yêu cầu trước khi đọc tiếp. Không khớp thì tìm lại tệp.\n4. Chạy lại ca này và vài ca tương tự, so với bản cũ: đếm số lần mở sai tệp và số kết luận đúng.",
+      "keyPoints": [
+        "Chỉ ra bước 1 sai đầu tiên",
+        "Nêu dấu hiệu tệp kho Nam trong khi yêu cầu kho Bắc",
+        "Giải thích lỗi lan xuống các bước sau",
+        "Đề xuất kiểm tệp khớp yêu cầu hoặc thay đổi nhỏ tương đương trước khi thêm agent",
+        "Nêu cách đo bằng cách chạy lại và so với bản cũ"
+      ],
+      "sectionIds": [
+        "react-diagnosis"
+      ],
+      "sourcePages": [
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "d16-reflexion-trace",
+      "prompt": "Agent phải tìm số điện thoại bảo hành của máy giặt Q7. Tối đa 3 lượt.\n- Lượt 1: tìm \"bảo hành\", trả số của máy sấy. Bộ đánh giá chấm 0: \"số không thuộc mẫu Q7\".\n- Lượt 2: agent tìm kèm mã mẫu \"bảo hành Q7\", trả đúng số. Bộ đánh giá chấm 1.\n\n1. Viết bài học mà bộ rút bài học nên ghi sau lượt 1. Bài học phải giúp đổi cách làm.\n2. Sau lượt 2 thì làm gì tiếp? Ghi số lượt đã dùng và số lượt còn lại.\n3. Nếu bộ rút bài học chỉ ghi \"hãy cố gắng hơn\" thì lượt 2 dễ xảy ra điều gì?\n4. Một bạn nói: \"Sau hai lượt, mô hình đã được huấn luyện lại.\" Câu này sai ở đâu?\n5. Nếu cả 3 lượt đều sai thì kết thúc thế nào?",
+      "sampleAnswer": "1. \"Luôn tìm kèm mã mẫu và kiểm số điện thoại thuộc đúng mẫu đó trước khi trả lời.\"\n2. Kết thúc vì đã đạt. Đã dùng 2 lượt, còn 1 lượt không dùng.\n3. Dễ lặp lại cách tìm cũ và sai như cũ, vì bài học không đổi chiến lược.\n4. Trọng số mô hình không đổi. Bài học chỉ là chữ được đưa vào ngữ cảnh của lượt sau.\n5. Dừng vì hết lượt, báo chưa tìm được và lý do, hoặc chuyển người. Không đưa số chưa kiểm.",
+      "keyPoints": [
+        "Bài học nêu cách làm cụ thể như tìm kèm mã mẫu hoặc kiểm mẫu",
+        "Nêu kết thúc sau lượt 2 vì đã đạt",
+        "Đã dùng 2 lượt và còn 1 lượt",
+        "Nêu bài học chung chung khiến lượt sau dễ lặp lỗi cũ",
+        "Giải thích trọng số không đổi, chỉ thêm chữ vào ngữ cảnh",
+        "Hết 3 lượt thì dừng và báo chưa đạt hoặc chuyển người"
+      ],
+      "sectionIds": [
+        "reflexion-loop"
+      ],
+      "sourcePages": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "id": "d16-branch-or-skill",
+      "prompt": "Xét hai việc:\nA. Sắp xếp lại lịch thi cho 40 lớp trong một bản nháp. Có nhiều phương án, thử sai thì xóa nháp làm lại được.\nB. Mỗi tuần đổi 300 tên hàng về cùng một cách viết. Cách làm gần như giống nhau mọi tuần.\n\n1. Việc nào hợp với tìm nhiều nhánh, việc nào hợp với tích lũy kỹ năng? Vì sao?\n2. Với A, có 3 phương án đầu được chấm 0,4 – 0,7 – 0,6. Ngân sách là 5 lần chấm. Còn mấy lần? Nên mở rộng nhánh nào trước?\n3. Nhóm muốn dùng cách tìm nhiều nhánh cho việc gửi email thật cho phụ huynh. Vì sao không hợp?\n4. Với B, quy tắc mới sửa đúng một tên khó nhưng làm sai 2 ca cũ từng đạt. Có lưu thành kỹ năng không? Làm gì tiếp?",
+      "sampleAnswer": "1. A hợp tìm nhiều nhánh, vì có nhiều phương án và hoàn tác được. B hợp tích lũy kỹ năng, vì việc lặp lại với cách làm ổn định.\n2. Còn 5 − 3 = 2 lần. Mở rộng nhánh 0,7 trước vì điểm cao nhất.\n3. Email đã gửi không hoàn tác được, nên không thể thử nhiều nhánh rồi quay lại.\n4. Chưa lưu. Quay về quy tắc cũ, sửa quy tắc mới rồi chạy lại toàn bộ ca cũ; đạt hết mới lưu kèm điều kiện dùng.",
+      "keyPoints": [
+        "A hợp tìm nhiều nhánh vì có nhiều phương án hoặc hoàn tác được",
+        "B hợp tích lũy kỹ năng vì việc lặp lại",
+        "Còn 2 lần chấm",
+        "Mở rộng nhánh 0,7 trước",
+        "Giải thích email thật không hoàn tác được",
+        "Không lưu quy tắc khi còn làm sai ca cũ",
+        "Nêu chạy lại bộ ca cũ trước khi lưu"
+      ],
+      "sectionIds": [
+        "search-and-skills"
+      ],
+      "sourcePages": [
+        20,
+        21,
+        22,
+        26,
+        29,
+        32
+      ]
+    },
+    {
+      "id": "d16-plan-and-delegate",
+      "prompt": "Việc lớn: làm báo cáo so sánh giá của 3 siêu thị. Các việc nhỏ:\na. Lấy giá siêu thị M. b. Lấy giá siêu thị N. c. Lấy giá siêu thị P.\nd. Quy mọi giá về đồng/kg (cần kết quả a, b, c). e. Viết báo cáo (cần d).\n\n1. Những việc nào giao cho worker làm cùng lúc được? Việc nào phải đợi?\n2. Điều phối dùng 1 lượt để giao việc, mỗi worker 1 lượt, d và e mỗi việc 1 lượt. Tổng ít nhất bao nhiêu lượt?\n3. Worker lấy giá siêu thị N nên trả về những gì cho điều phối, thay vì toàn bộ quá trình làm?\n4. Bước xác minh thấy giá siêu thị N là giá năm ngoái. Nên quay lại đâu? Có phải làm lại M và P không?",
+      "sampleAnswer": "1. a, b, c độc lập nên giao cùng lúc. d đợi cả ba, e đợi d.\n2. 1 + 3 + 1 + 1 = 6 lượt.\n3. Bản tóm tắt ngắn: bảng giá, nguồn, ngày lấy và chỗ chưa chắc.\n4. Quay về kế hoạch ở việc b, lấy lại giá N, rồi chạy lại d và e. Không cần lấy lại M và P vì không bị ảnh hưởng.",
+      "keyPoints": [
+        "a, b, c làm cùng lúc được",
+        "d và e phải đợi kết quả trước",
+        "Tổng 6 lượt",
+        "Worker trả tóm tắt kèm nguồn hoặc ngày lấy",
+        "Quay lại việc lấy giá siêu thị N",
+        "Không cần làm lại việc lấy giá M và P"
+      ],
+      "sectionIds": [
+        "plan-act-verify"
+      ],
+      "sourcePages": [
+        35,
+        36,
+        54,
+        55,
+        56
+      ]
+    },
+    {
+      "id": "d16-place-hooks",
+      "prompt": "Một agent quản lý lịch phòng họp có vòng lặp: gọi mô hình, nếu mô hình muốn dùng công cụ thì chạy công cụ rồi quay lại mô hình. Sáu điểm móc: before_agent, before_model, wrap_model_call, after_model, wrap_tool_call, after_agent.\n\n1. Sắp xếp thứ tự các điểm móc trong một vòng có một lần gọi công cụ, rồi kết thúc ở vòng sau.\n2. Chọn điểm móc cho từng luật:\nA. Từ chối công cụ xoa_phong nếu người dùng không phải quản trị.\nB. Lịch sử quá dài thì tóm tắt trước khi gửi cho mô hình.\nC. Đầu ra mô hình sai định dạng thì yêu cầu sinh lại.\nD. Ghi kết quả và tổng chi phí khi phiên kết thúc.\n3. Một bạn chỉ ghi trong lời nhắc: \"Đừng gọi xoa_phong nếu không phải quản trị.\" Vì sao chưa đủ?",
+      "sampleAnswer": "1. before_agent → before_model → wrap_model_call → after_model → wrap_tool_call → before_model → wrap_model_call → after_model → after_agent.\n2. A: wrap_tool_call. B: before_model. C: after_model. D: after_agent.\n3. Lời nhắc chỉ là chỉ dẫn, mô hình vẫn có thể gọi sai hoặc bị lừa. Phải kiểm quyền ở nơi thực thi công cụ thì mới thật sự chặn.",
+      "keyPoints": [
+        "before_agent chạy đầu tiên và after_agent chạy cuối cùng",
+        "Thứ tự before_model, wrap_model_call, after_model rồi wrap_tool_call",
+        "Sau wrap_tool_call quay lại before_model",
+        "A ở wrap_tool_call",
+        "B ở before_model",
+        "C ở after_model",
+        "D ở after_agent",
+        "Giải thích lời nhắc không chặn được, phải kiểm quyền lúc thực thi"
+      ],
+      "sectionIds": [
+        "harness-hooks"
+      ],
+      "sourcePages": [
+        41,
+        42,
+        43,
+        44,
+        45
+      ]
+    },
+    {
+      "id": "d16-doom-loop",
+      "prompt": "Quy ước: cùng công cụ, cùng tham số đã chuẩn hóa và trạng thái không đổi thì được chạy tối đa 2 lần; lần tiếp theo bị chặn. Agent đề nghị lần lượt:\n1. tim_sach({\"ten\": \"Dế Mèn\"}) → không có\n2. tim_sach({\"ten\": \" dế mèn \"}) → không có\n3. tim_sach({\"ten\": \"Dế Mèn\"})\n4. tim_sach({\"tac_gia\": \"Tô Hoài\"})\nChuẩn hóa: bỏ khoảng trắng thừa, đổi về chữ thường.\n\n1. Đề nghị nào bị chặn? Đề nghị 2 có được tính là trùng với đề nghị 1 không?\n2. Công cụ thực sự chạy mấy lần sau cả bốn đề nghị?\n3. Vì sao đề nghị 4 được chạy?\n4. Khi bị chặn, agent nên nhận thông báo gì để không lặp tiếp? Viết một câu.",
+      "sampleAnswer": "1. Đề nghị 3 bị chặn. Đề nghị 2 trùng đề nghị 1, vì sau chuẩn hóa cả hai đều là \"dế mèn\".\n2. 3 lần: đề nghị 1, 2 và 4.\n3. Tham số khác, nên đó là một cách tìm mới.\n4. \"Đã tìm tên này 2 lần và không có kết quả. Hãy đổi cách tìm hoặc báo thiếu thông tin.\"",
+      "keyPoints": [
+        "Đề nghị 3 bị chặn",
+        "Đề nghị 2 trùng đề nghị 1 sau chuẩn hóa",
+        "Công cụ chạy 3 lần",
+        "Đề nghị 4 được chạy vì tham số khác",
+        "Thông báo nêu đã thử và yêu cầu đổi cách hoặc dừng"
+      ],
+      "sectionIds": [
+        "harness-hooks"
+      ],
+      "sourcePages": [
+        45,
+        46,
+        59,
+        60
+      ]
+    },
+    {
+      "id": "d16-compact-context",
+      "prompt": "Một agent lập kế hoạch du lịch có giới hạn 10.000 token đầu vào. Hiện có 13.500 token:\n- Lịch sử trò chuyện 5.000, định tóm tắt còn 1.200.\n- Kết quả tìm vé 3.000, đã lưu ra tệp, thay bằng tham chiếu 150 token.\n- Phần còn lại 5.500, giữ nguyên.\n\n1. Tính tổng sau khi nén và số token còn trống so với giới hạn.\n2. Bản tóm tắt viết: \"Khách muốn đi biển, đã xem vài chuyến bay.\" Trong lịch sử khách từng nói: \"Tối đa 8 triệu, con tôi dị ứng hải sản, phải về trước 20/7.\" Bản tóm tắt có lỗi gì? Viết lại.\n3. Vì sao cần giữ tham chiếu tới kết quả tìm vé thay vì xóa hẳn?\n4. Vì sao không nên đợi đầy 10.000 token mới nén?",
+      "sampleAnswer": "1. 13.500 − 5.000 + 1.200 − 3.000 + 150 = 6.850 token. Còn trống 3.150.\n2. Bản tóm tắt mất ba ràng buộc. Viết lại: \"Khách muốn đi biển, tối đa 8 triệu, phải về trước 20/7, có con dị ứng hải sản. Đã xem vé, kết quả lưu ở tệp tham chiếu. Việc tiếp theo: chọn chuyến bay.\"\n3. Để mở lại chi tiết như giờ bay khi cần, và biết thông tin lấy từ đâu.\n4. Ngữ cảnh quá dài đã làm chất lượng giảm trước khi đầy, và cần chừa chỗ để xử lý tiếp. Nén muộn không cứu được lượt đã hỏng.",
+      "keyPoints": [
+        "Tổng sau nén 6.850 token",
+        "Còn trống 3.150 token",
+        "Chỉ ra bản tóm tắt mất các ràng buộc của khách",
+        "Bản viết lại có đủ ngân sách 8 triệu, dị ứng hải sản và hạn về trước 20/7",
+        "Nêu tham chiếu giúp lấy lại chi tiết hoặc nguồn",
+        "Nêu nén muộn thì chất lượng đã giảm hoặc không còn chỗ"
+      ],
+      "sectionIds": [
+        "context-budget"
+      ],
+      "sourcePages": [
+        49,
+        50,
+        51,
+        52
+      ]
+    },
+    {
+      "id": "d16-citation-compare",
+      "prompt": "Nguồn duy nhất có trong kho: S1 \"Phòng gym mở 6 giờ–22 giờ.\" Agent trả lời bốn câu:\na. \"Phòng gym mở lúc 6 giờ [S1].\"\nb. \"Có huấn luyện viên riêng miễn phí [S1].\"\nc. \"Hồ bơi nước ấm [S9].\"\nd. \"Bãi xe rất rộng.\"\n\n1. Gắn nhãn từng câu: đúng nguồn, gán nhầm nguồn, bịa nguồn, thiếu nguồn.\n2. Một phép kiểm chỉ hỏi \"có ghi nguồn không?\" sẽ bắt được câu nào và bỏ sót câu nào?\n3. Cấu hình X đạt 12/20 ca với 40 lượt gọi. Cấu hình Y đạt 15/20 ca với 70 lượt gọi. Tính số lượt gọi trên mỗi ca đạt của từng cấu hình và số lượt gọi thêm cho mỗi ca đạt thêm.\n4. Chọn Y có chắc chắn tốt hơn không? Nêu hai điều cần xem thêm.",
+      "sampleAnswer": "1. a đúng nguồn. b gán nhầm nguồn, vì S1 có thật nhưng không nói điều này. c bịa nguồn, vì S9 không tồn tại. d thiếu nguồn.\n2. Chỉ bắt được d. Bỏ sót b và c, vì cả hai đều có ghi nguồn.\n3. X: 40/12 ≈ 3,33 lượt. Y: 70/15 ≈ 4,67 lượt. Thêm 3 ca đạt với 30 lượt, tức 10 lượt cho mỗi ca đạt thêm.\n4. Chưa chắc. Cần xem lỗi trích dẫn, việc giữ rào chắn và quyền, độ trễ, và hai cấu hình có chạy cùng tập ca không.",
+      "keyPoints": [
+        "a đúng nguồn",
+        "b gán nhầm nguồn",
+        "c bịa nguồn",
+        "d thiếu nguồn",
+        "Phép kiểm có ghi nguồn chỉ bắt được d",
+        "X khoảng 3,33 lượt và Y khoảng 4,67 lượt mỗi ca đạt",
+        "10 lượt gọi cho mỗi ca đạt thêm",
+        "Nêu ít nhất hai điều cần xem thêm, như lỗi nguồn, rào chắn, độ trễ, cùng tập ca"
+      ],
+      "sectionIds": [
+        "grounded-architecture-eval"
+      ],
+      "sourcePages": [
+        64,
+        65,
+        66,
+        69,
+        70
+      ]
+    }
+  ]
+}

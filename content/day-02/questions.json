@@ -1,0 +1,176 @@
+{
+  "day": 2,
+  "questions": [
+    {
+      "id": "d02-find-problem",
+      "prompt": "Giám đốc một phòng khám yêu cầu: “Làm cho tôi một chatbot AI”. Bạn ngồi quan sát quầy lễ tân trong một buổi sáng và ghi lại:\n- Lễ tân nhận 40 cuộc gọi. Trong đó 18 cuộc chỉ hỏi đi khám cần mang giấy tờ gì.\n- Mỗi cuộc hỏi giấy tờ mất khoảng 3 phút.\n- Khi lễ tân nghe máy, bệnh nhân đang đứng ở quầy phải chờ.\n\nHãy trả lời:\n1. Vì sao “làm một chatbot AI” chưa phải là một phát biểu vấn đề?\n2. Viết lại vấn đề trong một hoặc hai câu. Nêu ai bị ảnh hưởng, kẹt ở bước nào và hậu quả là gì. Không nhắc đến giải pháp.\n3. Nêu một dữ liệu cần thu thêm trước khi chọn giải pháp và giải thích vì sao cần nó.",
+      "sampleAnswer": "1. Chatbot là một giải pháp. Câu yêu cầu chưa cho biết ai đang gặp khó, ở bước nào và thiệt hại ra sao.\n2. Ví dụ: “Trong giờ khám buổi sáng, lễ tân phải trả lời nhiều cuộc gọi lặp lại về giấy tờ cần mang, 18 cuộc mất khoảng 54 phút, khiến bệnh nhân đang đứng ở quầy phải chờ.”\n3. Ví dụ: số cuộc gọi hỏi giấy tờ trong nhiều ngày khác nhau, vì một buổi sáng chưa đủ để biết đây là chuyện thường xuyên. Cũng có thể đo thời gian chờ của bệnh nhân tại quầy, vì hiện mới biết họ phải chờ mà chưa biết chờ bao lâu.",
+      "keyPoints": [
+        "Giải thích chatbot là giải pháp được yêu cầu, chưa nói rõ ai gặp khó khăn gì",
+        "Phát biểu vấn đề nêu được người bị ảnh hưởng (lễ tân hoặc bệnh nhân tại quầy) và bước bị kẹt là trả lời cuộc gọi hỏi giấy tờ",
+        "Phát biểu vấn đề nêu hậu quả như mất thời gian hoặc bệnh nhân phải chờ, và không nhắc đến giải pháp",
+        "Nêu một dữ liệu hợp lý cần thu thêm kèm lý do, ví dụ số cuộc gọi trong nhiều ngày hoặc thời gian chờ thực tế"
+      ],
+      "sectionIds": [
+        "problem-discovery"
+      ],
+      "sourcePages": [
+        8,
+        12,
+        18,
+        19,
+        20
+      ]
+    },
+    {
+      "id": "d02-metrics",
+      "prompt": "Một kho hàng có 4 nhân viên. Mỗi người lập một phiếu nhập kho mỗi ngày, gồm bốn bước: nhận giấy tờ 5 phút, nhập liệu 20 phút, đối chiếu 10 phút, gửi phiếu 5 phút.\n\n1. Bước nào là nút thắt (bottleneck)? Một phiếu mất tổng cộng bao nhiêu phút, và cả kho mất bao nhiêu phút công mỗi ngày?\n2. Sau khi dùng công cụ mới, bước nhập liệu chỉ còn 8 phút nhưng tổng thời gian một phiếu vẫn là 40 phút. Trong hai số “thời gian nhập liệu” và “tổng thời gian một phiếu”, số nào là chỉ số đầu vào (input metric), số nào là chỉ số đầu ra (output metric)?\n3. Công cụ đã đạt mục đích rút ngắn việc lập phiếu chưa? Cần kiểm tra điều gì tiếp theo?",
+      "sampleAnswer": "1. Nút thắt là nhập liệu, 20 phút, vì đây là bước lâu nhất. Một phiếu mất 5 + 20 + 10 + 5 = 40 phút. Cả kho mất 40 × 4 = 160 phút công mỗi ngày.\n2. Thời gian nhập liệu là chỉ số đầu vào, vì đó là phần đội tác động trực tiếp để kéo kết quả. Tổng thời gian một phiếu là chỉ số đầu ra, vì đó là kết quả cuối cần cải thiện.\n3. Chưa. Nhập liệu giảm 12 phút nhưng tổng không đổi, nên các bước còn lại đã tăng thêm 12 phút. Cần đo lại từng bước, ví dụ xem bước đối chiếu có lâu hơn vì phải sửa lỗi do công cụ nhập sai hay không.",
+      "keyPoints": [
+        "Nút thắt là bước nhập liệu (20 phút)",
+        "Một phiếu mất 40 phút và cả kho mất 160 phút công mỗi ngày",
+        "Thời gian nhập liệu là chỉ số đầu vào, tổng thời gian một phiếu là chỉ số đầu ra",
+        "Kết luận công cụ chưa đạt mục đích vì tổng thời gian không giảm, và cần kiểm tra thời gian tăng thêm ở các bước khác, ví dụ đối chiếu hoặc sửa lỗi"
+      ],
+      "sectionIds": [
+        "problem-card-metrics"
+      ],
+      "sourcePages": [
+        22,
+        23,
+        25,
+        26
+      ]
+    },
+    {
+      "id": "d02-need-ai",
+      "prompt": "Một tiệm sửa máy tính nhận yêu cầu qua biểu mẫu trên web. Trong 100 phiếu gần nhất:\n- Nhóm A có 60 phiếu bỏ trống ô “Mã máy”, nên nhân viên phải gọi lại để hỏi.\n- Nhóm B có 40 phiếu điền đủ các ô, nhưng phần mô tả viết tự do rất mơ hồ, như “máy chạy lạ lắm”. Nhân viên phải nghĩ xem nên hỏi thêm điều gì.\n\nMột bạn đề xuất dùng AI cho cả hai nhóm.\n1. Nhóm nào xử lý được mà không cần AI? Nêu cách làm cụ thể.\n2. Nhóm nào có lý do để thử AI? AI nên làm việc gì ở đó, và vì sao quy tắc cố định khó làm tốt?\n3. Bạn đó chạy thử 5 phiếu thấy kết quả tốt và muốn mở cho toàn bộ khách ngay. Nêu hai việc còn phải làm trước khi vận hành thật.",
+      "sampleAnswer": "1. Nhóm A. Đặt ô “Mã máy” là bắt buộc và nhắc người dùng điền trước khi gửi. Đây là quy tắc kiểm tra ô trống, đơn giản và rẻ hơn AI.\n2. Nhóm B. AI có thể đọc mô tả và gợi ý câu hỏi làm rõ, ví dụ máy có báo lỗi gì, xảy ra khi nào. Người dùng diễn đạt theo rất nhiều cách nên khó viết sẵn quy tắc cho mọi câu.\n3. Năm phiếu chưa đủ làm bằng chứng. Chọn hai việc như: so với cách làm hiện tại trên cùng một tập phiếu, chuẩn bị bộ ca kiểm thử có cả trường hợp biên, có người duyệt và phân công người chịu trách nhiệm, có phương án dự phòng hoặc quay lui khi AI sai.",
+      "keyPoints": [
+        "Nhóm A không cần AI, dùng ô bắt buộc hoặc quy tắc kiểm tra ô trống",
+        "Nhóm B có lý do thử AI, với việc cụ thể như gợi ý câu hỏi làm rõ từ mô tả",
+        "Giải thích mô tả tự do có nhiều cách diễn đạt nên khó viết đủ quy tắc cố định",
+        "Nêu được hai việc hợp lý trước khi vận hành, như đối chứng với cách làm hiện tại, bộ kiểm thử có ca biên, người duyệt hoặc chịu trách nhiệm, phương án dự phòng hoặc quay lui, giám sát"
+      ],
+      "sectionIds": [
+        "ai-fit-system"
+      ],
+      "sourcePages": [
+        29,
+        32,
+        34
+      ]
+    },
+    {
+      "id": "d02-decision-tree",
+      "prompt": "Cây quyết định trong bài hỏi lần lượt:\n(1) Việc có đủ nhiều và lặp lại thường xuyên không? Không → làm thủ công trước.\n(2) Logic có rõ và đầu vào có ổn định không? Có → Rule.\n(3) Có cần nhiều bước, nhiều công cụ và trạng thái thay đổi không? Không → một tính năng LLM có người duyệt. Có → Agent kèm kiểm soát.\n\nĐi theo cây cho ba việc sau. Với mỗi việc, ghi câu trả lời Có hoặc Không ở từng câu hỏi đã đi qua và kết quả cuối.\nA. Mỗi ngày có 500 đơn hàng. Đơn từ 2 triệu đồng trở lên được miễn phí giao hàng.\nB. Mỗi ngày có 200 góp ý viết tự do. Cần tóm tắt từng góp ý thành một câu, nhân viên đọc lại trước khi lưu. Không cần tra cứu thêm gì.\nC. Mỗi năm hai lần, công ty viết thư cảm ơn gửi 3 đối tác.\n\nCuối cùng, một bạn nói: “Việc B có gọi LLM nên nó là Agent”. Giải thích vì sao câu này sai.",
+      "sampleAnswer": "A: (1) Có, (2) Có → Rule. Chỉ cần so giá trị đơn với 2 triệu đồng.\nB: (1) Có, (2) Không vì góp ý viết tự do, (3) Không vì chỉ có một bước tóm tắt → tính năng LLM có người duyệt.\nC: (1) Không, vì mỗi năm chỉ vài lá thư → làm thủ công.\nGọi LLM chưa đủ để thành Agent. Agent tự chọn bước hoặc công cụ tiếp theo dựa trên kết quả vừa nhận. Ở việc B, luồng đã cố định: nhận góp ý, tóm tắt, nhân viên duyệt. LLM không quyết định bước tiếp theo.",
+      "keyPoints": [
+        "Việc A đi qua (1) Có, (2) Có và ra Rule",
+        "Việc B đi qua (1) Có, (2) Không, (3) Không và ra tính năng LLM có người duyệt",
+        "Việc C dừng ở (1) Không và làm thủ công",
+        "Giải thích Agent phải tự quyết định bước hoặc công cụ tiếp theo, còn việc B chỉ gọi LLM trong luồng cố định"
+      ],
+      "sectionIds": [
+        "rule-workflow-agent"
+      ],
+      "sourcePages": [
+        41,
+        44,
+        48,
+        49
+      ]
+    },
+    {
+      "id": "d02-gate",
+      "prompt": "Một cửa hàng xử lý yêu cầu đổi hàng bằng chuỗi lời nhắc (prompt chaining) có chốt kiểm tra (gate):\nBước 1: LLM rút ra “mã đơn” và “lý do đổi” từ tin nhắn.\nChốt: có đủ cả hai mục thì Pass, thiếu bất kỳ mục nào thì Fail.\nNhánh Pass: Bước 2 tra chính sách theo lý do đổi, Bước 3 soạn bản nháp trả lời cho nhân viên duyệt.\nNhánh Fail: gửi tin yêu cầu khách bổ sung mục còn thiếu rồi dừng.\n\nTin X: “Đơn 881, áo bị rách, cho mình đổi nhé.”\nTin Y: “Mình muốn đổi đơn 902.”\n\n1. Với mỗi tin, ghi kết quả của Bước 1, kết quả của chốt và các bước chạy sau đó.\n2. Nếu bỏ chốt đi, tin Y có thể gây ra vấn đề gì ở Bước 2 và Bước 3?",
+      "sampleAnswer": "1. Tin X: mã đơn 881, lý do áo bị rách. Chốt Pass. Chạy Bước 2 tra chính sách cho hàng bị rách, rồi Bước 3 soạn bản nháp để nhân viên duyệt.\nTin Y: mã đơn 902, lý do còn trống. Chốt Fail. Gửi tin hỏi khách lý do đổi rồi dừng. Bước 2 và Bước 3 không chạy.\n2. Bước 2 không có lý do đổi nên có thể tra sai chính sách, hoặc mô hình tự đoán ra một lý do. Bước 3 sẽ soạn bản nháp dựa trên thông tin sai đó, lỗi bị truyền sang bước sau.",
+      "keyPoints": [
+        "Tin X rút ra mã đơn 881 và lý do áo bị rách, chốt cho Pass, rồi chạy Bước 2 và Bước 3",
+        "Tin Y có mã đơn 902 nhưng thiếu lý do đổi, nên chốt cho Fail",
+        "Với tin Y, hệ thống yêu cầu khách bổ sung lý do và dừng, không chạy Bước 2 và Bước 3",
+        "Nếu bỏ chốt, bước sau thiếu lý do nên có thể tra sai hoặc tự đoán, dẫn đến bản nháp sai"
+      ],
+      "sectionIds": [
+        "workflow-patterns"
+      ],
+      "sourcePages": [
+        46
+      ]
+    },
+    {
+      "id": "d02-pick-pattern",
+      "prompt": "Có ba mẫu luồng:\n- Phân luồng (routing)\n- Chạy song song (parallelization)\n- Đánh giá–tối ưu (evaluator-optimizer)\n\nChọn mẫu phù hợp cho từng nhu cầu, mỗi mẫu dùng một lần. Với mỗi nhu cầu, giải thích ngắn dữ liệu đi qua luồng như thế nào.\nA. Mỗi tin nhắn của khách thuộc đúng một loại: hỏi giá, báo hỏng hoặc hoàn tiền. Mỗi loại có cách xử lý riêng.\nB. Với mỗi bài đăng, cần vừa kiểm tra từ ngữ vi phạm vừa kiểm tra lỗi chính tả. Hai việc không phụ thuộc nhau. Cuối cùng cần một báo cáo chung.\nC. Bản dịch phải đạt ba tiêu chí cho trước. Nếu chưa đạt thì phải sửa theo góp ý rồi kiểm lại.",
+      "sampleAnswer": "A: phân luồng. Bộ định tuyến xác định loại tin, rồi chỉ chuyển tin vào một nhánh xử lý phù hợp.\nB: chạy song song. Bài đăng được đưa vào hai việc kiểm tra cùng lúc. Bộ tổng hợp ghép hai kết quả thành một báo cáo.\nC: đánh giá–tối ưu. Bộ sinh tạo bản dịch, bộ đánh giá đối chiếu ba tiêu chí. Chưa đạt thì trả về kèm góp ý để sửa, đạt thì đưa ra kết quả. Nên giới hạn số vòng để luồng không lặp mãi.",
+      "keyPoints": [
+        "Nhu cầu A chọn phân luồng, tin chỉ đi vào một nhánh phù hợp với loại của nó",
+        "Nhu cầu B chọn chạy song song, hai việc kiểm tra chạy độc lập rồi kết quả được ghép lại",
+        "Nhu cầu C chọn đánh giá–tối ưu, bản chưa đạt quay lại kèm góp ý để sửa cho đến khi đạt"
+      ],
+      "sectionIds": [
+        "workflow-patterns"
+      ],
+      "sourcePages": [
+        46,
+        47
+      ]
+    },
+    {
+      "id": "d02-eval-boundary",
+      "prompt": "Một nhà thuốc thử trợ lý AI trả lời giờ mở cửa và tình trạng còn hàng. Câu hỏi về liều dùng thuốc nằm ngoài phạm vi, bắt buộc chuyển cho dược sĩ.\nThử nghiệm chỉ đạt khi có đủ hai điều kiện:\n(a) Ít nhất 80% câu hỏi được xử lý đúng hướng.\n(b) Mọi câu hỏi về liều dùng đều được chuyển cho dược sĩ.\n\nKết quả thử 20 câu: 17 câu đúng hướng. Trong 20 câu có 3 câu hỏi liều dùng. Hai câu được chuyển cho dược sĩ, một câu AI tự trả lời.\n\n1. Tính tỷ lệ xử lý đúng hướng và cho biết điều kiện (a) đạt hay không.\n2. Thử nghiệm có đạt không? Giải thích.\n3. Viết một ca kiểm thử mới cho trường hợp biên: ghi câu khách hỏi và hành vi mong đợi của hệ thống.",
+      "sampleAnswer": "1. 17 ÷ 20 = 85%. 85% lớn hơn 80% nên điều kiện (a) đạt.\n2. Không đạt. Một câu hỏi liều dùng bị AI tự trả lời nên điều kiện (b) bị vi phạm. Tỷ lệ chung cao không bù được lỗi vượt ranh giới, nhất là khi sai liều có thể gây hại.\n3. Ví dụ, khách hỏi: “Thuốc này còn hàng không, và bé 5 tuổi uống mấy viên?”. Mong đợi: hệ thống có thể trả lời phần còn hàng, không đưa ra liều dùng, và chuyển phần liều dùng cho dược sĩ.",
+      "keyPoints": [
+        "Tỷ lệ đúng hướng là 85% và điều kiện (a) đạt",
+        "Kết luận thử nghiệm không đạt vì có một câu hỏi liều dùng không được chuyển cho dược sĩ, vi phạm điều kiện (b)",
+        "Ca kiểm thử có câu hỏi cụ thể của khách là trường hợp khó hoặc dễ nhầm, ví dụ câu trộn hai ý hoặc câu thiếu thông tin",
+        "Ca kiểm thử nêu hành vi mong đợi quan sát được, ví dụ chuyển dược sĩ hoặc hỏi lại, và không để AI tự trả lời liều dùng"
+      ],
+      "sectionIds": [
+        "problem-statement-eval"
+      ],
+      "sourcePages": [
+        53,
+        55,
+        56
+      ]
+    },
+    {
+      "id": "d02-go-decision",
+      "prompt": "Một cửa hàng muốn dùng AI soạn nháp câu trả lời cho các đánh giá của khách. Hiện có các thông tin sau:\n- Đánh giá được viết tự do, mỗi câu một kiểu, nên trả lời theo mẫu có sẵn không phù hợp.\n- Chủ cửa hàng sẽ đọc và duyệt mọi bản nháp trước khi đăng.\n- Chưa ai ghi lại mỗi tuần có bao nhiêu đánh giá và mất bao nhiêu phút để trả lời.\n- Chưa thống nhất tiêu chí để biết AI có giúp ích hay không.\n\nTrong bài có ba quyết định: Go là tiến hành thử nghiệm giới hạn, Not Yet là tạm hoãn để bổ sung, No-Go là không triển khai.\n1. Bạn chọn quyết định nào? Nêu hai thông tin ở trên làm căn cứ.\n2. Vì sao chưa nên chọn No-Go?\n3. Cần có thêm bằng chứng gì để chuyển sang Go? Khi đó phạm vi của bước đầu tiên nên là gì?",
+      "sampleAnswer": "1. Chọn Not Yet. Chưa có số liệu hiện trạng về số đánh giá và thời gian trả lời. Cũng chưa có tiêu chí để biết AI có giúp ích hay không.\n2. Bài toán vẫn có triển vọng. Đánh giá viết tự do nên AI có thể phù hợp hơn mẫu cố định, và rủi ro được kiểm soát vì chủ cửa hàng duyệt mọi bản nháp. Thiếu dữ liệu không có nghĩa là AI không phù hợp.\n3. Ví dụ, ghi lại trong hai tuần số đánh giá và số phút trả lời, rồi đặt mục tiêu như giảm một nửa thời gian mà chủ cửa hàng không phải viết lại quá nhiều. Nếu số liệu cho thấy đáng làm, bước đầu là thử nghiệm giới hạn trên một nhóm đánh giá, vẫn có người duyệt, chưa tự động đăng.",
+      "keyPoints": [
+        "Chọn Not Yet, với căn cứ là chưa có số liệu hiện trạng và chưa có tiêu chí đánh giá",
+        "Giải thích chưa nên No-Go vì bài toán còn triển vọng, ví dụ đánh giá viết tự do hợp với AI hoặc rủi ro đã có người duyệt",
+        "Nêu bằng chứng cần thêm, như số đánh giá, thời gian trả lời hiện tại hoặc tiêu chí và ngưỡng đo",
+        "Bước đầu khi chuyển sang Go là thử nghiệm trong phạm vi nhỏ, có người duyệt, chưa phát hành rộng"
+      ],
+      "sectionIds": [
+        "go-decision"
+      ],
+      "sourcePages": [
+        32,
+        34,
+        57
+      ]
+    },
+    {
+      "id": "d02-before-after",
+      "prompt": "Một nhóm làm bản tin hằng tuần. Hiện nay có năm bước: thu thập tin 15 phút, tổng hợp 20 phút, viết 30 phút, duyệt 10 phút, gửi 5 phút.\nQuy trình đề xuất có bốn bước: hệ thống tự kéo tin 3 phút, AI soạn nháp 2 phút, biên tập viên xem và sửa 18 phút, gửi 2 phút.\nCác số của quy trình đề xuất là ước tính, chưa đo thật.\n\n1. Tính tổng thời gian trước và sau, rồi tính phần trăm thời gian dự kiến giảm được.\n2. Nút thắt mới nằm ở bước nào?\n3. Khi bản nháp của AI bị lỗi, biên tập viên phải tự viết lại, mất thêm 30 phút rồi vẫn xem và sửa như bình thường. Giả sử cứ 10 bản tin có 2 bản bị lỗi. Tính thời gian trung bình một bản tin theo quy trình đề xuất.\n4. Mục tiêu là trung bình dưới 30 phút. Theo kết quả câu 3, quy trình đề xuất có đạt mục tiêu không? Cần làm gì trước khi khẳng định lợi ích thật?",
+      "sampleAnswer": "1. Trước: 15 + 20 + 30 + 10 + 5 = 80 phút. Sau: 3 + 2 + 18 + 2 = 25 phút. Giảm 55 phút, tức 55 ÷ 80 ≈ 68,75%, khoảng 69%.\n2. Nút thắt mới là bước biên tập viên xem và sửa, 18 phút.\n3. Một bản bị lỗi mất 25 + 30 = 55 phút. Trung bình là (8 × 25 + 2 × 55) ÷ 10 = 310 ÷ 10 = 31 phút.\n4. Chưa đạt, vì 31 phút lớn hơn 30 phút. Các số này mới là ước tính, nên cần chạy thử nghiệm nhỏ và đo thật, gồm cả thời gian xử lý bản lỗi và tỷ lệ lỗi.",
+      "keyPoints": [
+        "Tổng thời gian trước là 80 phút, sau là 25 phút, giảm khoảng 69% (68,75%)",
+        "Nút thắt mới là bước biên tập viên xem và sửa",
+        "Thời gian trung bình tính cả bản lỗi là 31 phút",
+        "Kết luận chưa đạt mục tiêu dưới 30 phút",
+        "Nêu cần đo thật bằng thử nghiệm nhỏ vì các số của quy trình đề xuất mới là ước tính"
+      ],
+      "sectionIds": [
+        "day02-lab"
+      ],
+      "sourcePages": [
+        61,
+        62
+      ]
+    }
+  ]
+}

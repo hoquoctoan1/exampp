@@ -1,0 +1,116 @@
+{
+  "day": 15,
+  "questions": [
+    {
+      "id": "d15-evidence-note",
+      "prompt": "Một bạn viết ghi chú nhìn lại sau hai tuần:\nA. \"Tuần này em học RAG, rất hay.\"\nB. \"Nhật ký 12 câu hỏi cho thấy 4 câu sai đều do tài liệu bị cắt giữa bảng giá.\"\n\n1. Ghi chú nào dùng lại được cho dự án sau? Chỉ ra bằng chứng trong ghi chú đó.\n2. Từ B, viết một bài học và một việc lần sau làm khác.\n3. Viết một câu hỏi còn vướng có thể kiểm bằng phép thử.\n4. Nếu phải viết lại A cho dùng được, cần thêm hai loại thông tin nào?",
+      "sampleAnswer": "1. B. Bằng chứng là nhật ký 12 câu hỏi, trong đó 4 câu sai có cùng nguyên nhân quan sát được.\n2. Bài học: cắt tài liệu không theo ranh giới bảng làm mất thông tin giá. Lần sau: giữ nguyên bảng khi chia đoạn và thử với 5 câu hỏi về giá trước khi làm tiếp.\n3. Nếu giữ nguyên cả bảng thì đoạn dài hơn có làm giảm kết quả ở các câu hỏi khác không? Kiểm bằng cách chạy lại 12 câu với hai cách chia.\n4. Sản phẩm hoặc bằng chứng cụ thể đã làm, và bước tiếp theo rút ra từ đó.",
+      "keyPoints": [
+        "Chọn B",
+        "Chỉ ra bằng chứng là nhật ký 12 câu hoặc 4 câu sai cùng nguyên nhân",
+        "Viết bài học rút từ việc tài liệu bị cắt giữa bảng",
+        "Nêu một việc cụ thể lần sau làm khác",
+        "Câu hỏi còn vướng có thể kiểm bằng một phép thử",
+        "Nêu A thiếu bằng chứng hoặc sản phẩm cụ thể",
+        "Nêu A thiếu bài học hoặc bước tiếp theo"
+      ],
+      "sectionIds": [
+        "reconstruct-learning"
+      ],
+      "sourcePages": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "d15-team-synthesis",
+      "prompt": "Ba ghi chú của nhóm làm trợ lý đặt sân bóng:\n- An: \"Trợ lý đặt trùng sân 2 lần trong buổi demo.\" Có ảnh chụp lịch.\n- Bình: \"Chắc do mô hình yếu.\"\n- Chi: \"Nhật ký cho thấy công cụ đặt sân trả lời chậm, trợ lý gọi lại lần nữa.\"\n\n1. Câu nào là điều đã quan sát, câu nào là giả thuyết nguyên nhân chưa có bằng chứng?\n2. Viết một việc cần thực hiện từ ba ghi chú này, gồm: việc, người làm, thời hạn và cách kiểm.\n3. Viết một mẫu cần tránh rút ra từ chuyện này.\n4. Nhóm còn 10 phút nhưng vẫn tranh luận nguyên nhân. Người điều phối nên làm gì?",
+      "sampleAnswer": "1. Quan sát: ghi chú của An có ảnh chụp, ghi chú của Chi có nhật ký. Giả thuyết: câu của Bình, vì chưa có bằng chứng.\n2. Chi thêm mã chống đặt lặp cho công cụ đặt sân trước thứ Sáu. Kiểm bằng cách cho công cụ trả lời chậm rồi gọi lại, lịch chỉ được có 1 lượt đặt.\n3. Gọi lại một công cụ có tác dụng thật khi chưa biết lần trước đã thành công hay chưa.\n4. Dừng tranh luận theo giới hạn thời gian, ghi từng giả thuyết kèm một phép thử và người kiểm, rồi chốt bảng tổng kết.",
+      "keyPoints": [
+        "Xếp ghi chú của An là quan sát",
+        "Xếp ghi chú của Chi là quan sát",
+        "Xếp câu của Bình là giả thuyết chưa có bằng chứng",
+        "Việc cần thực hiện có người làm và thời hạn",
+        "Việc cần thực hiện có cách kiểm",
+        "Nêu mẫu cần tránh liên quan đến gọi lại hoặc đặt trùng",
+        "Nêu người điều phối giữ thời gian và chốt lại, như ghi giả thuyết kèm phép thử"
+      ],
+      "sectionIds": [
+        "team-retrospective"
+      ],
+      "sourcePages": [
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "id": "d15-read-number",
+      "prompt": "Một bài đăng viết: \"Tin tuyển dụng có chữ AI tăng 80%, vậy học AI xong chắc chắn có việc.\" Bài không ghi nguồn, thời gian, nơi khảo sát hay cách đếm. Một biểu đồ khác ghi: \"120.000 người bị ảnh hưởng bởi cắt giảm, toàn cầu, năm 2024.\"\n\n1. Nêu bốn thông tin bối cảnh cần biết trước khi dùng con số 80%.\n2. Vì sao không thể trừ hoặc so trực tiếp \"tăng 80% tin tuyển\" với \"120.000 người bị cắt giảm\"?\n3. Viết lại kết luận của bài đăng cho đúng phạm vi bằng chứng.\n4. Trong sơ đồ bốn kịch bản, trục ngang là mức sẵn sàng của con người, trục dọc là tốc độ tiến bộ của AI. Kịch bản \"AI tiến rất nhanh, con người chưa kịp sẵn sàng\" nằm ở góc nào? Nó có phải là dự đoán chắc chắn không?",
+      "sampleAnswer": "1. Nguồn, khoảng thời gian, địa bàn, cách đếm hoặc định nghĩa tin \"có chữ AI\". Có thể thêm cỡ mẫu và mức ban đầu.\n2. Một số là phần trăm thay đổi của tin mở, số kia là số người. Đơn vị, thời gian, nơi đo và cách đếm khác nhau.\n3. \"Theo nguồn này, tin tuyển có chữ AI tăng 80% trong giai đoạn và nơi được khảo sát.\" Con số chưa cho biết một người cụ thể có việc hay không.\n4. Góc trên bên trái. Không, đó là một kịch bản có điều kiện để suy nghĩ và chuẩn bị.",
+      "keyPoints": [
+        "Nêu đủ bốn thông tin bối cảnh, như nguồn, thời gian, địa bàn, cách đếm, cỡ mẫu",
+        "Giải thích hai số khác đơn vị hoặc khác cách đếm",
+        "Viết lại kết luận có giới hạn phạm vi",
+        "Nêu số này không cho biết chắc chắn một người có việc",
+        "Chọn góc trên bên trái",
+        "Nêu kịch bản không phải dự đoán chắc chắn"
+      ],
+      "sectionIds": [
+        "read-job-signals"
+      ],
+      "sourcePages": [
+        9,
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "id": "d15-job-to-proof",
+      "prompt": "Một mô tả công việc giả viết: \"Làm việc tại văn phòng khách hàng, tích hợp trợ lý AI vào quy trình xử lý khiếu nại và chứng minh trợ lý giúp giảm thời gian xử lý.\"\n\n1. Rút ra ba nhiệm vụ, mỗi nhiệm vụ bắt đầu bằng một động từ.\n2. Với mỗi nhiệm vụ, nêu một sản phẩm có thể dùng để chứng minh năng lực.\n3. Chọn một sản phẩm và viết phép kiểm cụ thể cho thấy nó đạt.\n4. Một bạn ghi vào hồ sơ: \"Đã nắm vững đo hiệu quả\" nhưng mới chỉ đọc slide. Nên ghi lại thế nào?",
+      "sampleAnswer": "1. Tìm hiểu quy trình khiếu nại của khách hàng. Tích hợp trợ lý vào quy trình đó. Đo thời gian xử lý trước và sau.\n2. Sơ đồ quy trình hiện tại có chỗ chuyển cho người. Bản demo trợ lý nối dữ liệu giả và chuyển người khi thiếu căn cứ. Bảng đo thời gian có nhóm đối chứng.\n3. Bản demo: chạy 10 khiếu nại giả, trong đó 3 ca thiếu dữ liệu. Đạt khi cả 3 ca này được chuyển cho người và các ca còn lại có nguồn.\n4. \"Đã đọc về đo hiệu quả, chưa tự làm. Bước tiếp theo: đo trên 20 ca giả.\"",
+      "keyPoints": [
+        "Rút ra nhiệm vụ tìm hiểu hoặc làm việc với quy trình khách hàng",
+        "Rút ra nhiệm vụ tích hợp trợ lý",
+        "Rút ra nhiệm vụ đo hoặc chứng minh hiệu quả",
+        "Nêu sản phẩm chứng minh cho từng nhiệm vụ",
+        "Phép kiểm có điều kiện đạt cụ thể",
+        "Phân biệt điều đã làm với điều mới chỉ đọc"
+      ],
+      "sectionIds": [
+        "read-job-signals"
+      ],
+      "sourcePages": [
+        14,
+        15,
+        16
+      ]
+    },
+    {
+      "id": "d15-track-memo",
+      "prompt": "Nam đã làm: một trợ lý hỏi đáp có đánh giá 20 câu, và một lần đưa ứng dụng lên cloud. Nam thích phần tìm nguyên nhân câu trả lời sai, thấy phần cloud mệt nhưng làm được. Nam chưa từng phỏng vấn người dùng. Nam có 5 giờ mỗi tuần.\nBa hướng: Business (vấn đề, yêu cầu, rủi ro, trải nghiệm, chi phí), Infrastructure (pipeline, phục vụ, quan sát), AI Engineering (thiết kế tác nhân, ngữ cảnh, đánh giá).\n\nViết bản ghi chọn hướng cho Nam, gồm:\n1. Hướng chọn tạm và bằng chứng từ việc Nam đã làm.\n2. Một lý do chưa chọn một trong hai hướng còn lại, và một khoảng trống kỹ năng.\n3. Một phép thử nhỏ vừa với 5 giờ mỗi tuần: sản phẩm, thời hạn, tiêu chí đạt.\n4. Dấu hiệu nào sẽ khiến Nam đổi hướng, và khi nào xem lại?",
+      "sampleAnswer": "1. Chọn tạm AI Engineering. Bằng chứng: trợ lý hỏi đáp có đánh giá 20 câu, và Nam thích tìm nguyên nhân câu sai.\n2. Chưa chọn Infrastructure vì mới đưa ứng dụng lên cloud một lần và chưa thấy hứng thú. Khoảng trống: chưa phân biệt được lỗi tìm tài liệu với lỗi sinh câu trả lời.\n3. Trong hai tuần, viết 10 ca kiểm thử, chạy hai cấu hình và ghi nguyên nhân từng lỗi. Đạt khi người khác chạy lại ra cùng kết quả và Nam giải thích được ít nhất hai lỗi bằng nguồn.\n4. Nếu Nam thấy phần dựng pipeline và theo dõi vận hành cuốn hút hơn phần phân tích lỗi, so lại với Infrastructure. Xem lại sau hai tuần và giữ bản ghi cũ.",
+      "keyPoints": [
+        "Chọn một hướng và gắn với bằng chứng từ việc Nam đã làm",
+        "Nêu lý do chưa chọn một hướng còn lại",
+        "Nêu một khoảng trống kỹ năng",
+        "Phép thử có sản phẩm cụ thể",
+        "Phép thử có thời hạn phù hợp 5 giờ mỗi tuần",
+        "Phép thử có tiêu chí đạt kiểm được",
+        "Nêu dấu hiệu khiến đổi hướng",
+        "Nêu mốc xem lại"
+      ],
+      "sectionIds": [
+        "track-decision"
+      ],
+      "sourcePages": [
+        8,
+        21,
+        22
+      ]
+    }
+  ]
+}

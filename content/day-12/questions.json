@@ -1,0 +1,159 @@
+{
+  "day": 12,
+  "questions": [
+    {
+      "id": "d12-secret-boundary",
+      "prompt": "Một ứng dụng học từ vựng gọi thẳng mô hình bên ngoài từ trình duyệt. Khóa truy cập nằm trong tệp JavaScript. Lịch sử học của người dùng giữ trong biến của tiến trình backend.\n\n1. Nêu nguy cơ của việc để khóa trong JavaScript. Khóa nên đặt ở đâu?\n2. Vẽ lại đường đi bằng chữ và mũi tên, gồm trình duyệt, backend, mô hình và kho trạng thái.\n3. Nhóm chạy thêm một bản sao backend. Vì sao người dùng có lúc mất lịch sử học? Sửa thế nào?\n4. Mô hình bên ngoài lỗi tạm thời. Người dùng nên thấy gì?",
+      "sampleAnswer": "1. Ai mở trình duyệt cũng đọc được khóa và dùng nó để gọi mô hình, làm chủ khóa mất tiền. Đặt khóa ở backend, nạp từ kho bí mật hoặc biến môi trường lúc chạy.\n2. Trình duyệt → HTTPS → backend (giữ khóa) → mô hình. Backend ↔ kho trạng thái.\n3. Mỗi bản sao có bộ nhớ riêng. Yêu cầu sau rơi vào bản sao khác thì không thấy lịch sử. Lưu lịch sử vào kho trạng thái dùng chung ngoài tiến trình.\n4. Trạng thái rõ ràng như \"đang thử lại\", hoặc kết thúc kèm lý do, thay vì chờ mãi không có tin.",
+      "keyPoints": [
+        "Nêu khóa trong trình duyệt bị người khác đọc hoặc dùng",
+        "Đặt khóa ở phía backend",
+        "Sơ đồ cho trình duyệt gọi backend rồi backend gọi mô hình",
+        "Sơ đồ nối backend với kho trạng thái",
+        "Giải thích mỗi bản sao giữ bộ nhớ riêng",
+        "Sửa bằng kho trạng thái chung ngoài tiến trình",
+        "Nêu trạng thái hoặc lý do cho người dùng thấy khi mô hình lỗi"
+      ],
+      "sectionIds": [
+        "deployment-boundary"
+      ],
+      "sourcePages": [
+        8,
+        9,
+        10,
+        29,
+        30
+      ]
+    },
+    {
+      "id": "d12-image-container",
+      "prompt": "Nhóm có một image tên lich-hoc:1.4. Họ chạy nó ở môi trường thử với MODE=staging và ở môi trường thật với MODE=production.\n\n1. Phân biệt image và container trong tình huống này. Có mấy image, ít nhất mấy container?\n2. Xếp từng thứ vào lúc build hoặc lúc chạy: thư viện theo tệp khóa phiên bản, MODE, mật khẩu kho dữ liệu, mã nguồn ứng dụng.\n3. Một bạn chép tệp .env chứa mật khẩu vào image cho tiện. Vì sao đây là lỗi?\n4. Ứng dụng cần thêm một kho dữ liệu chạy cùng trên máy thử. Công cụ nào dùng để mô tả cả hai dịch vụ?",
+      "sampleAnswer": "1. Image là gói chương trình và phụ thuộc. Container là tiến trình cô lập tạo từ image đó. Ở đây có 1 image và ít nhất 2 container, mỗi môi trường một container.\n2. Lúc build: thư viện theo tệp khóa và mã nguồn. Lúc chạy: MODE và mật khẩu.\n3. Ai lấy được image cũng đọc được mật khẩu. Đổi mật khẩu hoặc đổi môi trường lại phải dựng image mới.\n4. Docker Compose.",
+      "keyPoints": [
+        "Giải thích image là gói đóng sẵn còn container là tiến trình chạy từ image",
+        "Nêu 1 image và ít nhất 2 container",
+        "Xếp thư viện và mã nguồn vào lúc build",
+        "Xếp MODE và mật khẩu vào lúc chạy",
+        "Nêu mật khẩu có thể lộ cho người có image",
+        "Chọn Docker Compose"
+      ],
+      "sectionIds": [
+        "container-package"
+      ],
+      "sourcePages": [
+        15,
+        16,
+        17,
+        18,
+        20
+      ]
+    },
+    {
+      "id": "d12-serve-style",
+      "prompt": "Chọn trả đồng bộ, SSE hoặc tác vụ bất đồng bộ cho ba tính năng. Cổng vào cắt mọi yêu cầu chưa trả gì sau 30 giây.\nA. Kiểm một từ có đúng chính tả: khoảng 300 ms.\nB. Viết đoạn giải thích: chữ đầu có sau 1 giây, viết xong mất 20 giây, người dùng muốn đọc dần.\nC. Chấm 200 bài luận: khoảng 8 phút. Người dùng có thể đóng trang rồi quay lại sau.\n\n1. Chọn cách phục vụ cho từng tính năng và nêu lý do.\n2. Với C, kể các bước từ lúc người dùng gửi đến lúc nhận kết quả.\n3. Với C, nêu ba dữ liệu phải lưu ngoài worker.\n4. Một bạn muốn dùng SSE cho C: \"kết nối mở thì việc vẫn chạy\". Điều gì có thể xảy ra khi người dùng đóng trang, và vì sao SSE không tự giải quyết được?",
+      "sampleAnswer": "1. A đồng bộ, vì xong rất nhanh. B dùng SSE, vì có chữ đầu sớm và người dùng muốn đọc dần. C dùng tác vụ bất đồng bộ, vì 8 phút vượt 30 giây và việc phải sống qua lúc đóng trang.\n2. Gửi yêu cầu → API tạo việc, đưa vào hàng đợi và trả ngay mã việc → worker lấy việc ra chấm và cập nhật tiến độ → người dùng hỏi trạng thái bằng mã việc hoặc nhận thông báo → lấy kết quả.\n3. Mã việc, người sở hữu, trạng thái hoặc tiến độ, và kết quả.\n4. Kết nối đứt. SSE chỉ là đường gửi sự kiện, không lưu việc hay kết quả. Việc gắn với kết nối có thể bị hủy hoặc mất kết quả, nên vẫn cần hàng đợi và nơi lưu trạng thái.",
+      "keyPoints": [
+        "A chọn đồng bộ vì rất nhanh",
+        "B chọn SSE vì có phần đầu sớm hoặc cần hiển thị dần",
+        "C chọn tác vụ bất đồng bộ vì lâu hoặc phải sống qua lúc đóng trang",
+        "API trả mã việc ngay rồi đưa việc vào hàng đợi",
+        "Worker xử lý và người dùng hỏi trạng thái hoặc nhận thông báo",
+        "Nêu ít nhất ba dữ liệu cần lưu, như mã việc, người sở hữu, tiến độ, kết quả",
+        "Giải thích SSE chỉ truyền sự kiện, không giữ việc khi mất kết nối"
+      ],
+      "sectionIds": [
+        "long-running-agent"
+      ],
+      "sourcePages": [
+        22,
+        23,
+        24,
+        25,
+        26
+      ]
+    },
+    {
+      "id": "d12-budget-gate",
+      "prompt": "Giá giả định: 1 USD cho mỗi triệu token vào, 5 USD cho mỗi triệu token ra. Một yêu cầu của agent gồm tối đa 3 lượt gọi mô hình. Mỗi lượt có 4.000 token vào và trần 500 token ra.\n\n1. Tính dự toán cho một lượt gọi và cho cả yêu cầu.\n2. Người dùng An còn ngân sách 0,015 USD. Cổng nên quyết định gì? Lúc đó mô hình đã được gọi mấy lần?\n3. Một yêu cầu khác chỉ có 1 lượt và đã được chấp nhận, nên cổng đã giữ phần dự toán của lượt đó. Thực tế lượt này ra 200 token. Cần trả lại bao nhiêu USD vào ngân sách sau khi đối soát?\n4. Nhà cung cấp gửi email khi chi quá mức tháng. Vì sao email này không thay được cổng ngân sách?",
+      "sampleAnswer": "1. Một lượt: 4.000/1.000.000 × 1 + 500/1.000.000 × 5 = 0,004 + 0,0025 = 0,0065 USD. Ba lượt: 0,0195 USD.\n2. Từ chối, vì 0,0195 > 0,015. Mô hình được gọi 0 lần, vì cổng kiểm trước khi gọi.\n3. Thực tế: 0,004 + 200/1.000.000 × 5 = 0,005 USD. Đã giữ 0,0065 nên trả lại 0,0015 USD.\n4. Email đến sau khi tiền đã chi. Cổng ngân sách chặn trước lượt gọi.",
+      "keyPoints": [
+        "Dự toán một lượt 0,0065 USD",
+        "Dự toán cả yêu cầu 0,0195 USD",
+        "Từ chối vì dự toán vượt 0,015 USD",
+        "Nêu mô hình được gọi 0 lần",
+        "Trả lại 0,0015 USD",
+        "Giải thích cảnh báo đến sau khi đã chi, còn cổng chặn trước"
+      ],
+      "sectionIds": [
+        "protected-api"
+      ],
+      "sourcePages": [
+        43,
+        44,
+        45
+      ]
+    },
+    {
+      "id": "d12-probe-mixup",
+      "prompt": "Dịch vụ tra lịch tàu cần 40 giây để nạp dữ liệu khi bật. Sau đó nó cần kho dữ liệu để trả lời. Đêm qua kho dữ liệu nghỉ 10 phút. Trong lúc đó cả ba bản sao bị khởi động lại liên tục, nên khi kho trở lại vẫn chưa có bản sao nào phục vụ được ngay.\n\n1. Loại kiểm tra nào đã bị đặt nhầm điều kiện \"kết nối được kho dữ liệu\"? Vì sao gây khởi động lại liên tục?\n2. Điều kiện đó nên đặt ở kiểm tra nào? Khi kho nghỉ, điều gì sẽ xảy ra với lưu lượng và tiến trình?\n3. Kiểm tra nào giúp 40 giây nạp dữ liệu không bị hiểu là treo?",
+      "sampleAnswer": "1. Kiểm tra còn sống. Khi nó hỏng, hệ thống khởi động lại bản sao. Khởi động lại không làm kho dữ liệu hồi phục nên cứ lặp mãi.\n2. Kiểm tra sẵn sàng. Khi kho nghỉ, bản sao ngừng nhận yêu cầu mới nhưng tiến trình vẫn chạy. Kho trở lại thì bản sao sẵn sàng ngay.\n3. Kiểm tra khởi động. Nó cho dịch vụ đủ thời gian lên trước khi áp dụng hai kiểm tra kia.",
+      "keyPoints": [
+        "Chỉ ra kiểm tra còn sống bị đặt nhầm",
+        "Giải thích hỏng kiểm tra còn sống dẫn tới khởi động lại mà không sửa được kho dữ liệu",
+        "Đặt điều kiện vào kiểm tra sẵn sàng",
+        "Nêu bản sao ngừng nhận lưu lượng nhưng không bị khởi động lại",
+        "Chọn kiểm tra khởi động cho 40 giây nạp dữ liệu"
+      ],
+      "sectionIds": [
+        "operate-and-release"
+      ],
+      "sourcePages": [
+        48,
+        49
+      ]
+    },
+    {
+      "id": "d12-drain-and-rollback",
+      "prompt": "Bản v1 đang chạy và còn 3 lượt agent dở, lượt dài nhất cần thêm 90 giây. Nhóm muốn chuyển sang v2. Bộ đánh giá hành vi yêu cầu v2 đạt từ 0,85; v2 đạt 0,88. Cấu hình hiện tại cho tiến trình cũ 30 giây để tắt.\n\n1. Sắp xếp các bước: dừng v1, chuyển yêu cầu mới sang v2, bật v2, kiểm sức khỏe v2, chờ v1 xử lý xong.\n2. v2 có qua cổng đánh giá không?\n3. Với 30 giây, chuyện gì xảy ra với lượt dài nhất? Nên sửa cấu hình thế nào?\n4. Sau khi chuyển 20 phút, v2 sai nhiều. Cần đã chuẩn bị gì để quay về v1?",
+      "sampleAnswer": "1. Bật v2 → kiểm sức khỏe v2 → chuyển yêu cầu mới sang v2 → chờ v1 xử lý xong → dừng v1.\n2. Có, vì 0,88 cao hơn 0,85.\n3. Lượt đó bị cắt giữa chừng, vì cần 90 giây nhưng chỉ có 30 giây. Đặt thời gian chờ tắt dài hơn 90 giây, ví dụ 120 giây, và không nhận việc mới trong lúc chờ.\n4. Giữ định danh image v1 và cấu hình cũ, có thao tác chuyển lưu lượng về đã thử trước, và biết ai có quyền ra lệnh quay về.",
+      "keyPoints": [
+        "Bật và kiểm sức khỏe v2 trước khi chuyển yêu cầu sang v2",
+        "Chờ v1 xử lý xong rồi mới dừng v1",
+        "Kết luận v2 qua cổng vì 0,88 cao hơn 0,85",
+        "Nêu lượt dài nhất bị cắt giữa chừng",
+        "Tăng thời gian chờ tắt lên trên 90 giây",
+        "Nêu phải giữ lại bản v1 hoặc định danh của nó để quay về"
+      ],
+      "sectionIds": [
+        "operate-and-release"
+      ],
+      "sourcePages": [
+        50,
+        51,
+        60
+      ]
+    },
+    {
+      "id": "d12-retry-and-saga",
+      "prompt": "Một agent đặt tour làm ba bước: giữ phòng → trừ tiền → gửi vé qua email. Ở bước trừ tiền, agent gửi yêu cầu nhưng hết giờ chờ, không thấy phản hồi. Thật ra hệ thống thanh toán đã trừ tiền thành công.\n\n1. Hết giờ chờ có nghĩa là trừ tiền thất bại không? Vì sao?\n2. Lần đầu agent dùng mã T1. Nếu gửi lại với mã mới T2 thì khách bị trừ tổng cộng mấy lần? Nếu gửi lại với T1 và hệ thống thanh toán nhận biết mã trùng thì sao?\n3. Ở một đơn khác, trừ tiền bị từ chối hẳn sau khi đã giữ phòng. Nêu hành động bù trừ. Sau đó đơn còn mấy phòng đang giữ?\n4. Vì sao bước gửi vé nên đặt cuối và có điều kiện kiểm trước khi chạy?",
+      "sampleAnswer": "1. Không. Hết giờ chờ chỉ cho biết chưa thấy phản hồi. Thao tác có thể đã thành công nhưng phản hồi đến chậm, như ở đây.\n2. Với T2, khách bị trừ 2 lần. Với T1, hệ thống nhận ra cùng một thao tác và trả kết quả cũ, nên vẫn chỉ trừ 1 lần.\n3. Giải phóng phòng đã giữ. Còn 0 phòng đang giữ.\n4. Email đã gửi thì không thu hồi được. Đặt cuối để các bước dễ hỏng hơn xong trước, và kiểm đã trừ tiền, phòng còn giữ rồi mới gửi.",
+      "keyPoints": [
+        "Nêu hết giờ chờ không có nghĩa là thất bại",
+        "Với mã mới T2 bị trừ 2 lần",
+        "Với cùng mã T1 chỉ trừ 1 lần",
+        "Nêu bù trừ bằng cách giải phóng phòng",
+        "Nêu còn 0 phòng đang giữ",
+        "Giải thích email không hoàn tác được nên đặt cuối hoặc kiểm trước khi gửi"
+      ],
+      "sectionIds": [
+        "retry-and-recovery"
+      ],
+      "sourcePages": [
+        63,
+        64,
+        65,
+        66
+      ]
+    }
+  ]
+}

@@ -1,0 +1,621 @@
+{
+  "day": 16,
+  "terms": [
+    {
+      "id": "react",
+      "label": "Suy luận và hành động (ReAct)",
+      "quickExplanation": "Mẫu tác nhân lặp giữa chọn hành động, gọi công cụ và đọc quan sát.",
+      "knowledgePath": [
+        "Kiến trúc tác nhân AI",
+        "Chẩn đoán"
+      ],
+      "flowSteps": [
+        "Nhận yêu cầu và trạng thái.",
+        "Suy luận và hành động — chọn bước, chạy, xem quan sát.",
+        "Trả trạng thái mới hoặc kết quả."
+      ],
+      "example": "Đọc tệp rồi ghi kết quả checker.",
+      "sourcePages": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "trace",
+      "label": "Dấu vết thực thi (trace)",
+      "quickExplanation": "Lịch sử các bước liên kết được với một tác vụ.",
+      "knowledgePath": [
+        "Kiến trúc tác nhân AI",
+        "Chẩn đoán"
+      ],
+      "flowSteps": [
+        "Nhận hành động, trạng thái và thời gian.",
+        "Dấu vết thực thi — ghi từng bước với ID.",
+        "Trả trình tự có thể kiểm lại."
+      ],
+      "example": "Lần tới bước đầu chọn nhầm tệp.",
+      "sourcePages": [
+        8,
+        68
+      ]
+    },
+    {
+      "id": "failure-mode",
+      "label": "Kiểu thất bại (failure mode)",
+      "quickExplanation": "Mẫu lỗi lặp lại có dấu hiệu quan sát được.",
+      "knowledgePath": [
+        "Kiến trúc tác nhân AI",
+        "Chẩn đoán"
+      ],
+      "flowSteps": [
+        "Nhận trace và điều kiện đúng.",
+        "Kiểu thất bại — phân loại điểm mất tiến triển.",
+        "Trả kiểu lỗi có thể kiểm."
+      ],
+      "example": "Cùng tool và trạng thái bị lặp.",
+      "sourcePages": [
+        6,
+        7,
+        8,
+        17
+      ]
+    },
+    {
+      "id": "reflexion",
+      "label": "Thử lại bằng bài học (Reflexion)",
+      "quickExplanation": "Mẫu tác nhân dùng phản hồi văn bản từ lần thử trước để đổi hướng.",
+      "knowledgePath": [
+        "Kiến trúc tác nhân AI",
+        "Vòng phản hồi"
+      ],
+      "flowSteps": [
+        "Nhận nhiệm vụ, kết quả và đánh giá.",
+        "Thử lại bằng bài học — rút bài học, áp cho lần mới.",
+        "Trả kết quả đạt hoặc dừng."
+      ],
+      "example": "ID sai ở lượt đầu, lượt hai kiểm ID trước.",
+      "sourcePages": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    {
+      "id": "evaluator",
+      "label": "Bộ đánh giá (evaluator)",
+      "quickExplanation": "Thành phần so kết quả với tiêu chí đã định.",
+      "knowledgePath": [
+        "Kiến trúc tác nhân AI",
+        "Vòng phản hồi"
+      ],
+      "flowSteps": [
+        "Nhận kết quả, tiêu chí và nguồn.",
+        "Bộ đánh giá — đối chiếu và ghi lý do.",
+        "Trả điểm hoặc phân loại."
+      ],
+      "example": "Chấm 0 nếu ID ngoài tập nguồn.",
+      "sourcePages": [
+        11,
+        15
+      ]
+    },
+    {
+      "id": "reflector",
+      "label": "Bộ rút bài học (reflector)",
+      "quickExplanation": "Thành phần chuyển nhận xét về lỗi thành một chiến lược cụ thể.",
+      "knowledgePath": [
+        "Kiến trúc tác nhân AI",
+        "Vòng phản hồi"
+      ],
+      "flowSteps": [
+        "Nhận lượt thất bại và nhận xét.",
+        "Bộ rút bài học — rút bài học có thể áp dụng.",
+        "Trả chiến lược lần sau."
+      ],
+      "example": "Kiểm cả tiêu đề và ID trước khi lấy ngoại lệ.",
+      "sourcePages": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    {
+      "id": "reflection-memory",
+      "label": "Bộ nhớ bài học (reflection memory)",
+      "quickExplanation": "Bản lưu lý do thất bại và cách thử tiếp cho episode.",
+      "knowledgePath": [
+        "Kiến trúc tác nhân AI",
+        "Vòng phản hồi"
+      ],
+      "flowSteps": [
+        "Nhận ID lần thử, lý do và chiến lược.",
+        "Bộ nhớ bài học — ghi, kiểm mâu thuẫn, nạp lại.",
+        "Trả ngữ cảnh hữu ích cho retry."
+      ],
+      "example": "Lưu hướng sửa thay vì cả transcript.",
+      "sourcePages": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    {
+      "id": "retry",
+      "label": "Thử lại (retry)",
+      "quickExplanation": "Chạy thêm trong giới hạn khi lần trước chưa đạt.",
+      "knowledgePath": [
+        "Kiến trúc tác nhân AI",
+        "Vòng phản hồi"
+      ],
+      "flowSteps": [
+        "Nhận lỗi, chiến lược và số lượt còn.",
+        "Thử lại — thử lại theo quy tắc.",
+        "Trả kết quả lần mới."
+      ],
+      "example": "Dừng nếu đạt lần 2 trong tối đa 3.",
+      "sourcePages": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    {
+      "id": "lats",
+      "label": "Tìm kiếm cây cho tác nhân ngôn ngữ (Language Agent Tree Search)",
+      "quickExplanation": "Dùng tìm kiếm cây và mô hình để khám phá các hành động hoặc trạng thái.",
+      "knowledgePath": [
+        "Kiến trúc tác nhân AI",
+        "Tìm kiếm và kỹ năng"
+      ],
+      "flowSteps": [
+        "Nhận trạng thái gốc và ngân sách.",
+        "Tìm kiếm cây cho tác nhân ngôn ngữ — chọn, mở rộng, đánh giá, cập nhật.",
+        "Trả nhánh có giá trị ước lượng phù hợp."
+      ],
+      "example": "Thử thêm nhánh con của phương án tốt.",
+      "sourcePages": [
+        20
+      ]
+    },
+    {
+      "id": "process-reward-model",
+      "label": "Mô hình thưởng theo quá trình (process reward model)",
+      "quickExplanation": "Mô hình cho tín hiệu về chất lượng từng bước trong chuỗi.",
+      "knowledgePath": [
+        "Kiến trúc tác nhân AI",
+        "Tìm kiếm và kỹ năng"
+      ],
+      "flowSteps": [
+        "Nhận bước và ngữ cảnh.",
+        "Mô hình thưởng theo quá trình — đánh giá bước trung gian.",
+        "Trả tín hiệu gợi ý đi tiếp hoặc sửa."
+      ],
+      "example": "Chấm bước xác minh nguồn trước kết luận.",
+      "sourcePages": [
+        21
+      ]
+    },
+    {
+      "id": "agent-skill",
+      "label": "Kỹ năng tác nhân (agent skill)",
+      "quickExplanation": "Thủ tục tái sử dụng được khi có nhu cầu và điều kiện phù hợp.",
+      "knowledgePath": [
+        "Kiến trúc tác nhân AI",
+        "Tìm kiếm và kỹ năng"
+      ],
+      "flowSteps": [
+        "Nhận loại nhiệm vụ và bộ mô tả kỹ năng.",
+        "Kỹ năng tác nhân — nạp thủ tục đã kiểm cần thiết.",
+        "Trả cách làm và điều kiện kiểm."
+      ],
+      "example": "Tái dùng cách đối chiếu mã hàng.",
+      "sourcePages": [
+        22,
+        26
+      ]
+    },
+    {
+      "id": "self-evolving-agent",
+      "label": "Tác nhân tự cải tiến (self-evolving agent)",
+      "quickExplanation": "Hệ thống đề xuất thay đổi điều kiện chạy hoặc cấu hình qua vòng đánh giá.",
+      "knowledgePath": [
+        "Kiến trúc tác nhân AI",
+        "Tìm kiếm và kỹ năng"
+      ],
+      "flowSteps": [
+        "Nhận cấu hình và kết quả kiểm.",
+        "Tác nhân tự cải tiến — tạo và đánh giá biến thể.",
+        "Trả biến thể giữ lại hoặc bị loại."
+      ],
+      "example": "Giữ kỹ năng mới sau khi qua hồi quy.",
+      "sourcePages": [
+        28,
+        29,
+        30,
+        31,
+        32
+      ]
+    },
+    {
+      "id": "regression-suite",
+      "label": "Bộ kiểm thử hồi quy (regression suite)",
+      "quickExplanation": "Tập hợp các ca đã biết để kiểm bản mới giữ được hành vi cần thiết.",
+      "knowledgePath": [
+        "Kiến trúc tác nhân AI",
+        "Tìm kiếm và kỹ năng"
+      ],
+      "flowSteps": [
+        "Nhận ca cũ và bản mới.",
+        "Bộ kiểm thử hồi quy — chạy và so cùng tiêu chí.",
+        "Trả danh sách sai lệch tái xuất hiện."
+      ],
+      "example": "Kiểm quy tắc mới không làm hỏng mã cũ.",
+      "sourcePages": [
+        31,
+        68
+      ]
+    },
+    {
+      "id": "plan-act-verify",
+      "label": "Lập kế hoạch, thực hiện, xác minh (Plan–Act–Verify)",
+      "quickExplanation": "Tách ba pha để mỗi pha có đầu ra và bằng chứng lỗi riêng.",
+      "knowledgePath": [
+        "Kiến trúc tác nhân AI",
+        "Phân pha và giao việc"
+      ],
+      "flowSteps": [
+        "Nhận mục tiêu và điều kiện đạt.",
+        "Lập kế hoạch, thực hiện, xác minh — lập các bước, chạy, kiểm và lặp nếu cần.",
+        "Trả kết quả đã kiểm hoặc kế hoạch sửa."
+      ],
+      "example": "Nguồn hết hiệu lực thì quay lại bước tìm nguồn.",
+      "sourcePages": [
+        35,
+        36
+      ]
+    },
+    {
+      "id": "plan-file",
+      "label": "Tệp kế hoạch (plan file)",
+      "quickExplanation": "Sản phẩm ghi kế hoạch và tiến độ bên ngoài lượt gọi hiện tại.",
+      "knowledgePath": [
+        "Kiến trúc tác nhân AI",
+        "Phân pha và giao việc"
+      ],
+      "flowSteps": [
+        "Nhận mục tiêu, bước và trạng thái.",
+        "Tệp kế hoạch — lưu và cập nhật theo thay đổi.",
+        "Trả đường tiếp tục khi phục hồi."
+      ],
+      "example": "Giữ việc chưa xong ở một mục có ID.",
+      "sourcePages": [
+        36,
+        37
+      ]
+    },
+    {
+      "id": "orchestrator-workers",
+      "label": "Điều phối viên và các tác nhân thực thi (orchestrator–workers)",
+      "quickExplanation": "Chia công việc để worker xử lý phần nhận rồi điều phối viên gom lại.",
+      "knowledgePath": [
+        "Kiến trúc tác nhân AI",
+        "Phân pha và giao việc"
+      ],
+      "flowSteps": [
+        "Nhận tác vụ, phần độc lập và tiêu chí.",
+        "Điều phối viên và các tác nhân thực thi — giao, chạy rồi hợp nhất.",
+        "Trả kết quả và minh chứng theo phần."
+      ],
+      "example": "Hai worker kiểm hai nhóm vé.",
+      "sourcePages": [
+        54,
+        55,
+        56
+      ]
+    },
+    {
+      "id": "context-isolation",
+      "label": "Cô lập ngữ cảnh (context isolation)",
+      "quickExplanation": "Mỗi tác nhân con chỉ nhận ngữ cảnh phù hợp với phần việc.",
+      "knowledgePath": [
+        "Kiến trúc tác nhân AI",
+        "Phân pha và giao việc"
+      ],
+      "flowSteps": [
+        "Nhận công việc và giới hạn cần biết.",
+        "Cô lập ngữ cảnh — chọn dữ kiện theo phạm vi.",
+        "Trả context riêng và bản trả ngắn."
+      ],
+      "example": "Worker không nhận lịch sử của worker khác.",
+      "sourcePages": [
+        36,
+        54
+      ]
+    },
+    {
+      "id": "harness",
+      "label": "Lớp bao quanh mô hình (harness)",
+      "quickExplanation": "Phần hệ thống kết nối mô hình với công cụ, trạng thái, prompt và giới hạn.",
+      "knowledgePath": [
+        "Kiến trúc tác nhân AI",
+        "Lớp điều phối"
+      ],
+      "flowSteps": [
+        "Nhận yêu cầu, cấu hình và tài nguyên.",
+        "Lớp bao quanh mô hình — điều phối vòng chạy.",
+        "Trả hành vi ứng dụng có kiểm soát."
+      ],
+      "example": "Giữ trace cho mỗi lần gọi và điểm dừng.",
+      "sourcePages": [
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    },
+    {
+      "id": "middleware",
+      "label": "Lớp xử lý trung gian (middleware)",
+      "quickExplanation": "Mã chạy tại các điểm nhất định quanh thao tác mô hình hoặc công cụ.",
+      "knowledgePath": [
+        "Kiến trúc tác nhân AI",
+        "Lớp điều phối"
+      ],
+      "flowSteps": [
+        "Nhận sự kiện và trạng thái.",
+        "Lớp xử lý trung gian — lọc, chặn hoặc bổ sung dữ liệu.",
+        "Trả thao tác được kiểm và tín hiệu."
+      ],
+      "example": "Chặn lời gọi lặp trước khi thực thi.",
+      "sourcePages": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    },
+    {
+      "id": "hook",
+      "label": "Điểm móc xử lý (hook)",
+      "quickExplanation": "Điểm trong vòng đời tại đó middleware được gọi.",
+      "knowledgePath": [
+        "Kiến trúc tác nhân AI",
+        "Lớp điều phối"
+      ],
+      "flowSteps": [
+        "Nhận sự kiện ở vị trí đã khai báo.",
+        "Điểm móc xử lý — chạy kiểm hoặc xử lý theo vị trí.",
+        "Trả quyết định trước hay sau thao tác."
+      ],
+      "example": "before_model lắp ngữ cảnh trước lượt model.",
+      "sourcePages": [
+        41,
+        42,
+        43,
+        44,
+        45
+      ]
+    },
+    {
+      "id": "doom-loop",
+      "label": "Vòng lặp không tiến triển (doom loop)",
+      "quickExplanation": "Lặp lại thao tác mà trạng thái không tiến về mục tiêu.",
+      "knowledgePath": [
+        "Kiến trúc tác nhân AI",
+        "Lớp điều phối"
+      ],
+      "flowSteps": [
+        "Nhận các lượt, tham số và trạng thái.",
+        "Vòng lặp không tiến triển — kiểm lặp và giới hạn cứng.",
+        "Trả cảnh báo, chặn hoặc dừng."
+      ],
+      "example": "Hai lần no_match, lần 3 bị chặn.",
+      "sourcePages": [
+        46
+      ]
+    },
+    {
+      "id": "least-privilege",
+      "label": "Quyền tối thiểu (least privilege)",
+      "quickExplanation": "Cấp đúng quyền cần cho tác vụ và kiểm khi dùng.",
+      "knowledgePath": [
+        "Kiến trúc tác nhân AI",
+        "Lớp điều phối"
+      ],
+      "flowSteps": [
+        "Nhận danh tính, công cụ và mục tiêu.",
+        "Quyền tối thiểu — so với quyền thực tế.",
+        "Trả cho phép một phạm vi hẹp."
+      ],
+      "example": "Cho phép đọc tài liệu giả, giới hạn quyền ghi.",
+      "sourcePages": [
+        59,
+        60
+      ]
+    },
+    {
+      "id": "capability-manifest",
+      "label": "Bản kê quyền công cụ (capability manifest)",
+      "quickExplanation": "Khai báo khả năng và phạm vi công cụ cho một tác nhân.",
+      "knowledgePath": [
+        "Kiến trúc tác nhân AI",
+        "Lớp điều phối"
+      ],
+      "flowSteps": [
+        "Nhận vai và tác vụ được cấp.",
+        "Bản kê quyền công cụ — đối chiếu quy tắc trước gọi.",
+        "Trả cho phép hoặc từ chối."
+      ],
+      "example": "Wrapper chỉ cho phép read_policy.",
+      "sourcePages": [
+        59,
+        60
+      ]
+    },
+    {
+      "id": "token-budget",
+      "label": "Ngân sách token (token budget)",
+      "quickExplanation": "Giới hạn token dành cho ngữ cảnh hoặc lượt chạy.",
+      "knowledgePath": [
+        "Kiến trúc tác nhân AI",
+        "Giới hạn ngữ cảnh"
+      ],
+      "flowSteps": [
+        "Nhận mốc giới hạn và số đã dùng.",
+        "Ngân sách token — dự trù, đếm và cắt có quy tắc.",
+        "Trả dung lượng còn lại."
+      ],
+      "example": "Nén 8.000 xuống 5.000 khi giới hạn 6.000.",
+      "sourcePages": [
+        45,
+        49,
+        50,
+        51
+      ]
+    },
+    {
+      "id": "compaction",
+      "label": "Nén ngữ cảnh (context compaction)",
+      "quickExplanation": "Dùng bản tóm tắt nhằm giữ dữ kiện cần cho phần đang làm.",
+      "knowledgePath": [
+        "Kiến trúc tác nhân AI",
+        "Giới hạn ngữ cảnh"
+      ],
+      "flowSteps": [
+        "Nhận lịch sử và ràng buộc giữ.",
+        "Nén ngữ cảnh — tóm tắt rồi dựng lại context.",
+        "Trả ngữ cảnh ngắn có điểm tham chiếu."
+      ],
+      "example": "3.000 token lịch sử thành 900.",
+      "sourcePages": [
+        49,
+        50,
+        51
+      ]
+    },
+    {
+      "id": "eviction",
+      "label": "Loại mục khỏi ngữ cảnh (eviction)",
+      "quickExplanation": "Bỏ mục khỏi context theo quy tắc rõ.",
+      "knowledgePath": [
+        "Kiến trúc tác nhân AI",
+        "Giới hạn ngữ cảnh"
+      ],
+      "flowSteps": [
+        "Nhận kết quả cũ và điều kiện giữ.",
+        "Loại mục khỏi ngữ cảnh — loại theo ID, thời gian hay quyền.",
+        "Trả context nhẹ hơn."
+      ],
+      "example": "Dời kết quả dài, giữ link để tra lại.",
+      "sourcePages": [
+        51
+      ]
+    },
+    {
+      "id": "citation-verification",
+      "label": "Xác minh trích dẫn (citation verification)",
+      "quickExplanation": "Kiểm nguồn tồn tại và đoạn được dẫn thực sự hỗ trợ phát biểu.",
+      "knowledgePath": [
+        "Kiến trúc tác nhân AI",
+        "Kiểm căn cứ và chất lượng"
+      ],
+      "flowSteps": [
+        "Nhận phát biểu đơn và ID nguồn.",
+        "Xác minh trích dẫn — kiểm ID rồi đối chiếu đoạn.",
+        "Trả nhãn căn cứ hoặc lỗi."
+      ],
+      "example": "Nguồn A có thật nhưng thiếu điều khoản đã nêu.",
+      "sourcePages": [
+        63,
+        64,
+        65
+      ]
+    },
+    {
+      "id": "abstention",
+      "label": "Tạm hoãn kết luận (abstention)",
+      "quickExplanation": "Báo không đủ căn cứ theo tiêu chí quyết định đã đặt.",
+      "knowledgePath": [
+        "Kiến trúc tác nhân AI",
+        "Kiểm căn cứ và chất lượng"
+      ],
+      "flowSteps": [
+        "Nhận phát biểu và phần dữ kiện có.",
+        "Tạm hoãn kết luận — kiểm điều kiện để kết luận.",
+        "Trả lý do và dữ kiện cần thêm."
+      ],
+      "example": "Không xác minh được ID nguồn Z.",
+      "sourcePages": [
+        65,
+        68
+      ]
+    },
+    {
+      "id": "trajectory-evaluation",
+      "label": "Đánh giá quỹ đạo (trajectory evaluation)",
+      "quickExplanation": "Đánh giá đường xử lý ngoài kết quả cuối cùng.",
+      "knowledgePath": [
+        "Kiến trúc tác nhân AI",
+        "Kiểm căn cứ và chất lượng"
+      ],
+      "flowSteps": [
+        "Nhận trace và tiêu chí bước.",
+        "Đánh giá quỹ đạo — kiểm cách chọn, lỗi và ngân sách.",
+        "Trả bảng lỗi theo tiến trình."
+      ],
+      "example": "Ghi bao nhiêu lượt bị chặn lặp.",
+      "sourcePages": [
+        68
+      ]
+    },
+    {
+      "id": "benchmark",
+      "label": "Bộ đo chuẩn (benchmark)",
+      "quickExplanation": "Tập tác vụ và cách đo cố định dùng để so hệ thống.",
+      "knowledgePath": [
+        "Kiến trúc tác nhân AI",
+        "Kiểm căn cứ và chất lượng"
+      ],
+      "flowSteps": [
+        "Nhận các ca, thước đo và cấu hình.",
+        "Bộ đo chuẩn — chạy cùng điều kiện và tổng hợp.",
+        "Trả điểm kèm phạm vi."
+      ],
+      "example": "So 6/10 và 8/10 với số lượt gọi.",
+      "sourcePages": [
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73
+      ]
+    }
+  ]
+}

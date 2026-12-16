@@ -1,0 +1,701 @@
+{
+  "day": 6,
+  "terms": [
+    {
+      "id": "data-cascade",
+      "label": "Lỗi dữ liệu lan truyền (data cascade)",
+      "quickExplanation": "Lỗi dữ liệu đầu nguồn đi qua các bước và gây sai ở cuối luồng.",
+      "knowledgePath": [
+        "Kỹ thuật dữ liệu cho tác nhân",
+        "Dữ liệu đầu nguồn"
+      ],
+      "flowSteps": [
+        "Nhận bản nguồn thiếu metadata.",
+        "Lỗi dữ liệu lan truyền — Lỗi đi qua nạp và xếp hạng.",
+        "Sai lệch xuất hiện ở phản hồi người dùng."
+      ],
+      "example": "Bản chat cũ lọt vào corpus, agent trả 7 ngày.",
+      "sourcePages": [
+        2,
+        12,
+        13,
+        16
+      ]
+    },
+    {
+      "id": "corpus",
+      "label": "Kho tài liệu (corpus)",
+      "quickExplanation": "Tập nguồn đưa vào xử lý và truy xuất cho hệ thống.",
+      "knowledgePath": [
+        "Kỹ thuật dữ liệu cho tác nhân",
+        "Dữ liệu đầu nguồn"
+      ],
+      "flowSteps": [
+        "Tập hợp dữ liệu đã chọn.",
+        "Kho tài liệu — Chuẩn hóa hồ sơ và quyền đưa vào.",
+        "Cấp tập nguồn cho truy xuất."
+      ],
+      "example": "Ba bản chính sách cần được phân biệt hiệu lực.",
+      "sourcePages": [
+        2,
+        13,
+        14,
+        16
+      ]
+    },
+    {
+      "id": "ingestion",
+      "label": "Nạp dữ liệu (ingestion)",
+      "quickExplanation": "Đưa dữ liệu từ nguồn vào pipeline cùng dấu vết và định danh.",
+      "knowledgePath": [
+        "Kỹ thuật dữ liệu cho tác nhân",
+        "Dữ liệu đầu nguồn"
+      ],
+      "flowSteps": [
+        "Đọc nguồn.",
+        "Nạp dữ liệu — Ghi dữ liệu, metadata và nguồn.",
+        "Đưa bản thô sang trích xuất và kiểm."
+      ],
+      "example": "Nạp PDF gốc và ghi mã tài liệu.",
+      "sourcePages": [
+        13,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "id": "access-pattern",
+      "label": "Kiểu truy cập (access pattern)",
+      "quickExplanation": "Cách người hoặc tác nhân cần đọc dữ liệu ở một loại câu hỏi.",
+      "knowledgePath": [
+        "Kỹ thuật dữ liệu cho tác nhân",
+        "Dữ liệu đầu nguồn"
+      ],
+      "flowSteps": [
+        "Mô tả câu hỏi và trường cần đọc.",
+        "Kiểu truy cập — Chọn kiểu truy vấn.",
+        "Chọn kho và chỉ mục phù hợp."
+      ],
+      "example": "Tra mã bằng khóa khác tìm ý nghĩa bằng vector.",
+      "sourcePages": [
+        10,
+        46,
+        47,
+        59,
+        60
+      ]
+    },
+    {
+      "id": "raw-clean-serve",
+      "label": "Ba tầng dữ liệu (raw / clean / serve)",
+      "quickExplanation": "Tách bản gốc, dữ liệu làm sạch và dữ liệu công bố theo nhu cầu đọc.",
+      "knowledgePath": [
+        "Kỹ thuật dữ liệu cho tác nhân",
+        "Phiên bản"
+      ],
+      "flowSteps": [
+        "Lưu byte nguồn.",
+        "Ba tầng dữ liệu — Trích xuất, chuẩn hóa và kiểm record.",
+        "Công bố phần được phép phục vụ."
+      ],
+      "example": "Raw giữ scan, clean có v2024 và v2025, serve hiện hành giữ v2025.",
+      "sourcePages": [
+        16,
+        17,
+        18,
+        52
+      ]
+    },
+    {
+      "id": "doc-version",
+      "label": "Khóa phiên bản tài liệu (document version key)",
+      "quickExplanation": "Cặp doc_id và version định danh một bản nghiệp vụ.",
+      "knowledgePath": [
+        "Kỹ thuật dữ liệu cho tác nhân",
+        "Phiên bản"
+      ],
+      "flowSteps": [
+        "Nhận tài liệu và phiên bản.",
+        "Khóa phiên bản tài liệu — Gắn định danh nghiệp vụ.",
+        "Dùng khóa để cập nhật và truy vết."
+      ],
+      "example": "POL-HOANTIEN v2025 giữ nguyên khóa khi đổi tên file.",
+      "sourcePages": [
+        17,
+        19,
+        20,
+        22,
+        24
+      ]
+    },
+    {
+      "id": "sha256",
+      "label": "Hàm băm SHA-256 (SHA-256)",
+      "quickExplanation": "Tạo dấu vân tay của dữ liệu byte để đối chiếu bản gốc.",
+      "knowledgePath": [
+        "Kỹ thuật dữ liệu cho tác nhân",
+        "Phiên bản"
+      ],
+      "flowSteps": [
+        "Nhận byte thô.",
+        "Hàm băm SHA-256 — Tính digest.",
+        "So hash khi kiểm dữ liệu nguồn."
+      ],
+      "example": "Tệp đổi tên giữ hash khi byte không đổi.",
+      "sourcePages": [
+        20,
+        23,
+        62,
+        63
+      ]
+    },
+    {
+      "id": "idempotency",
+      "label": "Tính lặp cho cùng kết quả (idempotency)",
+      "quickExplanation": "Chạy lại cùng đầu vào cho cùng trạng thái mục tiêu.",
+      "knowledgePath": [
+        "Kỹ thuật dữ liệu cho tác nhân",
+        "Phiên bản"
+      ],
+      "flowSteps": [
+        "Nhận cùng lô đầu vào.",
+        "Tính lặp cho cùng kết quả — Cập nhật theo khóa ổn định.",
+        "Giữ số dòng và nội dung có nghĩa như trước."
+      ],
+      "example": "Merge hai phiên bản hai lần vẫn có hai dòng.",
+      "sourcePages": [
+        17,
+        19,
+        23,
+        52
+      ]
+    },
+    {
+      "id": "supersession",
+      "label": "Thay thế phiên bản (supersession / SCD Type 2)",
+      "quickExplanation": "Bản mới tiếp quản hiệu lực và bản cũ được giữ cho lịch sử.",
+      "knowledgePath": [
+        "Kỹ thuật dữ liệu cho tác nhân",
+        "Phiên bản"
+      ],
+      "flowSteps": [
+        "Nhận phiên bản mới đã duyệt.",
+        "Thay thế phiên bản — Đóng hiệu lực cũ và thêm bản mới.",
+        "Chọn bản theo ngày áp dụng."
+      ],
+      "example": "v2024 kết thúc 30/06/2025, v2025 có hiệu lực từ 01/07.",
+      "sourcePages": [
+        21,
+        22,
+        58,
+        81
+      ]
+    },
+    {
+      "id": "deduplication",
+      "label": "Khử trùng lặp (deduplication)",
+      "quickExplanation": "Nhận biết hoặc gộp dữ liệu giống nhau theo quy tắc.",
+      "knowledgePath": [
+        "Kỹ thuật dữ liệu cho tác nhân",
+        "Phiên bản"
+      ],
+      "flowSteps": [
+        "Nhận dữ liệu và metadata.",
+        "Khử trùng lặp — So byte hoặc nội dung và kiểm quyết định.",
+        "Ghi bản giữ cùng nguồn liên quan."
+      ],
+      "example": "Chat gần trùng được đánh dấu, hai bản cùng byte có thể gộp dấu vết.",
+      "sourcePages": [
+        15,
+        18,
+        23,
+        33
+      ]
+    },
+    {
+      "id": "extraction",
+      "label": "Trích xuất tài liệu (document extraction)",
+      "quickExplanation": "Chuyển tài liệu thành chữ hay bản ghi giữ đúng dữ kiện.",
+      "knowledgePath": [
+        "Kỹ thuật dữ liệu cho tác nhân",
+        "Trích xuất"
+      ],
+      "flowSteps": [
+        "Nhận tệp theo định dạng.",
+        "Trích xuất tài liệu — Chọn parser và cách đọc bố cục.",
+        "Trả chữ và vị trí nguồn để kiểm."
+      ],
+      "example": "Đọc PDF hai cột theo đúng thứ tự.",
+      "sourcePages": [
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        34
+      ]
+    },
+    {
+      "id": "ocr",
+      "label": "Nhận dạng ký tự quang học (optical character recognition, OCR)",
+      "quickExplanation": "Chuyển vùng chữ trong ảnh thành văn bản.",
+      "knowledgePath": [
+        "Kỹ thuật dữ liệu cho tác nhân",
+        "Trích xuất"
+      ],
+      "flowSteps": [
+        "Nhận ảnh hay vùng chữ.",
+        "Nhận dạng ký tự quang học — Nhận dạng ký tự và đọc theo bố cục.",
+        "Trả chữ để đối chiếu ledger."
+      ],
+      "example": "Một scan có ảnh mà trích chữ rỗng cần kiểm OCR.",
+      "sourcePages": [
+        29,
+        35,
+        78
+      ]
+    },
+    {
+      "id": "unicode-nfc",
+      "label": "Chuẩn hóa Unicode NFC (Unicode NFC)",
+      "quickExplanation": "Quy đổi các biểu diễn Unicode tương đương về dạng chuẩn ghép khi có thể.",
+      "knowledgePath": [
+        "Kỹ thuật dữ liệu cho tác nhân",
+        "Trích xuất"
+      ],
+      "flowSteps": [
+        "Giải mã byte bằng đúng encoding.",
+        "Chuẩn hóa Unicode NFC — Chuẩn hóa chuỗi.",
+        "So khớp và tìm kiếm."
+      ],
+      "example": "Cùng ‘Hoàn tiền’ từ 12 điểm mã NFD về 9 điểm mã NFC.",
+      "sourcePages": [
+        32,
+        33,
+        34
+      ]
+    },
+    {
+      "id": "fact-ledger",
+      "label": "Sổ dữ kiện chuẩn (fact ledger)",
+      "quickExplanation": "Danh sách dữ kiện đối chiếu đã biết theo tài liệu để đo parser.",
+      "knowledgePath": [
+        "Kỹ thuật dữ liệu cho tác nhân",
+        "Trích xuất"
+      ],
+      "flowSteps": [
+        "Chuẩn bị dữ kiện đã duyệt.",
+        "Sổ dữ kiện chuẩn — Tìm các dữ kiện trong đầu ra đã chuẩn hóa.",
+        "Đếm recall theo nhóm tài liệu."
+      ],
+      "example": "Kiểm parser có lấy được đúng chuỗi quy định 14 ngày.",
+      "sourcePages": [
+        34,
+        35,
+        36,
+        78
+      ]
+    },
+    {
+      "id": "recall",
+      "label": "Độ bao phủ (recall)",
+      "quickExplanation": "Tỷ lệ mục cần tìm thực sự được lấy lại.",
+      "knowledgePath": [
+        "Kỹ thuật dữ liệu cho tác nhân",
+        "Trích xuất"
+      ],
+      "flowSteps": [
+        "Có tập mục chuẩn và danh sách tìm được.",
+        "Độ bao phủ — Đếm phần giao của hai tập.",
+        "Chia số tìm đúng cho số mục chuẩn."
+      ],
+      "example": "Thu đúng 4 trong 5 dữ kiện ledger là 80%.",
+      "sourcePages": [
+        34,
+        46,
+        53,
+        55,
+        60
+      ]
+    },
+    {
+      "id": "data-contract",
+      "label": "Hợp đồng dữ liệu (data contract)",
+      "quickExplanation": "Khai báo trường, kiểu, miền giá trị và quy tắc ngữ nghĩa của dữ liệu.",
+      "knowledgePath": [
+        "Kỹ thuật dữ liệu cho tác nhân",
+        "Kiểm chất lượng"
+      ],
+      "flowSteps": [
+        "Xác định bên cung cấp và bên dùng.",
+        "Hợp đồng dữ liệu — Viết quy tắc kiểm được.",
+        "Cấp cho quality gate."
+      ],
+      "example": "Một mã chính sách chỉ có một bản hiện hành.",
+      "sourcePages": [
+        37,
+        38,
+        39,
+        40,
+        42
+      ]
+    },
+    {
+      "id": "quality-gate",
+      "label": "Cổng kiểm chất lượng (quality gate)",
+      "quickExplanation": "Bước chạy các kiểm tra và quyết định lô được công bố hay cần dừng.",
+      "knowledgePath": [
+        "Kỹ thuật dữ liệu cho tác nhân",
+        "Kiểm chất lượng"
+      ],
+      "flowSteps": [
+        "Nhận batch từ raw.",
+        "Cổng kiểm chất lượng — Chạy kiểm theo contract.",
+        "Chặn, ghi cảnh báo hoặc chuyển clean."
+      ],
+      "example": "Hai bản hiện hành cùng mã làm gate chặn lô.",
+      "sourcePages": [
+        16,
+        37,
+        38,
+        41,
+        42,
+        43
+      ]
+    },
+    {
+      "id": "critical-warning",
+      "label": "Mức nghiêm trọng và cảnh báo (critical / warning)",
+      "quickExplanation": "Cách phân loại vi phạm theo hậu quả cho dữ liệu phục vụ.",
+      "knowledgePath": [
+        "Kỹ thuật dữ liệu cho tác nhân",
+        "Kiểm chất lượng"
+      ],
+      "flowSteps": [
+        "Nhận các dòng vi phạm.",
+        "Mức nghiêm trọng và cảnh báo — Gắn mức theo hợp đồng.",
+        "Chặn lô hoặc cho qua kèm cảnh báo."
+      ],
+      "example": "Lỗi trùng bản hiện hành chặn lô, gần trùng đã đánh dấu có thể cho qua có báo cáo.",
+      "sourcePages": [
+        40,
+        41,
+        43,
+        44,
+        86
+      ]
+    },
+    {
+      "id": "relational-lookup",
+      "label": "Tra cứu quan hệ (relational lookup)",
+      "quickExplanation": "Dùng truy vấn cấu trúc để lọc, nối hoặc tổng hợp record.",
+      "knowledgePath": [
+        "Kỹ thuật dữ liệu cho tác nhân",
+        "Truy xuất"
+      ],
+      "flowSteps": [
+        "Nhận khóa và điều kiện.",
+        "Tra cứu quan hệ — Chạy truy vấn lọc trên bảng được cấp.",
+        "Trả record và trường liên quan."
+      ],
+      "example": "Tra POL-HOANTIEN hiện hành bằng mã và is_current.",
+      "sourcePages": [
+        46,
+        47,
+        48,
+        50
+      ]
+    },
+    {
+      "id": "full-text-search",
+      "label": "Tìm kiếm toàn văn (full-text search, FTS)",
+      "quickExplanation": "Tìm tài liệu theo token và cấu hình tách từ.",
+      "knowledgePath": [
+        "Kỹ thuật dữ liệu cho tác nhân",
+        "Truy xuất"
+      ],
+      "flowSteps": [
+        "Nhận câu truy vấn.",
+        "Tìm kiếm toàn văn — Tách token và so với chỉ mục.",
+        "Trả đoạn khớp có xếp hạng."
+      ],
+      "example": "Thay cấu hình dấu tiếng Việt làm tập tìm được đổi.",
+      "sourcePages": [
+        47,
+        49,
+        56,
+        59
+      ]
+    },
+    {
+      "id": "embedding",
+      "label": "Vector biểu diễn (embedding)",
+      "quickExplanation": "Vector số biểu diễn đặc trưng của văn bản để so độ gần theo cùng không gian.",
+      "knowledgePath": [
+        "Kỹ thuật dữ liệu cho tác nhân",
+        "Truy xuất"
+      ],
+      "flowSteps": [
+        "Nhận đoạn văn bản và mô hình đã chọn.",
+        "Vector biểu diễn — Sinh vector với revision thống nhất.",
+        "Lưu và so trong cùng không gian."
+      ],
+      "example": "‘Giao chậm’ và ‘hàng tới trễ’ có thể gần nhau.",
+      "sourcePages": [
+        51,
+        52,
+        53
+      ]
+    },
+    {
+      "id": "ann",
+      "label": "Tìm láng giềng gần đúng (approximate nearest neighbors, ANN)",
+      "quickExplanation": "Tìm một tập gần đúng các mục gần truy vấn để giảm việc quét.",
+      "knowledgePath": [
+        "Kỹ thuật dữ liệu cho tác nhân",
+        "Truy xuất"
+      ],
+      "flowSteps": [
+        "Nhận vector truy vấn.",
+        "Tìm láng giềng gần đúng — Dùng chỉ mục chọn ứng viên.",
+        "Trả kết quả, so với exact khi đánh giá."
+      ],
+      "example": "Đo lại recall khi thay cách tìm exact bằng HNSW.",
+      "sourcePages": [
+        53,
+        54,
+        55
+      ]
+    },
+    {
+      "id": "hybrid-search",
+      "label": "Truy xuất kết hợp (hybrid search)",
+      "quickExplanation": "Dùng nhiều cách truy xuất trên cùng tập nguồn và ghép thứ hạng.",
+      "knowledgePath": [
+        "Kỹ thuật dữ liệu cho tác nhân",
+        "Truy xuất"
+      ],
+      "flowSteps": [
+        "Nhận câu hỏi và bộ lọc.",
+        "Truy xuất kết hợp — Chạy nhiều bộ truy xuất với metadata nhất quán.",
+        "Hợp nhất kết quả theo khóa."
+      ],
+      "example": "FTS tìm mã điều khoản, vector tìm câu diễn đạt khác.",
+      "sourcePages": [
+        56,
+        57,
+        60
+      ]
+    },
+    {
+      "id": "rrf",
+      "label": "Hợp nhất thứ hạng nghịch đảo (reciprocal rank fusion, RRF)",
+      "quickExplanation": "Cộng đóng góp 1/(k+hạng) từ mỗi danh sách cho từng mục.",
+      "knowledgePath": [
+        "Kỹ thuật dữ liệu cho tác nhân",
+        "Truy xuất"
+      ],
+      "flowSteps": [
+        "Nhận danh sách thứ hạng.",
+        "Hợp nhất thứ hạng nghịch đảo — Tính điểm từng mục từ các vị trí nó xuất hiện.",
+        "Sắp điểm giảm dần để lấy danh sách mới."
+      ],
+      "example": "Mục hạng 1 và 3 được 1/61 + 1/63 khi k=60.",
+      "sourcePages": [
+        56,
+        57,
+        60
+      ]
+    },
+    {
+      "id": "graph-store",
+      "label": "Kho quan hệ dạng đồ thị (graph store)",
+      "quickExplanation": "Lưu thực thể và cạnh có hướng để trả lời câu hỏi qua quan hệ.",
+      "knowledgePath": [
+        "Kỹ thuật dữ liệu cho tác nhân",
+        "Truy xuất"
+      ],
+      "flowSteps": [
+        "Nhận tài liệu và quan hệ nguồn.",
+        "Kho quan hệ dạng đồ thị — Lưu quan hệ có hướng.",
+        "Truy vết xuôi hoặc ngược theo câu hỏi."
+      ],
+      "example": "FAQ dẫn chat, chat sao chép bản 2024.",
+      "sourcePages": [
+        58,
+        59,
+        81
+      ]
+    },
+    {
+      "id": "lineage",
+      "label": "Dòng truy vết dữ liệu (lineage)",
+      "quickExplanation": "Chuỗi liên kết từ phản hồi về dữ liệu từng bước và phiên bản nguồn.",
+      "knowledgePath": [
+        "Kỹ thuật dữ liệu cho tác nhân",
+        "Quản trị"
+      ],
+      "flowSteps": [
+        "Nhận khẳng định cần xác minh.",
+        "Dòng truy vết dữ liệu — Đi ngược các khóa, vị trí và phiên bản.",
+        "Đối chiếu điều khoản và byte gốc."
+      ],
+      "example": "Câu 14 ngày trỏ chunk, record, clause rồi raw.",
+      "sourcePages": [
+        10,
+        61,
+        62,
+        63,
+        64,
+        79
+      ]
+    },
+    {
+      "id": "provenance",
+      "label": "Thông tin xuất xứ (provenance)",
+      "quickExplanation": "Dữ liệu mô tả một nội dung hoặc trích dẫn xuất phát từ đâu.",
+      "knowledgePath": [
+        "Kỹ thuật dữ liệu cho tác nhân",
+        "Quản trị"
+      ],
+      "flowSteps": [
+        "Nhận dữ liệu được trích.",
+        "Thông tin xuất xứ — Gắn thông tin nguồn và vị trí.",
+        "Cho phép kiểm lại theo tài liệu."
+      ],
+      "example": "Ghi trang và đoạn của điều khoản HT-3.1.",
+      "sourcePages": [
+        62,
+        63,
+        77,
+        79
+      ]
+    },
+    {
+      "id": "least-privilege",
+      "label": "Quyền tối thiểu (least privilege)",
+      "quickExplanation": "Cấp đúng mức quyền cần cho tác vụ trong phạm vi xác định.",
+      "knowledgePath": [
+        "Kỹ thuật dữ liệu cho tác nhân",
+        "Quản trị"
+      ],
+      "flowSteps": [
+        "Xác định tác vụ và dữ liệu cần.",
+        "Quyền tối thiểu — Cấp và kiểm quyền ở tầng thực thi.",
+        "Trả dữ liệu đúng phạm vi."
+      ],
+      "example": "Tác nhân chỉ đọc bảng serve được cho phép.",
+      "sourcePages": [
+        61,
+        64,
+        65
+      ]
+    },
+    {
+      "id": "quasi-identifier",
+      "label": "Thuộc tính định danh gián tiếp (quasi-identifier)",
+      "quickExplanation": "Trường có thể làm lộ cá nhân khi kết hợp với trường khác.",
+      "knowledgePath": [
+        "Kỹ thuật dữ liệu cho tác nhân",
+        "Quản trị"
+      ],
+      "flowSteps": [
+        "Rà dữ liệu cần công bố.",
+        "Thuộc tính định danh gián tiếp — Giảm trường hoặc độ chi tiết không cần thiết.",
+        "Đánh giá lại rủi ro trước chia sẻ."
+      ],
+      "example": "Giữ ngày ở mức tháng khi ngày cụ thể không cần cho nhiệm vụ.",
+      "sourcePages": [
+        66,
+        67,
+        68
+      ]
+    },
+    {
+      "id": "gold-set",
+      "label": "Tập chuẩn được gán nhãn (gold set)",
+      "quickExplanation": "Tập trường hợp có nhãn đã thống nhất dùng để kiểm hệ thống.",
+      "knowledgePath": [
+        "Kỹ thuật dữ liệu cho tác nhân",
+        "Đánh giá nhãn"
+      ],
+      "flowSteps": [
+        "Chọn ca đại diện.",
+        "Tập chuẩn được gán nhãn — Gán nhãn theo hướng dẫn và kiểm đồng thuận.",
+        "Dùng tập chuẩn để so các lần chạy."
+      ],
+      "example": "Đo tỷ lệ phản hồi trích đúng phiên bản.",
+      "sourcePages": [
+        69,
+        70,
+        71,
+        76,
+        88
+      ]
+    },
+    {
+      "id": "annotation-guideline",
+      "label": "Hướng dẫn gán nhãn (annotation guideline)",
+      "quickExplanation": "Quy tắc mô tả cách quyết định nhãn cho cả ca rõ và ca mơ hồ.",
+      "knowledgePath": [
+        "Kỹ thuật dữ liệu cho tác nhân",
+        "Đánh giá nhãn"
+      ],
+      "flowSteps": [
+        "Nhận mục tiêu đánh giá và các ca biên.",
+        "Hướng dẫn gán nhãn — Chốt điều kiện đạt và quy tắc xử lý bất đồng.",
+        "Cấp tiêu chí cho người gán."
+      ],
+      "example": "Giá trị đúng nhưng không có nguồn thì không đạt theo quy ước ví dụ.",
+      "sourcePages": [
+        69,
+        70,
+        71
+      ]
+    },
+    {
+      "id": "cohens-kappa",
+      "label": "Hệ số kappa của Cohen (Cohen’s kappa)",
+      "quickExplanation": "Độ đồng thuận hai người sau điều chỉnh theo đồng thuận kỳ vọng từ biên nhãn.",
+      "knowledgePath": [
+        "Kỹ thuật dữ liệu cho tác nhân",
+        "Đánh giá nhãn"
+      ],
+      "flowSteps": [
+        "Nhận bảng đếm giữa hai người.",
+        "Hệ số kappa của Cohen — Tính p_o, p_e và (p_o−p_e)/(1−p_e).",
+        "Báo hệ số cùng bảng đếm và bất định."
+      ],
+      "example": "p_o 0,90 và p_e 0,50 cho kappa 0,80.",
+      "sourcePages": [
+        72,
+        73,
+        74,
+        75,
+        76,
+        87
+      ]
+    },
+    {
+      "id": "bootstrap",
+      "label": "Lấy mẫu lại có hoàn lại (bootstrap)",
+      "quickExplanation": "Lấy mẫu lại từ dữ liệu quan sát để xem độ dao động của một thống kê.",
+      "knowledgePath": [
+        "Kỹ thuật dữ liệu cho tác nhân",
+        "Đánh giá nhãn"
+      ],
+      "flowSteps": [
+        "Nhận tập cặp nhãn.",
+        "Lấy mẫu lại có hoàn lại — Lấy mẫu lại nhiều lần và tính lại kappa.",
+        "Dùng phân phối lấy lại để báo khoảng minh họa."
+      ],
+      "example": "Lấy lại các cặp nhãn theo từng mục rồi tính kappa mỗi lần.",
+      "sourcePages": [
+        75
+      ]
+    }
+  ]
+}

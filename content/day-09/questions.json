@@ -1,0 +1,161 @@
+{
+  "day": 9,
+  "questions": [
+    {
+      "id": "d09-context-budget",
+      "prompt": "Một agent đọc hồ sơ thầu có ngân sách ngữ cảnh 30.000 token. Một lượt xử lý đang dùng: kết quả công cụ 15.000, lịch sử trò chuyện 8.000, lời nhắc 4.000.\n\n1. Còn lại bao nhiêu token? Phần nào đang chiếm nhiều nhất?\n2. Một bạn đề xuất tách ngay thành 5 agent. Nêu một cách đơn giản hơn nên thử trước để giảm phần chiếm nhiều nhất.\n3. Nhóm vẫn muốn thử tách một agent phụ chuyên đọc hồ sơ. Cần so với cái gì và đo những gì để biết việc tách có lợi?",
+      "sampleAnswer": "1. Đã dùng 15.000 + 8.000 + 4.000 = 27.000, còn 3.000 token. Kết quả công cụ chiếm nhiều nhất.\n2. Cho công cụ chỉ trả các trường hoặc đoạn cần dùng, hoặc tóm tắt kết quả trước khi đưa vào ngữ cảnh. Chưa cần thêm agent.\n3. So với cấu hình một agent hiện tại trên cùng bộ ca. Đo độ đúng, số token hoặc chi phí, thời gian, và lỗi phát sinh khi giao việc hay tổng hợp.",
+      "keyPoints": [
+        "Còn lại 3.000 token",
+        "Chỉ ra kết quả công cụ chiếm nhiều nhất",
+        "Đề xuất cách đơn giản để giảm kết quả công cụ, như lọc hoặc rút gọn",
+        "So với đối chứng một agent trên cùng bộ ca",
+        "Nêu số đo phù hợp, như độ đúng, chi phí hoặc thời gian"
+      ],
+      "sectionIds": [
+        "single-agent-limits"
+      ],
+      "sourcePages": [
+        9,
+        11
+      ]
+    },
+    {
+      "id": "d09-choose-pattern",
+      "prompt": "Ba việc cần phối hợp nhiều tác nhân:\nA. Dịch một cuốn sách: trích chữ, dịch, biên tập, dàn trang. Bước sau cần kết quả bước trước.\nB. Trước khi ký hợp đồng lớn, muốn ba góc kiểm độc lập (pháp lý, tài chính, kỹ thuật) cùng xem một bản thảo rồi gộp nhận xét.\nC. Trợ lý nội bộ nhận câu hỏi rất khác nhau. Mỗi câu cần một trong ba chuyên gia: nhân sự, IT, kế toán. Cần một nơi giao việc và theo dõi.\n\n1. Chọn mẫu phù hợp cho từng việc: pipeline, debate hoặc supervisor–worker. Giải thích dựa trên phụ thuộc dữ liệu.\n2. Với việc B, vẽ hướng dữ liệu bằng chữ và mũi tên.\n3. Ở việc A, bước dịch bị lỗi thì ảnh hưởng thế nào đến các bước sau? Nêu một cách giảm ảnh hưởng.",
+      "sampleAnswer": "1. A dùng pipeline vì mỗi bước cần đầu ra của bước trước. B dùng debate vì ba góc kiểm độc lập trên cùng bản thảo rồi hội tụ. C dùng supervisor–worker vì cần một nơi phân loại, giao đúng chuyên gia và theo dõi.\n2. Bản thảo → pháp lý, tài chính, kỹ thuật (cùng lúc) → bộ tổng hợp → nhận xét chung.\n3. Biên tập và dàn trang nhận bản dịch sai nên lỗi lan tiếp. Đặt một chốt kiểm sau bước dịch, không đạt thì dừng hoặc dịch lại trước khi chuyển tiếp.",
+      "keyPoints": [
+        "A chọn pipeline vì bước sau phụ thuộc bước trước",
+        "B chọn debate vì các góc kiểm độc lập trên cùng bản thảo",
+        "C chọn supervisor–worker vì cần một nơi phân loại và giao việc",
+        "Sơ đồ B rẽ từ bản thảo ra ba góc kiểm rồi hội tụ về một bước gộp",
+        "Nêu lỗi lan xuống các bước sau và một cách chặn như chốt kiểm"
+      ],
+      "sectionIds": [
+        "multi-agent-patterns"
+      ],
+      "sourcePages": [
+        17,
+        19,
+        20
+      ]
+    },
+    {
+      "id": "d09-state-ownership",
+      "prompt": "Một hệ đặt tiệc có supervisor và ba worker: menu_worker tìm món, price_worker tra giá, writer_worker viết báo giá. Hiện cả ba worker cùng ghi vào một trường tên là result.\nThứ tự chạy: menu_worker ghi danh sách món, rồi price_worker ghi bảng giá, rồi writer_worker đọc result để viết.\n\n1. Khi writer_worker đọc result thì thấy gì? Vì sao?\n2. Thiết kế lại các trường trạng thái. Với mỗi trường, ghi ai được ghi.\n3. price_worker bị lỗi mạng. Với thiết kế mới, dữ liệu nào vẫn còn, lỗi được ghi ở đâu, và supervisor có thể làm gì tiếp?\n4. Trường trace do nhiều nút cùng ghi. Nên gộp như thế nào?",
+      "sampleAnswer": "1. Chỉ thấy bảng giá, vì price_worker ghi đè danh sách món trong cùng trường result.\n2. plan và status: supervisor ghi. menu_result: menu_worker ghi. price_result: price_worker ghi. draft: writer_worker ghi. error: nút bị lỗi ghi. trace: mọi nút nối thêm.\n3. menu_result vẫn còn. Lỗi nằm ở trường error hoặc price_result kèm trạng thái lỗi. Supervisor có thể cho thử lại trong giới hạn, hoặc gửi danh sách món và nói rõ chưa có giá.\n4. Nối thêm mục mới vào cuối danh sách, không ghi đè những mục đã có.",
+      "keyPoints": [
+        "writer_worker chỉ thấy bảng giá vì trường chung bị ghi đè",
+        "Thiết kế mới tách trường riêng cho từng worker và nêu ai được ghi",
+        "Khi price_worker lỗi thì danh sách món vẫn còn và lỗi được ghi vào trạng thái",
+        "Supervisor thử lại có giới hạn, trả một phần có nói rõ phần thiếu hoặc chuyển người",
+        "trace được nối thêm, không ghi đè"
+      ],
+      "sectionIds": [
+        "supervisor-shared-state"
+      ],
+      "sourcePages": [
+        23,
+        72
+      ]
+    },
+    {
+      "id": "d09-mcp-discovery",
+      "prompt": "Một worker kết nối tới MCP server của thư viện và lấy danh sách công cụ:\n- search_books: “Tìm sách theo chủ đề”, tham số bắt buộc: topic (chuỗi).\n- delete_book: “Xóa sách khỏi danh mục”, tham số bắt buộc: book_id (chuỗi).\nWorker này chỉ có nhiệm vụ trả lời câu hỏi của người đọc.\n\n1. Người đọc hỏi “Có sách về làm vườn không?”. Viết lời gọi công cụ phù hợp, gồm tên và tham số.\n2. Worker thấy delete_book trong danh sách. Điều đó có nghĩa là nó được phép xóa sách không? Nơi nào phải kiểm quyền?\n3. Tuần sau server đổi tham số topic thành keywords. Worker vẫn dùng schema cũ đã lưu. Điều gì xảy ra? Nên xử lý thế nào?\n4. Kết quả trả về nên kèm thông tin gì để câu trả lời có căn cứ?",
+      "sampleAnswer": "1. Tên: search_books, tham số: {\"topic\": \"làm vườn\"}.\n2. Không. Danh sách chỉ cho biết server có công cụ gì. Server phải kiểm quyền trước khi thực thi, ứng dụng cũng nên chỉ mở công cụ đọc cho worker này.\n3. Lời gọi thiếu keywords nên bị từ chối vì sai schema. Nên lấy lại danh sách công cụ, đọc schema mới, kiểm tương thích rồi mới gọi, và ghi lỗi vào trace.\n4. Mã sách hoặc mã nguồn, tên sách, và tình trạng hoặc thời điểm tra.",
+      "keyPoints": [
+        "Gọi search_books với topic là làm vườn",
+        "Thấy công cụ trong danh sách không có nghĩa là được phép dùng",
+        "Server hoặc ứng dụng kiểm quyền trước khi thực thi",
+        "Lời gọi theo schema cũ bị lỗi, cần lấy lại danh sách hoặc schema mới trước khi gọi",
+        "Kết quả kèm mã hoặc nguồn để đối chiếu"
+      ],
+      "sectionIds": [
+        "mcp-discovery"
+      ],
+      "sourcePages": [
+        35,
+        36
+      ]
+    },
+    {
+      "id": "d09-message-contract",
+      "prompt": "Agent lập kế hoạch du lịch giao cho agent khách sạn: “Tìm khách sạn ở Huế, tối đa 3 lựa chọn, giá dưới 1 triệu đồng mỗi đêm, mỗi lựa chọn phải có nguồn.”\nAgent khách sạn trả về 4 lựa chọn. Một lựa chọn giá 1.200.000 đồng, một lựa chọn khác không có nguồn. Hai lựa chọn còn lại đúng yêu cầu.\n\n1. Viết yêu cầu thành ba phần: task, context, expected_output.\n2. Bên gọi phải kiểm những gì trước khi dùng kết quả? Kết quả này vi phạm những điểm nào?\n3. Nên xử lý kết quả này thế nào? Nêu một cách.\n4. Việc tìm khách sạn mất 3 phút, trong lúc đó agent chính vẫn tìm được vé tàu. Nên chờ đồng bộ hay bất đồng bộ? Cần lưu gì để ghép đúng kết quả khi nó về?",
+      "sampleAnswer": "1. task: tìm khách sạn. context: thành phố Huế, giá dưới 1 triệu đồng mỗi đêm. expected_output: danh sách tối đa 3 mục, mỗi mục có tên, giá, nguồn, hoặc báo lỗi khi không tìm được.\n2. Kiểm số lượng, giá, nguồn và đúng các trường. Vi phạm: 4 lựa chọn vượt tối đa 3, một giá 1.200.000 vượt mức, một mục thiếu nguồn.\n3. Loại mục vượt giá và mục thiếu nguồn, giữ hai mục hợp lệ. Hoặc trả lại cho agent khách sạn kèm danh sách lỗi để sửa, có giới hạn số lần.\n4. Bất đồng bộ vì hai việc độc lập. Lưu ID công việc, trạng thái và hạn chờ để ghép kết quả và xử lý khi về muộn.",
+      "keyPoints": [
+        "Tách yêu cầu thành task, context và expected_output hợp lý",
+        "Chỉ ra vi phạm số lượng, 4 lựa chọn thay vì tối đa 3",
+        "Chỉ ra một mục vượt giá và một mục thiếu nguồn",
+        "Cách xử lý hợp lý, như loại mục sai hoặc yêu cầu sửa có giới hạn",
+        "Chọn bất đồng bộ và lưu ID công việc để ghép kết quả"
+      ],
+      "sectionIds": [
+        "agent-message-contract"
+      ],
+      "sourcePages": [
+        39,
+        40,
+        41,
+        43
+      ]
+    },
+    {
+      "id": "d09-router-loop",
+      "prompt": "Một router xét theo thứ tự: need_tool đúng thì đi tool; không thì need_retrieval đúng thì đi retrieval; còn lại đi synthesis. Sau mỗi worker, luồng quay về router. Synthesis chạy xong thì kết thúc.\nBan đầu need_tool = đúng, need_retrieval = đúng.\n\n1. Trường hợp mỗi worker tự đặt cờ của mình thành sai khi xong. Ghi thứ tự các nút chạy.\n2. Trường hợp tool chạy xong nhưng quên đổi cờ need_tool. Điều gì xảy ra? Retrieval có được chạy không?\n3. Nêu hai cách ngăn lỗi ở phần 2, trong đó một cách vẫn bảo vệ được khi lập trình viên quên đổi cờ.\n4. Câu trả lời cần người duyệt trước khi gửi. Đặt bước duyệt ở đâu, và hệ thống cần lưu gì trong lúc chờ?",
+      "sampleAnswer": "1. tool → retrieval → synthesis → kết thúc.\n2. Router luôn thấy need_tool đúng nên gọi tool lặp mãi. Retrieval không bao giờ được chạy.\n3. Cách một: tool ghi kết quả và đặt need_tool thành sai khi xong. Cách hai: đặt trần số bước hoặc số lần gọi mỗi công cụ, chạm trần thì dừng và ghi lý do. Cách hai vẫn bảo vệ khi quên đổi cờ.\n4. Đặt sau synthesis, trước khi gửi kết quả. Lưu trạng thái gồm bản nháp, nguồn và ID ca để tiếp tục đúng chỗ khi có quyết định duyệt.",
+      "keyPoints": [
+        "Thứ tự đúng là tool, retrieval, synthesis rồi kết thúc",
+        "Quên đổi cờ thì tool bị gọi lặp mãi và retrieval không được chạy",
+        "Nêu cách đặt lại cờ hoặc đánh dấu hoàn tất sau khi chạy",
+        "Nêu giới hạn số bước hoặc số lần gọi làm lớp bảo vệ khi quên đổi cờ",
+        "Bước duyệt nằm sau synthesis trước khi gửi, và trạng thái hoặc bản nháp được lưu trong lúc chờ"
+      ],
+      "sectionIds": [
+        "multi-agent-routing"
+      ],
+      "sourcePages": [
+        49,
+        50
+      ]
+    },
+    {
+      "id": "d09-trace-partial-failure",
+      "prompt": "Trace của một ca hỏi “Máy giặt của tôi còn bảo hành không?”:\n- supervisor, route, ok, 100 ms\n- retrieval, tìm điều khoản bảo hành, ok, 500 ms: “bảo hành 24 tháng từ ngày mua”\n- tool, tra ngày mua, error timeout, 2.000 ms\n- synthesis, viết câu trả lời, ok, 900 ms: “Máy của bạn còn bảo hành.”\n\n1. Bước nào gặp lỗi sớm nhất? Synthesis đã làm sai điều gì sau đó?\n2. Viết lại câu trả lời chỉ dựa trên phần có căn cứ.\n3. retrieval và tool độc lập nhau. Tính tổng thời gian khi chạy nối tiếp cả bốn bước, và khi chạy retrieval cùng lúc với tool. Bỏ qua phí điều phối.\n4. Nên sửa gì trong hệ thống để lần sau tool lỗi thì không có kết luận sai?",
+      "sampleAnswer": "1. Tool gặp lỗi sớm nhất vì timeout khi tra ngày mua. Synthesis vẫn kết luận còn bảo hành dù không có ngày mua.\n2. “Chính sách bảo hành là 24 tháng từ ngày mua. Tôi chưa tra được ngày mua của bạn nên chưa thể kết luận. Bạn cho tôi ngày mua hoặc thử lại sau nhé.”\n3. Nối tiếp: 100 + 500 + 2.000 + 900 = 3.500 ms. Song song: 100 + 2.000 + 900 = 3.000 ms, vì phần chạy cùng lúc mất bằng bước lâu hơn.\n4. Ghi lỗi vào trạng thái. Trước synthesis, kiểm đủ dữ kiện bắt buộc. Thiếu ngày mua thì đi nhánh dự phòng: thử lại có giới hạn, hỏi khách hoặc trả lời một phần.",
+      "keyPoints": [
+        "Lỗi sớm nhất ở bước tool do timeout",
+        "Synthesis sai vì kết luận khi chưa có ngày mua",
+        "Câu trả lời mới nêu chính sách 24 tháng và nói rõ chưa có ngày mua",
+        "Nối tiếp mất 3.500 ms",
+        "Chạy song song mất 3.000 ms",
+        "Nêu cách sửa như kiểm đủ dữ kiện trước khi tổng hợp hoặc nhánh dự phòng"
+      ],
+      "sectionIds": [
+        "multi-agent-observability"
+      ],
+      "sourcePages": [
+        55,
+        57
+      ]
+    },
+    {
+      "id": "d09-blueprint",
+      "prompt": "Thiết kế ngắn một hệ nhiều tác nhân cho việc: “Trả lời phụ huynh về học phí của con, có dẫn quy định.” Dữ liệu gồm văn bản quy định học phí và hệ thống kế toán của trường. Yêu cầu có supervisor, hai hoặc ba worker và một công cụ qua MCP.\n\n1. Liệt kê các vai và việc của mỗi vai.\n2. Công cụ nào nên đi qua MCP? Chỉ đọc hay có ghi? Quyền lấy từ đâu?\n3. Viết hai ca thử: một ca đủ dữ kiện và một ca hệ thống kế toán bị lỗi. Mỗi ca ghi kết quả mong đợi.\n4. Nhóm khoe: “Dùng ba agent nên chắc chắn tốt hơn một agent.” Cần bằng chứng gì để kết luận?",
+      "sampleAnswer": "1. Supervisor lập kế hoạch, giao việc và quyết định chuyển người. Worker quy định tìm điều khoản kèm nguồn. Worker kế toán tra số tiền còn nợ. Worker tổng hợp viết câu trả lời.\n2. Công cụ tra học phí trong hệ thống kế toán đi qua MCP, chỉ đọc. Quyền lấy từ tài khoản phụ huynh đã đăng nhập, chỉ xem được con mình.\n3. Ca đủ dữ kiện: phụ huynh hỏi học phí tháng này, mong đợi số tiền đúng kèm điều khoản. Ca lỗi: hệ thống kế toán timeout, mong đợi vẫn nêu quy định chung, nói rõ chưa tra được số tiền, và trace ghi lỗi.\n4. Chạy cùng bộ ca với một agent làm đối chứng, rồi so độ đúng, chi phí hoặc số lượt gọi, và thời gian.",
+      "keyPoints": [
+        "Nêu supervisor và hai hoặc ba worker với việc tách bạch",
+        "Công cụ tra kế toán qua MCP, chỉ đọc",
+        "Quyền lấy từ tài khoản đã xác thực, giới hạn ở con của phụ huynh đó",
+        "Hai ca thử gồm ca đủ dữ kiện và ca lỗi, đều có kết quả mong đợi",
+        "So với đối chứng một agent trên cùng bộ ca bằng số đo cụ thể"
+      ],
+      "sectionIds": [
+        "day09-lab"
+      ],
+      "sourcePages": [
+        70,
+        72
+      ]
+    }
+  ]
+}
